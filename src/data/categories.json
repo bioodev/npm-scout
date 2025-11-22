@@ -1,0 +1,504 @@
+{
+    "categories": [
+        {
+            "id": "web-development",
+            "name": {
+                "en": "Web Development",
+                "es": "Desarrollo Web"
+            },
+            "description": {
+                "en": "Libraries and frameworks for building modern web applications",
+                "es": "Librerías y frameworks para construir aplicaciones web modernas"
+            },
+            "icon": "🌐",
+            "subcategories": [
+                {
+                    "id": "ui-components-react",
+                    "name": {
+                        "en": "UI Components (React/Next.js)",
+                        "es": "Componentes UI (React/Next.js)"
+                    },
+                    "consolidated": [
+                        "@mui/material",
+                        "antd",
+                        "@chakra-ui/react",
+                        "react-bootstrap",
+                        "grommet"
+                    ],
+                    "trending": [
+                        "shadcn-ui",
+                        "@radix-ui/react-dialog",
+                        "tremor",
+                        "@mui/joy"
+                    ]
+                },
+                {
+                    "id": "animations",
+                    "name": {
+                        "en": "Animations",
+                        "es": "Animaciones"
+                    },
+                    "consolidated": [
+                        "gsap",
+                        "animejs",
+                        "framer-motion",
+                        "three",
+                        "mo-js"
+                    ],
+                    "trending": [
+                        "@motionone/dom",
+                        "@react-spring/web",
+                        "lottie-web",
+                        "@formkit/auto-animate"
+                    ]
+                },
+                {
+                    "id": "styling",
+                    "name": {
+                        "en": "Styling and CSS",
+                        "es": "Estilos y CSS"
+                    },
+                    "consolidated": [
+                        "styled-components",
+                        "sass",
+                        "tailwindcss",
+                        "less",
+                        "postcss"
+                    ],
+                    "trending": [
+                        "@emotion/react",
+                        "linaria",
+                        "unocss",
+                        "@vanilla-extract/css"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "backend-apis",
+            "name": {
+                "en": "Backend and APIs",
+                "es": "Backend y APIs"
+            },
+            "description": {
+                "en": "Server frameworks, ORMs, and API tools",
+                "es": "Frameworks de servidor, ORMs y herramientas para APIs"
+            },
+            "icon": "⚙️",
+            "subcategories": [
+                {
+                    "id": "frameworks",
+                    "name": {
+                        "en": "Frameworks",
+                        "es": "Frameworks"
+                    },
+                    "consolidated": [
+                        "express",
+                        "koa",
+                        "fastify",
+                        "sails",
+                        "@nestjs/core",
+                        "@hapi/hapi"
+                    ],
+                    "trending": [
+                        "hono",
+                        "elysia",
+                        "bun",
+                        "nitropack",
+                        "@trpc/server"
+                    ]
+                },
+                {
+                    "id": "orm",
+                    "name": {
+                        "en": "ORM/ODM",
+                        "es": "ORM/ODM"
+                    },
+                    "consolidated": [
+                        "sequelize",
+                        "mongoose",
+                        "typeorm",
+                        "bookshelf"
+                    ],
+                    "trending": [
+                        "prisma",
+                        "drizzle-orm",
+                        "@mikro-orm/core"
+                    ]
+                },
+                {
+                    "id": "authentication",
+                    "name": {
+                        "en": "Authentication",
+                        "es": "Autenticación"
+                    },
+                    "consolidated": [
+                        "passport",
+                        "jsonwebtoken",
+                        "oauth"
+                    ],
+                    "trending": [
+                        "next-auth",
+                        "@clerk/backend",
+                        "@supabase/supabase-js",
+                        "lucia"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "state-management",
+            "name": {
+                "en": "State Management",
+                "es": "Gestión de Estado"
+            },
+            "description": {
+                "en": "Tools for managing application state",
+                "es": "Herramientas para gestionar el estado de la aplicación"
+            },
+            "icon": "🔄",
+            "subcategories": [
+                {
+                    "id": "frontend-state",
+                    "name": {
+                        "en": "Frontend",
+                        "es": "Frontend"
+                    },
+                    "consolidated": [
+                        "redux",
+                        "mobx",
+                        "zustand",
+                        "react-redux",
+                        "xstate"
+                    ],
+                    "trending": [
+                        "jotai",
+                        "recoil",
+                        "pinia",
+                        "@tanstack/react-query",
+                        "valtio"
+                    ]
+                },
+                {
+                    "id": "backend-state",
+                    "name": {
+                        "en": "Backend",
+                        "es": "Backend"
+                    },
+                    "consolidated": [
+                        "redis",
+                        "@apollo/server",
+                        "@reduxjs/toolkit"
+                    ],
+                    "trending": [
+                        "@trpc/server",
+                        "graphql-yoga",
+                        "mercurius"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "utilities",
+            "name": {
+                "en": "Utilities",
+                "es": "Utilidades"
+            },
+            "description": {
+                "en": "Helper libraries for common tasks",
+                "es": "Librerías auxiliares para tareas comunes"
+            },
+            "icon": "🛠️",
+            "subcategories": [
+                {
+                    "id": "data-manipulation",
+                    "name": {
+                        "en": "Data Manipulation",
+                        "es": "Manipulación de datos"
+                    },
+                    "consolidated": [
+                        "lodash",
+                        "underscore",
+                        "ramda",
+                        "immutable"
+                    ],
+                    "trending": [
+                        "remeda",
+                        "immer",
+                        "zod"
+                    ]
+                },
+                {
+                    "id": "dates",
+                    "name": {
+                        "en": "Dates and Time",
+                        "es": "Fechas y tiempo"
+                    },
+                    "consolidated": [
+                        "moment",
+                        "date-fns",
+                        "dayjs"
+                    ],
+                    "trending": [
+                        "luxon",
+                        "date-fns"
+                    ]
+                },
+                {
+                    "id": "http-clients",
+                    "name": {
+                        "en": "HTTP Clients",
+                        "es": "Clientes HTTP"
+                    },
+                    "consolidated": [
+                        "axios",
+                        "superagent"
+                    ],
+                    "trending": [
+                        "ky",
+                        "got",
+                        "ofetch"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "testing",
+            "name": {
+                "en": "Testing",
+                "es": "Testing"
+            },
+            "description": {
+                "en": "Testing frameworks and tools",
+                "es": "Frameworks y herramientas de testing"
+            },
+            "icon": "🧪",
+            "subcategories": [
+                {
+                    "id": "test-frameworks",
+                    "name": {
+                        "en": "Frameworks",
+                        "es": "Frameworks"
+                    },
+                    "consolidated": [
+                        "jest",
+                        "mocha",
+                        "jasmine",
+                        "ava"
+                    ],
+                    "trending": [
+                        "vitest",
+                        "@playwright/test",
+                        "cypress"
+                    ]
+                },
+                {
+                    "id": "mocking",
+                    "name": {
+                        "en": "Mocking",
+                        "es": "Mocking"
+                    },
+                    "consolidated": [
+                        "sinon",
+                        "nock"
+                    ],
+                    "trending": [
+                        "msw",
+                        "miragejs"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "devops",
+            "name": {
+                "en": "DevOps and Tools",
+                "es": "DevOps y Herramientas"
+            },
+            "description": {
+                "en": "Build tools, linters, and development utilities",
+                "es": "Herramientas de build, linters y utilidades de desarrollo"
+            },
+            "icon": "🔧",
+            "subcategories": [
+                {
+                    "id": "build-tools",
+                    "name": {
+                        "en": "Build Tools",
+                        "es": "Build Tools"
+                    },
+                    "consolidated": [
+                        "webpack",
+                        "rollup",
+                        "parcel"
+                    ],
+                    "trending": [
+                        "vite",
+                        "esbuild",
+                        "turbo"
+                    ]
+                },
+                {
+                    "id": "linting",
+                    "name": {
+                        "en": "Linting and Formatting",
+                        "es": "Linting y Formatting"
+                    },
+                    "consolidated": [
+                        "eslint",
+                        "prettier",
+                        "stylelint"
+                    ],
+                    "trending": [
+                        "@biomejs/biome",
+                        "oxlint"
+                    ]
+                },
+                {
+                    "id": "e2e-testing",
+                    "name": {
+                        "en": "E2E Testing",
+                        "es": "Testing E2E"
+                    },
+                    "consolidated": [
+                        "selenium-webdriver",
+                        "puppeteer",
+                        "nightwatch"
+                    ],
+                    "trending": [
+                        "@playwright/test",
+                        "cypress",
+                        "webdriverio"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "data-visualization",
+            "name": {
+                "en": "Data Visualization",
+                "es": "Visualización de Datos"
+            },
+            "description": {
+                "en": "Charts and data visualization libraries",
+                "es": "Librerías de gráficos y visualización de datos"
+            },
+            "icon": "📊",
+            "subcategories": [
+                {
+                    "id": "charts",
+                    "name": {
+                        "en": "Charts and Graphs",
+                        "es": "Gráficos y Charts"
+                    },
+                    "consolidated": [
+                        "d3",
+                        "chart.js",
+                        "highcharts"
+                    ],
+                    "trending": [
+                        "echarts",
+                        "@visx/visx",
+                        "recharts",
+                        "plotly.js"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "forms",
+            "name": {
+                "en": "Form Management",
+                "es": "Gestión de Formularios"
+            },
+            "description": {
+                "en": "Form validation and handling libraries",
+                "es": "Librerías de validación y manejo de formularios"
+            },
+            "icon": "📝",
+            "subcategories": [
+                {
+                    "id": "form-libraries",
+                    "name": {
+                        "en": "Validation and Handling",
+                        "es": "Validación y Manejo"
+                    },
+                    "consolidated": [
+                        "formik",
+                        "react-hook-form",
+                        "final-form"
+                    ],
+                    "trending": [
+                        "zod",
+                        "yup",
+                        "react-hook-form",
+                        "vest"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "i18n",
+            "name": {
+                "en": "Internationalization",
+                "es": "Internacionalización"
+            },
+            "description": {
+                "en": "Translation and localization tools",
+                "es": "Herramientas de traducción y localización"
+            },
+            "icon": "🌍",
+            "subcategories": [
+                {
+                    "id": "translation",
+                    "name": {
+                        "en": "Translation and Localization",
+                        "es": "Traducción y Localización"
+                    },
+                    "consolidated": [
+                        "i18next",
+                        "react-intl",
+                        "polyglot"
+                    ],
+                    "trending": [
+                        "@lingui/react",
+                        "@formatjs/intl",
+                        "rosetta"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "meta-frameworks",
+            "name": {
+                "en": "Meta-frameworks",
+                "es": "Meta-frameworks"
+            },
+            "description": {
+                "en": "Full-stack frameworks and application builders",
+                "es": "Frameworks full-stack y constructores de aplicaciones"
+            },
+            "icon": "🚀",
+            "subcategories": [
+                {
+                    "id": "frameworks",
+                    "name": {
+                        "en": "Meta-frameworks",
+                        "es": "Meta-frameworks"
+                    },
+                    "consolidated": [
+                        "next",
+                        "gatsby",
+                        "nuxt"
+                    ],
+                    "trending": [
+                        "astro",
+                        "@sveltejs/kit",
+                        "remix",
+                        "@builder.io/qwik-city"
+                    ]
+                }
+            ]
+        }
+    ]
+}

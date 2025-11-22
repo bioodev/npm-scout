@@ -1,0 +1,22 @@
+---
+interface Props {
+  shape?: 'square' | 'circle' | 'triangle' | 'diamond';
+  pixelSize?: string;
+  ink?: string;
+}
+
+const { shape = 'diamond', pixelSize = '4', ink = '#4f46e5', class: className = '' } = Astro.props;
+---
+
+<div 
+  id="hero_bg"
+  class={`fixed inset-0 w-full h-full -z-10 pointer-events-auto ${className}`}
+  data-shape={shape}
+  data-pixel-size={pixelSize}
+  data-ink={ink}
+>
+</div>
+
+<script>
+  import '../scripts/diamond-dithering';
+</script>

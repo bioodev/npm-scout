@@ -1,0 +1,232 @@
+{
+    "comparisons": [
+        {
+            "id": "react-ui-libraries",
+            "title": {
+                "en": "React UI Component Libraries",
+                "es": "Librerías de Componentes UI para React"
+            },
+            "description": {
+                "en": "Compare the most popular React component libraries for building beautiful interfaces",
+                "es": "Compara las librerías de componentes React más populares para construir interfaces hermosas"
+            },
+            "packages": [
+                "@mui/material",
+                "antd",
+                "@chakra-ui/react"
+            ],
+            "category": "web-development",
+            "subcategory": "ui-components-react",
+            "featured": true
+        },
+        {
+            "id": "backend-frameworks",
+            "title": {
+                "en": "Modern Backend Frameworks",
+                "es": "Frameworks Backend Modernos"
+            },
+            "description": {
+                "en": "Compare ultra-fast backend frameworks for building APIs",
+                "es": "Compara frameworks backend ultra-rápidos para construir APIs"
+            },
+            "packages": [
+                "hono",
+                "fastify",
+                "express"
+            ],
+            "category": "backend-apis",
+            "subcategory": "frameworks",
+            "featured": true
+        },
+        {
+            "id": "state-management",
+            "title": {
+                "en": "React State Management",
+                "es": "Gestión de Estado en React"
+            },
+            "description": {
+                "en": "Compare different approaches to managing state in React applications",
+                "es": "Compara diferentes enfoques para gestionar el estado en aplicaciones React"
+            },
+            "packages": [
+                "zustand",
+                "jotai",
+                "@reduxjs/toolkit"
+            ],
+            "category": "state-management",
+            "subcategory": "frontend-state",
+            "featured": true
+        },
+        {
+            "id": "orm-comparison",
+            "title": {
+                "en": "TypeScript ORMs",
+                "es": "ORMs para TypeScript"
+            },
+            "description": {
+                "en": "Compare modern TypeScript-first ORMs for database access",
+                "es": "Compara ORMs modernos con TypeScript para acceso a bases de datos"
+            },
+            "packages": [
+                "prisma",
+                "drizzle-orm",
+                "typeorm"
+            ],
+            "category": "backend-apis",
+            "subcategory": "orm",
+            "featured": true
+        },
+        {
+            "id": "build-tools",
+            "title": {
+                "en": "Next-Gen Build Tools",
+                "es": "Herramientas de Build de Nueva Generación"
+            },
+            "description": {
+                "en": "Compare the fastest build tools for modern web development",
+                "es": "Compara las herramientas de build más rápidas para desarrollo web moderno"
+            },
+            "packages": [
+                "vite",
+                "esbuild",
+                "webpack"
+            ],
+            "category": "devops",
+            "subcategory": "build-tools",
+            "featured": true
+        },
+        {
+            "id": "testing-frameworks",
+            "title": {
+                "en": "Modern Testing Frameworks",
+                "es": "Frameworks de Testing Modernos"
+            },
+            "description": {
+                "en": "Compare testing frameworks for unit and integration tests",
+                "es": "Compara frameworks de testing para pruebas unitarias e integración"
+            },
+            "packages": [
+                "vitest",
+                "jest",
+                "@playwright/test"
+            ],
+            "category": "testing",
+            "subcategory": "test-frameworks",
+            "featured": false
+        },
+        {
+            "id": "form-libraries",
+            "title": {
+                "en": "React Form Libraries",
+                "es": "Librerías de Formularios para React"
+            },
+            "description": {
+                "en": "Compare form handling and validation libraries for React",
+                "es": "Compara librerías de manejo y validación de formularios para React"
+            },
+            "packages": [
+                "react-hook-form",
+                "formik",
+                "zod"
+            ],
+            "category": "forms",
+            "subcategory": "form-libraries",
+            "featured": false
+        },
+        {
+            "id": "data-fetching",
+            "title": {
+                "en": "Data Fetching Libraries",
+                "es": "Librerías de Fetching de Datos"
+            },
+            "description": {
+                "en": "Compare server state management and data fetching solutions",
+                "es": "Compara soluciones de gestión de estado del servidor y fetching de datos"
+            },
+            "packages": [
+                "@tanstack/react-query",
+                "swr",
+                "@apollo/client"
+            ],
+            "category": "state-management",
+            "subcategory": "frontend-state",
+            "featured": false
+        },
+        {
+            "id": "meta-frameworks",
+            "title": {
+                "en": "Full-Stack Meta-Frameworks",
+                "es": "Meta-Frameworks Full-Stack"
+            },
+            "description": {
+                "en": "Compare modern meta-frameworks for building full-stack applications",
+                "es": "Compara meta-frameworks modernos para construir aplicaciones full-stack"
+            },
+            "packages": [
+                "next",
+                "astro",
+                "remix"
+            ],
+            "category": "meta-frameworks",
+            "subcategory": "frameworks",
+            "featured": true
+        },
+        {
+            "id": "animation-libraries",
+            "title": {
+                "en": "Animation Libraries",
+                "es": "Librerías de Animación"
+            },
+            "description": {
+                "en": "Compare animation libraries for creating smooth UI transitions",
+                "es": "Compara librerías de animación para crear transiciones suaves en la UI"
+            },
+            "packages": [
+                "framer-motion",
+                "gsap",
+                "@motionone/dom"
+            ],
+            "category": "web-development",
+            "subcategory": "animations",
+            "featured": false
+        },
+        {
+            "id": "css-solutions",
+            "title": {
+                "en": "CSS-in-JS Solutions",
+                "es": "Soluciones CSS-in-JS"
+            },
+            "description": {
+                "en": "Compare modern CSS-in-JS and styling solutions",
+                "es": "Compara soluciones modernas de CSS-in-JS y estilos"
+            },
+            "packages": [
+                "tailwindcss",
+                "@emotion/react",
+                "styled-components"
+            ],
+            "category": "web-development",
+            "subcategory": "styling",
+            "featured": false
+        },
+        {
+            "id": "date-libraries",
+            "title": {
+                "en": "Date Manipulation Libraries",
+                "es": "Librerías de Manipulación de Fechas"
+            },
+            "description": {
+                "en": "Compare modern date handling libraries",
+                "es": "Compara librerías modernas de manejo de fechas"
+            },
+            "packages": [
+                "date-fns",
+                "dayjs",
+                "luxon"
+            ],
+            "category": "utilities",
+            "subcategory": "dates",
+            "featured": false
+        }
+    ]
+}

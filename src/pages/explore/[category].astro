@@ -1,0 +1,114 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { PackageList } from '../../components/react/PackageList';
+import { ComparisonSuggestion } from '../../components/react/ComparisonSuggestion';
+import { SectionHeader } from '../../components/react/SectionHeader';
+import categories from '../../data/categories.json';
+import curatedComparisons from '../../data/curated-comparisons.json';
+
+export const prerender = false;
+
+const { category: categoryId } = Astro.params;
+
+// Find the category
+const category = categories.categories.find(c => c.id === categoryId);
+
+if (!category) {
+    return Astro.redirect('/explore');
+}
+
+// Find comparisons for this category
+const categoryComparisons = curatedComparisons.comparisons.filter(
+    c => c.category === categoryId
+);
+
+const title = `${category.name.en} | Explore | PackageScout`;
+---
+
+<Layout title={title}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Breadcrumb -->
+        <nav class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 mb-8">
+            <a href="/explore" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                Explore
+            </a>
+            <span>/</span>
+            <span class="text-slate-900 dark:text-white font-medium">
+                {category.name.en}
+            </span>
+        </nav>
+
+        <!-- Category Header -->
+        <div class="mb-12">
+            <div class="flex items-center gap-4 mb-4">
+                <span class="text-6xl">{category.icon}</span>
+                <div>
+                    <h1 class="text-4xl font-bold text-slate-900 dark:text-white mb-2">
+                        {category.name.en}
+                    </h1>
+                    <p class="text-lg text-slate-600 dark:text-slate-400">
+                        {category.description.en}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Curated Comparisons for this Category -->
+        {categoryComparisons.length > 0 && (
+            <section class="mb-12">
+                <SectionHeader translationKey="recommendedComparisons" client:load />
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {categoryComparisons.map((comparison) => (
+                        <ComparisonSuggestion
+                            key={comparison.id}
+                            id={comparison.id}
+                            title={comparison.title}
+                            description={comparison.description}
+                            packages={comparison.packages}
+                            featured={comparison.featured}
+                            client:load
+                        />
+                    ))}
+                </div>
+            </section>
+        )}
+
+        <!-- Subcategories -->
+        <section>
+            <SectionHeader translationKey="librariesBySubcategory" client:load />
+            <div class="space-y-12">
+                {category.subcategories.map((subcategory) => (
+                    <div key={subcategory.id} class="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700">
+                        <h3 class="text-xl font-semibold text-slate-900 dark:text-white mb-6">
+                            {subcategory.name.en}
+                        </h3>
+                        
+                        <!-- Consolidated Libraries -->
+                        {subcategory.consolidated && subcategory.consolidated.length > 0 && (
+                            <div class="mb-8">
+                                <PackageList
+                                    packages={subcategory.consolidated}
+                                    type="consolidated"
+                                    title="⭐ Consolidated Libraries"
+                                    client:load
+                                />
+                            </div>
+                        )}
+
+                        <!-- Trending Libraries -->
+                        {subcategory.trending && subcategory.trending.length > 0 && (
+                            <div>
+                                <PackageList
+                                    packages={subcategory.trending}
+                                    type="trending"
+                                    title="🔥 Trending Libraries"
+                                    client:load
+                                />
+                            </div>
+                        )}
+                    </div>
+                ))}
+            </div>
+        </section>
+    </div>
+</Layout>

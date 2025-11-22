@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { CategoryCard } from '../components/react/CategoryCard';
+import { ComparisonSuggestion } from '../components/react/ComparisonSuggestion';
+import { PackageSearch } from '../components/react/PackageSearch';
+import { ExploreHero } from '../components/react/ExploreHero';
+import { SectionHeader } from '../components/react/SectionHeader';
+import categories from '../data/categories.json';
+import curatedComparisons from '../data/curated-comparisons.json';
+
+const title = 'Explore NPM Packages | PackageScout';
+const featuredComparisons = curatedComparisons.comparisons.filter(c => c.featured);
+---
+
+<Layout title={title}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Hero Section -->
+        <ExploreHero 
+            title="Explore NPM Packages"
+            subtitle="Discover the best libraries for your next project. Browse by category or search for specific packages."
+            client:load
+        />
+
+        <!-- Search Bar -->
+        <div class="max-w-2xl mx-auto mb-16">
+            <PackageSearch client:load />
+        </div>
+
+        <!-- Featured Comparisons -->
+        {featuredComparisons.length > 0 && (
+            <section class="mb-16">
+                <SectionHeader translationKey="featuredComparisons" client:load />
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {featuredComparisons.map((comparison) => (
+                        <ComparisonSuggestion
+                            key={comparison.id}
+                            id={comparison.id}
+                            title={comparison.title}
+                            description={comparison.description}
+                            packages={comparison.packages}
+                            featured={comparison.featured}
+                            client:load
+                        />
+                    ))}
+                </div>
+            </section>
+        )}
+
+        <!-- Categories Grid -->
+        <section class="mb-16">
+            <SectionHeader translationKey="browseByCategoryTitle" client:load />
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {categories.categories.map((category) => (
+                    <CategoryCard
+                        key={category.id}
+                        id={category.id}
+                        name={category.name}
+                        description={category.description}
+                        icon={category.icon}
+                        subcategoryCount={category.subcategories.length}
+                        client:load
+                    />
+                ))}
+            </div>
+        </section>
+
+        <!-- All Curated Comparisons -->
+        <section>
+            <SectionHeader translationKey="allCuratedComparisons" client:load />
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {curatedComparisons.comparisons
+                    .filter(c => !c.featured)
+                    .map((comparison) => (
+                        <ComparisonSuggestion
+                            key={comparison.id}
+                            id={comparison.id}
+                            title={comparison.title}
+                            description={comparison.description}
+                            packages={comparison.packages}
+                            featured={false}
+                            client:load
+                        />
+                    ))}
+            </div>
+        </section>
+    </div>
+</Layout>
