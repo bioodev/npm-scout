@@ -1,0 +1,8 @@
+# Despliegue SSR de npm-scout en Netlify.
+# El build detecta NETLIFY=true y usa @astrojs/netlify (funciones SSR).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
