@@ -3,7 +3,7 @@ import { createChart, ColorType, LineSeries } from 'lightweight-charts';
 import { useQuery } from '@tanstack/react-query';
 import { Download, ChevronDown } from 'lucide-react';
 import { useTranslation } from '../../i18n/translations';
-import { CACHE_STALE_TIME } from '../../config/cache';
+import { getTrends } from '../../lib/data';
 
 interface TrendChartProps {
     packages: string[];
@@ -19,17 +19,9 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
 
     const { data, isLoading } = useQuery({
         queryKey: ['trends', packages],
-        queryFn: async () => {
-            const res = await fetch('/api/trends', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ packages })
-            });
-            if (!res.ok) throw new Error('Failed to fetch trends');
-            return res.json();
-        },
+        queryFn: () => getTrends(packages),
         enabled: packages.length > 0,
-        staleTime: CACHE_STALE_TIME
+        staleTime: 5 * 60 * 1000
     });
 
     // Detect dark mode
@@ -94,7 +86,7 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
     };
 
     const exportCSV = () => {
-        if (!data?.trends) return;
+        if (!data) return;
 
         try {
             // Prepare CSV data
@@ -102,10 +94,10 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
             const packageData: Record<string, Record<string, number>> = {};
 
             // Collect all dates and organize data by package
-            data.trends.forEach((pkg: any) => {
+            data.forEach((pkg: any) => {
                 const trendData = metric === 'downloads'
-                    ? pkg.downloads.trends
-                    : pkg.jsDelivr?.trends || [];
+                    ? pkg.downloads
+                    : pkg.cdn;
 
                 packageData[pkg.name] = {};
                 trendData.forEach((item: any) => {
@@ -118,10 +110,10 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
             const sortedDates = Array.from(allDates).sort();
 
             // Build CSV
-            const headers = ['Date', ...data.trends.map((pkg: any) => pkg.name)];
+            const headers = ['Date', ...data.map((pkg: any) => pkg.name)];
             const rows = sortedDates.map(date => {
                 const row = [date];
-                data.trends.forEach((pkg: any) => {
+                data.forEach((pkg: any) => {
                     row.push((packageData[pkg.name][date] || 0).toString());
                 });
                 return row.join(',');
@@ -143,7 +135,7 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
     };
 
     useEffect(() => {
-        if (!chartContainerRef.current || !data?.trends) return;
+        if (!chartContainerRef.current || !data) return;
 
         const chart = createChart(chartContainerRef.current, {
             layout: {
@@ -172,10 +164,10 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
             '#8b5cf6', // violet-500
         ];
 
-        data.trends.forEach((pkg: any, index: number) => {
+        data.forEach((pkg: any, index: number) => {
             const trendData = metric === 'downloads'
-                ? pkg.downloads.trends
-                : pkg.jsDelivr?.trends || [];
+                ? pkg.downloads
+                : pkg.cdn;
 
             if (trendData.length === 0) return;
 
@@ -226,7 +218,7 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
         );
     }
 
-    if (!data?.trends || data.trends.length === 0) return null;
+    if (!data || data.length === 0 || data.every((p) => p.downloads.length === 0 && p.cdn.length === 0)) return null;
 
     return (
         <div ref={chartWrapperRef} className="mt-8 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">

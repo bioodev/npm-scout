@@ -10,8 +10,6 @@ export const translations = {
         error: "Error",
         and: "and",
         description: "Description",
-        relatedPackages: "Related Packages",
-        alternatives: "Alternatives",
 
         // Search
         searchPlaceholder: "Search packages (e.g. react, vue, svelte)...",
@@ -37,11 +35,10 @@ export const translations = {
             lastUpdate: "Last Update",
             license: "License",
             openIssues: "Open Issues",
-            security: "Security",
-            commits: "Commits (30d)",
-            pr: "Pull Requests",
-            issues: "Issues",
-            contributors: "Contributors",
+            scorecard: "OpenSSF Scorecard",
+            vulnerabilities: "Vulnerabilities",
+            minGzip: "Bundle (min+gzip)",
+            publishedSize: "Published Size",
             version: "Latest Release",
             jsr: "JSR Score",
             links: "Links"
@@ -52,15 +49,19 @@ export const translations = {
             mostStarred: "Most Starred",
             smallest: "Smallest",
             mostRecent: "Most Recent",
-            mostActive: "Most Active"
+            mostActive: "Most Active",
+            safest: "Safest"
         },
         tooltips: {
             downloads: "Weekly downloads from NPM registry",
-            cdnHits: "Monthly hits from jsDelivr CDN",
+            cdnHits: "Yearly hits from jsDelivr CDN",
             stars: "GitHub repository stars",
             bundleSize: "Minified + Gzipped size",
-            maintenance: "Maintenance score from npms.io",
-            security: "Security score from Socket.dev"
+            maintenance: "Based on the date of the latest published version",
+            scorecard: "OpenSSF Scorecard security score (0-10) of the GitHub repository",
+            vulnerabilities: "Known vulnerabilities (OSV) affecting the latest version",
+            minGzip: "Size of the package when bundled, minified and gzipped (bundlejs)",
+            publishedSize: "Size of the published files on npm, without dependencies"
         },
 
         // Trend Chart
@@ -70,16 +71,6 @@ export const translations = {
         exportSvg: "Export as SVG",
         exportCsv: "Export as CSV",
 
-        // AI Analysis
-        aiTitle: "AI Analysis",
-        aiSummary: "Summary",
-        aiSecurity: "Security",
-        aiAlternatives: "Alternatives",
-        analyzeButton: "Analyze with AI",
-        analyzing: "Analyzing packages...",
-        selectPrompt: "Select an analysis type and click analyze",
-        confidence: "Confidence",
-        sources: "Sources",
 
         // Footer
         builtWith: "Built with",
@@ -132,12 +123,24 @@ export const translations = {
         unpackedSize: "Unpacked Size",
         totalFiles: "Total Files",
         lastPublish: "Last Publish",
-        publishSize: "Publish Size",
-        installSize: "Install Size",
-        retryGitHubData: "Retry GitHub Data",
-        gitHubDataFailed: "GitHub data failed to load",
-        retrying: "Retrying...",
-        exploreTag: "Explore packages with this tag"
+        exploreTag: "Explore packages with this tag",
+        // Static site additions
+        searchPlaceholderShort: "Search packages...",
+        refreshData: "Refresh data",
+        refreshing: "Refreshing...",
+        loadError: "Could not load the comparison data. Please try again.",
+        packageUnavailable: "Not found or the registry did not respond:",
+        noVulnerabilities: "None known",
+        vulnerabilitiesCount: "known",
+        snapshotFrom: "Reference data from",
+        readmeLoading: "Loading README...",
+        githubQuotaNote: "Stars come from deps.dev when the GitHub quota is exhausted.",
+        trendingNow: "Trending",
+        trendingSubtitle: "Fastest-growing packages by npm downloads (last 4 weeks vs. the previous 4). Updated weekly.",
+        trendingDownloadsGrowth: "downloads",
+        trendingStarsDelta: "stars since last snapshot",
+        trendingWeekly: "weekly downloads",
+        trendingCompare: "Compare"
     },
     es: {
         // General
@@ -146,8 +149,6 @@ export const translations = {
         error: "Error",
         and: "y",
         description: "Descripción",
-        relatedPackages: "Paquetes Relacionados",
-        alternatives: "Alternativas",
 
         // Search
         searchPlaceholder: "Buscar paquetes (ej. react, vue, svelte)...",
@@ -173,11 +174,10 @@ export const translations = {
             lastUpdate: "Última Actualización",
             license: "Licencia",
             openIssues: "Issues Abiertos",
-            security: "Seguridad",
-            commits: "Commits (30d)",
-            pr: "Pull Requests",
-            issues: "Issues",
-            contributors: "Contribuidores",
+            scorecard: "OpenSSF Scorecard",
+            vulnerabilities: "Vulnerabilidades",
+            minGzip: "Bundle (min+gzip)",
+            publishedSize: "Tamaño publicado",
             version: "Última Versión",
             jsr: "Puntuación JSR",
             links: "Enlaces"
@@ -188,15 +188,19 @@ export const translations = {
             mostStarred: "Más Estrellas",
             smallest: "Más Pequeño",
             mostRecent: "Más Reciente",
-            mostActive: "Más Activo"
+            mostActive: "Más Activo",
+            safest: "Más seguro"
         },
         tooltips: {
             downloads: "Descargas semanales del registro NPM",
-            cdnHits: "Hits mensuales de jsDelivr CDN",
+            cdnHits: "Hits anuales de jsDelivr CDN",
             stars: "Estrellas del repositorio GitHub",
             bundleSize: "Tamaño Minificado + Gzipped",
-            maintenance: "Puntuación de mantenimiento de npms.io",
-            security: "Puntuación de seguridad de Socket.dev"
+            maintenance: "Según la fecha de la última versión publicada",
+            scorecard: "Puntuación de seguridad OpenSSF Scorecard (0-10) del repositorio de GitHub",
+            vulnerabilities: "Vulnerabilidades conocidas (OSV) que afectan a la última versión",
+            minGzip: "Tamaño del paquete al empaquetarlo, minificado y comprimido con gzip (bundlejs)",
+            publishedSize: "Tamaño de los archivos publicados en npm, sin dependencias"
         },
 
         // Trend Chart
@@ -206,16 +210,6 @@ export const translations = {
         exportSvg: "Exportar como SVG",
         exportCsv: "Exportar como CSV",
 
-        // AI Analysis
-        aiTitle: "Análisis IA",
-        aiSummary: "Resumen",
-        aiSecurity: "Seguridad",
-        aiAlternatives: "Alternativas",
-        analyzeButton: "Analizar con IA",
-        analyzing: "Analizando paquetes...",
-        selectPrompt: "Selecciona un tipo de análisis y haz clic en analizar",
-        confidence: "Confianza",
-        sources: "Fuentes",
 
         // Footer
         builtWith: "Construido con",
@@ -268,12 +262,24 @@ export const translations = {
         unpackedSize: "Tamaño Descomprimido",
         totalFiles: "Archivos Totales",
         lastPublish: "Última Publicación",
-        publishSize: "Tamaño de Publicación",
-        installSize: "Tamaño de Instalación",
-        retryGitHubData: "Reintentar Datos de GitHub",
-        gitHubDataFailed: "Falló la carga de datos de GitHub",
-        retrying: "Reintentando...",
-        exploreTag: "Explorar paquetes con esta etiqueta"
+        exploreTag: "Explorar paquetes con esta etiqueta",
+        // Static site additions
+        searchPlaceholderShort: "Buscar paquetes...",
+        refreshData: "Actualizar datos",
+        refreshing: "Actualizando...",
+        loadError: "No se pudieron cargar los datos de la comparación. Inténtalo de nuevo.",
+        packageUnavailable: "No existe o el registry no respondió:",
+        noVulnerabilities: "Ninguna conocida",
+        vulnerabilitiesCount: "conocidas",
+        snapshotFrom: "Datos de referencia del",
+        readmeLoading: "Cargando README...",
+        githubQuotaNote: "Las estrellas vienen de deps.dev cuando se agota el cupo de GitHub.",
+        trendingNow: "En tendencia",
+        trendingSubtitle: "Paquetes con mayor crecimiento de descargas en npm (últimas 4 semanas frente a las 4 anteriores). Se actualiza cada semana.",
+        trendingDownloadsGrowth: "descargas",
+        trendingStarsDelta: "estrellas desde la instantánea anterior",
+        trendingWeekly: "descargas semanales",
+        trendingCompare: "Comparar"
     }
 };
 

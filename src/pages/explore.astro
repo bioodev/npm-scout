@@ -5,6 +5,8 @@ import { ComparisonSuggestion } from '../components/react/ComparisonSuggestion';
 import { PackageSearch } from '../components/react/PackageSearch';
 import { ExploreHero } from '../components/react/ExploreHero';
 import { SectionHeader } from '../components/react/SectionHeader';
+import { TrendingSection } from '../components/react/TrendingSection';
+import { snapshot } from '../lib/snapshot';
 import categories from '../data/categories.json';
 import curatedComparisons from '../data/curated-comparisons.json';
 
@@ -25,6 +27,11 @@ const featuredComparisons = curatedComparisons.comparisons.filter(c => c.feature
         <div class="max-w-2xl mx-auto mb-16">
             <PackageSearch client:load />
         </div>
+
+        <!-- En tendencia (resumen); se oculta si la instantánea no tiene datos -->
+        {(snapshot.trending?.overall.length ?? 0) > 0 && (
+            <TrendingSection items={snapshot.trending!.overall} limit={6} generatedAt={snapshot.generatedAt} client:load />
+        )}
 
         <!-- Featured Comparisons -->
         {featuredComparisons.length > 0 && (

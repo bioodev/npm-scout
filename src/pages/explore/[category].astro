@@ -4,18 +4,20 @@ import { PackageList } from '../../components/react/PackageList';
 import { ComparisonSuggestion } from '../../components/react/ComparisonSuggestion';
 import { SectionHeader } from '../../components/react/SectionHeader';
 import categories from '../../data/categories.json';
+import { TrendingSection } from '../../components/react/TrendingSection';
+import { snapshot } from '../../lib/snapshot';
 import curatedComparisons from '../../data/curated-comparisons.json';
 
-export const prerender = false;
-
-const { category: categoryId } = Astro.params;
-
-// Find the category
-const category = categories.categories.find(c => c.id === categoryId);
-
-if (!category) {
-    return Astro.redirect('/explore');
+export function getStaticPaths() {
+    return categories.categories.map((category) => ({
+        params: { category: category.id },
+        props: { category }
+    }));
 }
+
+const { category } = Astro.props;
+const categoryId = category.id;
+const trendingItems = snapshot.trending?.byCategory[categoryId] ?? [];
 
 // Find comparisons for this category
 const categoryComparisons = curatedComparisons.comparisons.filter(
@@ -52,6 +54,11 @@ const title = `${category.name.en} | Explore | npm Scout`;
                 </div>
             </div>
         </div>
+
+        <!-- En tendencia (instantánea semanal); se oculta si no hay datos -->
+        {trendingItems.length > 0 && (
+            <TrendingSection items={trendingItems} generatedAt={snapshot.generatedAt} client:load />
+        )}
 
         <!-- Curated Comparisons for this Category -->
         {categoryComparisons.length > 0 && (

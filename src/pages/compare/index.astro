@@ -1,0 +1,9 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { CompareApp } from '../../components/react/CompareApp';
+---
+
+<!-- Página estática única: /compare/a+b se reescribe aquí (public/_redirects) y el cliente lee la URL. -->
+<Layout title="Compare | npm Scout">
+  <CompareApp client:load />
+</Layout>

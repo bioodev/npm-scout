@@ -15,7 +15,7 @@ export const Footer = () => {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <p className="text-center text-sm text-slate-600 dark:text-slate-400">
                         {/* Render placeholder during SSR */}
-                        Built with Astro and Hono.
+                        Built with Astro and React.
                     </p>
                 </div>
             </footer>
@@ -26,7 +26,7 @@ export const Footer = () => {
         <footer className="border-t border-slate-200 dark:border-slate-800 py-8 mt-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <p className="text-center text-sm text-slate-600 dark:text-slate-400">
-                    {t.builtWith} <strong>Astro {t.and} Hono</strong>. {t.developedBy}{' '}
+                    {t.builtWith} <strong>Astro {t.and} React</strong>. {t.developedBy}{' '}
                     <a
                         href="https://github.com/bioodev"
                         target="_blank"
