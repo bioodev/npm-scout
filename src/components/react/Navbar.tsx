@@ -11,7 +11,7 @@ export const Navbar = () => {
                 <div className="flex justify-between h-16 items-center">
                     <div className="flex items-center">
                         <a href="/" className="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                            PackageScout
+                            npm Scout
                         </a>
                     </div>
                     <nav className="flex items-center gap-6">

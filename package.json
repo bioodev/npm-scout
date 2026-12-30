@@ -1,15 +1,17 @@
 {
-  "name": "packagescout",
+  "name": "npm-scout",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "start": "node ./dist/server/entry.mjs",
     "astro": "astro",
     "db:push": "drizzle-kit push"
   },
   "dependencies": {
+    "@astrojs/netlify": "^6.6.5",
     "@astrojs/node": "^9.5.1",
     "@astrojs/react": "^4.4.2",
     "@libsql/client": "^0.15.15",
