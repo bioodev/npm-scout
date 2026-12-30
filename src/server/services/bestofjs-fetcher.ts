@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from './fetch-with-timeout';
 /**
  * Best of JS API Integration
  * Fetches trending projects, rankings, and project details from Best of JS
@@ -63,7 +64,7 @@ export async function fetchTrendingProjects(limit = 10): Promise<BestOfJSProject
     if (cached) return cached;
 
     try {
-        const response = await fetch(`${BESTOFJS_API_BASE}/projects?sort=monthly&limit=${limit}`);
+        const response = await fetchWithTimeout(`${BESTOFJS_API_BASE}/projects?sort=monthly&limit=${limit}`);
         if (!response.ok) throw new Error('Failed to fetch trending projects');
 
         const data: BestOfJSResponse = await response.json();
@@ -86,7 +87,7 @@ export async function fetchProjectsByTag(tag: string, limit = 20): Promise<BestO
     if (cached) return cached;
 
     try {
-        const response = await fetch(`${BESTOFJS_API_BASE}/projects?tags=${tag}&limit=${limit}`);
+        const response = await fetchWithTimeout(`${BESTOFJS_API_BASE}/projects?tags=${tag}&limit=${limit}`);
         if (!response.ok) throw new Error(`Failed to fetch projects for tag: ${tag}`);
 
         const data: BestOfJSResponse = await response.json();
@@ -109,7 +110,7 @@ export async function fetchTags(): Promise<BestOfJSTag[]> {
     if (cached) return cached;
 
     try {
-        const response = await fetch(`${BESTOFJS_API_BASE}/tags`);
+        const response = await fetchWithTimeout(`${BESTOFJS_API_BASE}/tags`);
         if (!response.ok) throw new Error('Failed to fetch tags');
 
         const data: BestOfJSResponse = await response.json();
@@ -132,7 +133,7 @@ export async function searchProjects(query: string, limit = 20): Promise<BestOfJ
     if (cached) return cached;
 
     try {
-        const response = await fetch(`${BESTOFJS_API_BASE}/projects?query=${encodeURIComponent(query)}&limit=${limit}`);
+        const response = await fetchWithTimeout(`${BESTOFJS_API_BASE}/projects?query=${encodeURIComponent(query)}&limit=${limit}`);
         if (!response.ok) throw new Error('Failed to search projects');
 
         const data: BestOfJSResponse = await response.json();

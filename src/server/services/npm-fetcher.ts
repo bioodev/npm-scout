@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from './fetch-with-timeout';
 import fuzzysort from 'fuzzysort';
 
 // Índice público "npm-search" de Algolia (el que usan jsDelivr y los buscadores de paquetes npm).
@@ -15,7 +16,7 @@ export class NpmDataFetcher {
     async search(query: string) {
         try {
             // Search npms.io first (fast, good quality results)
-            const response = await fetch(`https://api.npms.io/v2/search?q=${encodeURIComponent(query)}&size=10`);
+            const response = await fetchWithTimeout(`https://api.npms.io/v2/search?q=${encodeURIComponent(query)}&size=10`);
             if (!response.ok) return [];
             const data = await response.json();
 
@@ -31,7 +32,7 @@ export class NpmDataFetcher {
             if (results.length < 3) {
                 console.log(`[Search] npms.io returned ${results.length} results, complementing with npm registry search...`);
                 try {
-                    const registryResponse = await fetch(`https://registry.npmjs.org/-/v1/search?text=${encodeURIComponent(query)}&size=20`);
+                    const registryResponse = await fetchWithTimeout(`https://registry.npmjs.org/-/v1/search?text=${encodeURIComponent(query)}&size=20`);
 
                     let registryData;
                     if (registryResponse.ok) {
@@ -39,7 +40,7 @@ export class NpmDataFetcher {
                     } else {
                         // Fallback to npmmirror search
                         console.log(`[Search] npm registry search failed, trying npmmirror...`);
-                        const mirrorResponse = await fetch(`https://registry.npmmirror.com/-/v1/search?text=${encodeURIComponent(query)}&size=20`);
+                        const mirrorResponse = await fetchWithTimeout(`https://registry.npmmirror.com/-/v1/search?text=${encodeURIComponent(query)}&size=20`);
                         if (!mirrorResponse.ok) throw new Error('Both npm registry and npmmirror search failed');
                         registryData = await mirrorResponse.json();
                         console.log(`[npmmirror] Successfully searched for "${query}"`);
@@ -122,7 +123,7 @@ export class NpmDataFetcher {
 
     async fetchRelatedPackages(packageName: string, language: string = 'en-US') {
         try {
-            const response = await fetch(`https://npm-compare.com/0_api/${language}/packageDetail/${encodeURIComponent(packageName)}.json`);
+            const response = await fetchWithTimeout(`https://npm-compare.com/0_api/${language}/packageDetail/${encodeURIComponent(packageName)}.json`);
             if (!response.ok) return null;
             const data = await response.json();
 
@@ -138,7 +139,7 @@ export class NpmDataFetcher {
 
     async fetchPackageInfo(packageName: string) {
         try {
-            const response = await fetch(`https://api.npms.io/v2/package/${encodeURIComponent(packageName)}`);
+            const response = await fetchWithTimeout(`https://api.npms.io/v2/package/${encodeURIComponent(packageName)}`);
             if (!response.ok) return null;
             const data = await response.json();
             let readme = data.collected?.metadata?.readme || '';
@@ -168,7 +169,7 @@ export class NpmDataFetcher {
     async fetchBatch(packageNames: string[]) {
         try {
             // npms.io supports mget
-            const response = await fetch('https://api.npms.io/v2/package/mget', {
+            const response = await fetchWithTimeout('https://api.npms.io/v2/package/mget', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(packageNames)
@@ -184,7 +185,7 @@ export class NpmDataFetcher {
 
     async fetchBundleSize(packageName: string, version: string) {
         try {
-            const response = await fetch(
+            const response = await fetchWithTimeout(
                 `https://bundlephobia.com/api/size?package=${packageName}@${version}`,
                 {
                     headers: {
@@ -203,7 +204,7 @@ export class NpmDataFetcher {
     async fetchPackagePhobia(packageName: string, version: string) {
         try {
             console.log(`[PackagePhobia] Fetching data for ${packageName}@${version}`);
-            const response = await fetch(
+            const response = await fetchWithTimeout(
                 `https://packagephobia.com/v2/api.json?p=${packageName}@${version}`,
                 {
                     headers: {
@@ -230,9 +231,9 @@ export class NpmDataFetcher {
     async fetchDownloads(packageName: string) {
         try {
             const [weekly, monthly, yearly] = await Promise.all([
-                fetch(`https://api.npmjs.org/downloads/point/last-week/${packageName}`).then(r => r.ok ? r.json() : null),
-                fetch(`https://api.npmjs.org/downloads/point/last-month/${packageName}`).then(r => r.ok ? r.json() : null),
-                fetch(`https://api.npmjs.org/downloads/point/last-year/${packageName}`).then(r => r.ok ? r.json() : null)
+                fetchWithTimeout(`https://api.npmjs.org/downloads/point/last-week/${packageName}`).then(r => r.ok ? r.json() : null),
+                fetchWithTimeout(`https://api.npmjs.org/downloads/point/last-month/${packageName}`).then(r => r.ok ? r.json() : null),
+                fetchWithTimeout(`https://api.npmjs.org/downloads/point/last-year/${packageName}`).then(r => r.ok ? r.json() : null)
             ]);
 
             return {
@@ -252,15 +253,15 @@ export class NpmDataFetcher {
     async fetchRegistryData(packageName: string) {
         try {
             console.log(`[NPM Registry] Fetching data for ${packageName}`);
-            const response = await fetch(`https://registry.npmjs.org/${packageName}`);
+            const response = await fetchWithTimeout(`https://registry.npmjs.org/${packageName}`);
             if (!response.ok) {
                 console.warn(`[NPM Registry] Failed to fetch ${packageName}: ${response.status}, trying npmmirror...`);
                 // Fallback 1: npmmirror
-                const mirrorResponse = await fetch(`https://registry-direct.npmmirror.com/${encodeURIComponent(packageName)}/latest`);
+                const mirrorResponse = await fetchWithTimeout(`https://registry-direct.npmmirror.com/${encodeURIComponent(packageName)}/latest`);
                 if (!mirrorResponse.ok) {
                     console.warn(`[npmmirror] Failed to fetch ${packageName}, trying cnpmjs...`);
                     // Fallback 2: cnpmjs.org
-                    const cnpmResponse = await fetch(`https://r.cnpmjs.org/${encodeURIComponent(packageName)}`);
+                    const cnpmResponse = await fetchWithTimeout(`https://r.cnpmjs.org/${encodeURIComponent(packageName)}`);
                     if (!cnpmResponse.ok) return null;
                     console.log(`[cnpmjs] Successfully fetched ${packageName}`);
                     return await cnpmResponse.json();
@@ -286,12 +287,12 @@ export class NpmDataFetcher {
             console.error(`[NPM Registry] Error fetching ${packageName}:`, e);
             // Fallback 1: npmmirror on error
             try {
-                const mirrorResponse = await fetch(`https://registry-direct.npmmirror.com/${encodeURIComponent(packageName)}/latest`);
+                const mirrorResponse = await fetchWithTimeout(`https://registry-direct.npmmirror.com/${encodeURIComponent(packageName)}/latest`);
                 if (!mirrorResponse.ok) {
                     console.warn(`[npmmirror] Failed to fetch ${packageName} after error, trying cnpmjs...`);
                     // Fallback 2: cnpmjs.org on error
                     try {
-                        const cnpmResponse = await fetch(`https://r.cnpmjs.org/${encodeURIComponent(packageName)}`);
+                        const cnpmResponse = await fetchWithTimeout(`https://r.cnpmjs.org/${encodeURIComponent(packageName)}`);
                         if (!cnpmResponse.ok) return null;
                         console.log(`[cnpmjs] Successfully fetched ${packageName} after errors`);
                         return await cnpmResponse.json();
@@ -306,7 +307,7 @@ export class NpmDataFetcher {
                 console.error(`[npmmirror] Also failed for ${packageName}:`, mirrorError);
                 // Final attempt: cnpmjs.org
                 try {
-                    const cnpmResponse = await fetch(`https://r.cnpmjs.org/${encodeURIComponent(packageName)}`);
+                    const cnpmResponse = await fetchWithTimeout(`https://r.cnpmjs.org/${encodeURIComponent(packageName)}`);
                     if (!cnpmResponse.ok) return null;
                     console.log(`[cnpmjs] Successfully fetched ${packageName} as final fallback`);
                     return await cnpmResponse.json();
@@ -320,7 +321,7 @@ export class NpmDataFetcher {
 
     async fetchDownloadTrends(packageName: string) {
         try {
-            const response = await fetch(`https://api.npmjs.org/downloads/range/last-year/${packageName}`);
+            const response = await fetchWithTimeout(`https://api.npmjs.org/downloads/range/last-year/${packageName}`);
             if (!response.ok) return [];
             const data = await response.json();
 
@@ -360,7 +361,7 @@ export class NpmDataFetcher {
 
     async fetchCdnTrends(packageName: string) {
         try {
-            const response = await fetch(`https://data.jsdelivr.com/v1/package/npm/${packageName}/stats/date/year`);
+            const response = await fetchWithTimeout(`https://data.jsdelivr.com/v1/package/npm/${packageName}/stats/date/year`);
             if (!response.ok) return [];
             const data = await response.json();
 
@@ -408,7 +409,7 @@ export class NpmDataFetcher {
 
     async fetchJsDelivrStats(packageName: string) {
         try {
-            const response = await fetch(ALGOLIA_NPM_SEARCH_URL, {
+            const response = await fetchWithTimeout(ALGOLIA_NPM_SEARCH_URL, {
                 method: 'POST',
                 headers: {
                     'Accept-Language': 'es-419,es;q=0.5',
@@ -432,7 +433,7 @@ export class NpmDataFetcher {
 
     async fetchJsrStats(packageName: string, npmDescription?: string, npmGitHubRepo?: string) {
         try {
-            const response = await fetch(`https://api.jsr.io/packages?query=${encodeURIComponent(packageName)}`);
+            const response = await fetchWithTimeout(`https://api.jsr.io/packages?query=${encodeURIComponent(packageName)}`);
             if (!response.ok) return null;
             const data = await response.json();
 
@@ -499,7 +500,7 @@ export class NpmDataFetcher {
 
     async fetchSnykScore(packageName: string) {
         try {
-            const response = await fetch(`https://security.snyk.io/package/npm/${packageName}`, {
+            const response = await fetchWithTimeout(`https://security.snyk.io/package/npm/${packageName}`, {
                 headers: {
                     'User-Agent': 'Mozilla/5.0 (compatible; npm-scout/0.1; +https://github.com/bioodev/npm-scout)'
                 }
@@ -519,7 +520,7 @@ export class NpmDataFetcher {
         }
     }
 
-    async fetchGitHubStats(repoUrl: string, retries = 3): Promise<any> {
+    async fetchGitHubStats(repoUrl: string, retries = 1): Promise<any> {
         return this.fetchGitHubStatsWithRetry(repoUrl, retries, 1);
     }
 
@@ -550,27 +551,27 @@ export class NpmDataFetcher {
 
             // Fetch multiple endpoints in parallel (all public, no auth needed)
             const [repoData, commits, prs, issues, releases] = await Promise.all([
-                fetch(`https://api.github.com/repos/${owner}/${cleanRepo}`, { headers })
+                fetchWithTimeout(`https://api.github.com/repos/${owner}/${cleanRepo}`, { headers })
                     .then(r => {
                         console.log(`[GitHub] Repo data status for ${repoFullName}: ${r.status}`);
                         return r.ok ? r.json() : null;
                     }),
-                fetch(`https://api.github.com/repos/${owner}/${cleanRepo}/commits?per_page=100&since=${new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()}`, { headers })
+                fetchWithTimeout(`https://api.github.com/repos/${owner}/${cleanRepo}/commits?per_page=100&since=${new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()}`, { headers })
                     .then(r => {
                         console.log(`[GitHub] Commits status for ${repoFullName}: ${r.status}`);
                         return r.ok ? r.json() : [];
                     }),
-                fetch(`https://api.github.com/repos/${owner}/${cleanRepo}/pulls?state=all&per_page=100`, { headers })
+                fetchWithTimeout(`https://api.github.com/repos/${owner}/${cleanRepo}/pulls?state=all&per_page=100`, { headers })
                     .then(r => {
                         console.log(`[GitHub] PRs status for ${repoFullName}: ${r.status}`);
                         return r.ok ? r.json() : [];
                     }),
-                fetch(`https://api.github.com/repos/${owner}/${cleanRepo}/issues?state=all&per_page=100`, { headers })
+                fetchWithTimeout(`https://api.github.com/repos/${owner}/${cleanRepo}/issues?state=all&per_page=100`, { headers })
                     .then(r => {
                         console.log(`[GitHub] Issues status for ${repoFullName}: ${r.status}`);
                         return r.ok ? r.json() : [];
                     }),
-                fetch(`https://api.github.com/repos/${owner}/${cleanRepo}/releases?per_page=5`, { headers })
+                fetchWithTimeout(`https://api.github.com/repos/${owner}/${cleanRepo}/releases?per_page=5`, { headers })
                     .then(r => {
                         console.log(`[GitHub] Releases status for ${repoFullName}: ${r.status}`);
                         return r.ok ? r.json() : [];

@@ -53,7 +53,7 @@ La búsqueda usa npms.io y completa con la búsqueda del registry ordenada con f
 tendencias usan la API `range/last-year` de npm (agrupada por semana) y `data.jsdelivr.com`.
 GitHub se consulta sin token salvo que exista `GITHUB_TOKEN` (60 req/h sin token).
 
-Ninguna llamada externa tiene timeout. Las que fallan devuelven `null` y la celda muestra N/A.
+Cada llamada externa tiene un límite de 6 s (`EXTERNAL_FETCH_TIMEOUT_MS`, en `fetch-with-timeout.ts`) y GitHub se intenta una sola vez al cargar. Las que fallan devuelven `null` y la celda muestra N/A.
 
 ## Seguridad
 
