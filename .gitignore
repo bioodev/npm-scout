@@ -18,12 +18,9 @@ pnpm-debug.log*
 .env*
 !.env.example
 
-# bases de datos locales
-*.db
-*.db-journal
-*.db-shm
-*.db-wal
-data/*.db
+# instantánea semanal generada por scripts/build-snapshot.mjs
+src/data/snapshot.json
+public/snapshot.json
 
 # agentes y notas locales
 .claude/

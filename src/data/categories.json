@@ -30,6 +30,11 @@
                         "@radix-ui/react-dialog",
                         "tremor",
                         "@mui/joy"
+                    ],
+                    "trendingKeywords": [
+                        "react-components",
+                        "ui-library",
+                        "component-library"
                     ]
                 },
                 {
@@ -50,6 +55,11 @@
                         "@react-spring/web",
                         "lottie-web",
                         "@formkit/auto-animate"
+                    ],
+                    "trendingKeywords": [
+                        "animation",
+                        "framer-motion",
+                        "gsap"
                     ]
                 },
                 {
@@ -70,6 +80,11 @@
                         "linaria",
                         "unocss",
                         "@vanilla-extract/css"
+                    ],
+                    "trendingKeywords": [
+                        "css-in-js",
+                        "tailwind",
+                        "styled-components"
                     ]
                 }
             ]
@@ -106,6 +121,11 @@
                         "bun",
                         "nitropack",
                         "@trpc/server"
+                    ],
+                    "trendingKeywords": [
+                        "web-framework",
+                        "http-server",
+                        "api-framework"
                     ]
                 },
                 {
@@ -124,6 +144,11 @@
                         "prisma",
                         "drizzle-orm",
                         "@mikro-orm/core"
+                    ],
+                    "trendingKeywords": [
+                        "orm",
+                        "query-builder",
+                        "database"
                     ]
                 },
                 {
@@ -142,6 +167,11 @@
                         "@clerk/backend",
                         "@supabase/supabase-js",
                         "lucia"
+                    ],
+                    "trendingKeywords": [
+                        "authentication",
+                        "oauth",
+                        "jwt"
                     ]
                 }
             ]
@@ -177,6 +207,11 @@
                         "pinia",
                         "@tanstack/react-query",
                         "valtio"
+                    ],
+                    "trendingKeywords": [
+                        "state-management",
+                        "react-state",
+                        "store"
                     ]
                 },
                 {
@@ -194,6 +229,11 @@
                         "@trpc/server",
                         "graphql-yoga",
                         "mercurius"
+                    ],
+                    "trendingKeywords": [
+                        "data-fetching",
+                        "react-query",
+                        "cache"
                     ]
                 }
             ]
@@ -226,6 +266,11 @@
                         "remeda",
                         "immer",
                         "zod"
+                    ],
+                    "trendingKeywords": [
+                        "utility",
+                        "lodash",
+                        "functional"
                     ]
                 },
                 {
@@ -242,6 +287,11 @@
                     "trending": [
                         "luxon",
                         "date-fns"
+                    ],
+                    "trendingKeywords": [
+                        "date",
+                        "datetime",
+                        "date-time"
                     ]
                 },
                 {
@@ -258,6 +308,11 @@
                         "ky",
                         "got",
                         "ofetch"
+                    ],
+                    "trendingKeywords": [
+                        "http-client",
+                        "fetch",
+                        "request"
                     ]
                 }
             ]
@@ -290,6 +345,11 @@
                         "vitest",
                         "@playwright/test",
                         "cypress"
+                    ],
+                    "trendingKeywords": [
+                        "testing",
+                        "test-runner",
+                        "unit-testing"
                     ]
                 },
                 {
@@ -305,6 +365,11 @@
                     "trending": [
                         "msw",
                         "miragejs"
+                    ],
+                    "trendingKeywords": [
+                        "mock",
+                        "msw",
+                        "stub"
                     ]
                 }
             ]
@@ -336,6 +401,11 @@
                         "vite",
                         "esbuild",
                         "turbo"
+                    ],
+                    "trendingKeywords": [
+                        "bundler",
+                        "build-tool",
+                        "vite"
                     ]
                 },
                 {
@@ -352,6 +422,11 @@
                     "trending": [
                         "@biomejs/biome",
                         "oxlint"
+                    ],
+                    "trendingKeywords": [
+                        "linter",
+                        "eslint",
+                        "formatter"
                     ]
                 },
                 {
@@ -369,6 +444,11 @@
                         "@playwright/test",
                         "cypress",
                         "webdriverio"
+                    ],
+                    "trendingKeywords": [
+                        "e2e",
+                        "browser-testing",
+                        "playwright"
                     ]
                 }
             ]
@@ -401,6 +481,11 @@
                         "@visx/visx",
                         "recharts",
                         "plotly.js"
+                    ],
+                    "trendingKeywords": [
+                        "charts",
+                        "data-visualization",
+                        "d3"
                     ]
                 }
             ]
@@ -433,6 +518,11 @@
                         "yup",
                         "react-hook-form",
                         "vest"
+                    ],
+                    "trendingKeywords": [
+                        "forms",
+                        "form-validation",
+                        "react-form"
                     ]
                 }
             ]
@@ -464,6 +554,11 @@
                         "@lingui/react",
                         "@formatjs/intl",
                         "rosetta"
+                    ],
+                    "trendingKeywords": [
+                        "i18n",
+                        "internationalization",
+                        "localization"
                     ]
                 }
             ]
@@ -496,6 +591,11 @@
                         "@sveltejs/kit",
                         "remix",
                         "@builder.io/qwik-city"
+                    ],
+                    "trendingKeywords": [
+                        "meta-framework",
+                        "ssr",
+                        "fullstack-framework"
                     ]
                 }
             ]
