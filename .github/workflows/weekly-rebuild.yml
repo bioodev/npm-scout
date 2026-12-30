@@ -1,0 +1,21 @@
+name: Rebuild semanal
+
+# Dispara el build hook de Netlify para regenerar la instantánea de datos (scripts/build-snapshot.mjs).
+on:
+  schedule:
+    - cron: '0 6 * * 1' # lunes 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar build de Netlify
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
+            echo "::warning::El secreto NETLIFY_BUILD_HOOK no está definido; no se dispara ningún build."
+            exit 0
+          fi
+          curl -fsS -X POST "$NETLIFY_BUILD_HOOK"
