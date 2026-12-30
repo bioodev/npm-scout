@@ -2,77 +2,69 @@
 
 ## Estado actual
 
-Aplicación Astro 5 en modo SSR con una API Hono montada dentro. No usa base de datos ni guarda
-estado en el servidor: cada búsqueda o comparación consulta servicios públicos en el momento.
-Sin pruebas automatizadas.
+Sitio 100 % estático generado con Astro 5 (sin adaptador ni funciones). El navegador consulta
+directamente fuentes públicas con CORS; no hay servidor, API propia ni base de datos. Una
+instantánea semanal precalcula datos de los paquetes curados y las tendencias. Sin pruebas
+automatizadas. Decisión y motivos: [plan](plans/2026-12-30-plan-sitio-estatico.md).
 
 ## Componentes
 
 | Componente | Ubicación | Función |
 |---|---|---|
-| Páginas Astro | `src/pages/` | `index` y `explore` se prerenderizan; `compare/[...libs]` y `explore/[category]` se renderizan por petición. |
-| Puente API | `src/pages/api/[...route].ts` | Pasa GET/POST/PUT/DELETE/PATCH de `/api/*` a `app.fetch()` de Hono. |
-| App Hono | `src/server/index.ts` | `basePath('/api')`, CORS y registro de rutas. |
-| Rutas | `src/server/routes/` | Ver tabla de endpoints. |
-| `NpmDataFetcher` | `src/server/services/npm-fetcher.ts` | Todas las llamadas externas, respaldos y reintentos. |
-| Best of JS | `src/server/services/bestofjs-fetcher.ts` | Proyectos en tendencia y etiquetas, con caché en memoria. |
-| Caché HTTP | `src/server/middleware/cache.ts` | `Cache-Control` según `CACHE_MAX_AGE` y `CACHE_SWR`. |
-| Islas React | `src/components/react/` | Tabla, búsqueda, gráficos, modal de README, idioma y tema. |
-| Estado cliente | `src/lib/react-query.ts`, `src/stores/` | TanStack Query (caché de 5 min) y Nanostores para el idioma. |
+| Páginas Astro | `src/pages/` | `index`, `explore`, `explore/[category]` (getStaticPaths) y `compare/index` se prerenderizan. |
+| Comparación | `src/pages/compare/index.astro`, `CompareApp.tsx` | Una página única; el cliente lee `location.pathname` (`/compare/a+b`) o `?p=a+b`. `public/_redirects`: `/compare/*  /compare/  200`. |
+| Capa de datos | `src/lib/data/` | `sources.ts` (una función por fuente), `http.ts` (`fetchJson`, timeout 6 s, un reintento ante 429), `cache.ts`, `index.ts` (`searchPackages`, `getPackageData`, `getTrends`). |
+| Caché local | `src/lib/data/cache.ts` | localStorage por paquete, TTL 24 h, versión de esquema en la clave (`npm-scout:v1:`); tolera almacenamiento lleno o ausente. |
+| Instantánea | `scripts/build-snapshot.mjs`, `src/lib/snapshot.ts` | Ver más abajo. |
+| Islas React | `src/components/react/` | Tabla, búsqueda, gráficos, tendencias, modal de README, idioma y tema. |
+| Estado cliente | `src/lib/react-query.ts`, `src/stores/` | TanStack Query y Nanostores (idioma). |
 | Fondo animado | `src/components/ThreeShader.astro`, `src/scripts/`, `src/shaders/` | Ver [hero-dithering.md](hero-dithering.md). |
-| Base de datos | `src/lib/db/` | Cliente libSQL + esquema Drizzle. Ningún módulo lo importa todavía. |
 
-## Endpoints
+## Fuentes de datos (todas desde el navegador)
 
-| Método y ruta | Qué devuelve | Usado por la UI |
-|---|---|---|
-| `GET /api/packages/search?q=` | Hasta 10 paquetes con descargas | Sí |
-| `POST /api/compare` `{packages, language}` | Datos combinados por paquete | Sí |
-| `POST /api/trends` `{packages}` | Descargas semanales y hits de CDN del último año | Sí |
-| `GET /api/categories`, `/:id`, `/:cat/:sub/packages` | Datos de `categories.json` | No (las páginas leen el JSON) |
-| `GET /api/categories/comparisons/curated` | Comparaciones curadas | No |
-| `GET /api/categories/comparisons/trending`, `/bestofjs/tags[/:tag]` | Best of JS | No |
-| `POST /api/retry/github/:package` | Reintenta las estadísticas de GitHub | Solo `RetryButton`, sin uso |
-| `GET /api/ai/status` | `{enabled: false}` | Sí, para ocultar el panel |
-| `POST /api/ai/analyze` | 501: IA desactivada | No |
+- **registry de npm** (`/<pkg>/latest`, búsqueda): versión, licencia, keywords, repositorio,
+  `dist.unpackedSize` y `fileCount`. Respaldo: npmmirror. El README sale de jsDelivr y, si falla, del
+  registry (se pide solo al abrir el modal).
+- **api.npmjs.org** `range/last-year`: una llamada por paquete da descargas semana/mes/año y la
+  tendencia semanal (la API responde 429 ante ráfagas).
+- **bundlejs**: tamaño min y min+gzip (`size.rawUncompressedSize`, `rawCompressedSize`); puede tardar.
+- **GitHub** `repos/<owner>/<repo>` (cupo de 60/h por visitante) con respaldo **deps.dev**
+  `projects/github.com%2F<owner>%2F<repo>`; deps.dev también da la fecha de publicación de la versión.
+- **OpenSSF Scorecard** (`score` 0-10) y **OSV** (`POST /v1/query`, cantidad de `vulns`).
+- **jsDelivr** (hits anuales y tendencia) y **JSR** (paquete equivalente y puntuación).
 
-## Fuentes de datos
+Paquetes con scope: `@scope%2Fname` en el registry, ruta literal en el resto. Cada fuente que falla
+devuelve `null` y la celda muestra N/A.
 
-`POST /api/compare` hace, por paquete y en paralelo:
+## Instantánea semanal
 
-- **npms.io** (`/v2/package/mget`): metadatos base y datos de GitHub agregados.
-- **npm registry**: última versión, fechas, README, keywords. Respaldo: npmmirror y cnpmjs.
-- **API de descargas de npm**: semana, mes y año.
-- **Bundlephobia** y **PackagePhobia**: tamaño minificado, gzip, publicación e instalación.
-- **jsDelivr** vía el índice público `npm-search` de Algolia: hits de CDN y tipos de módulo.
-- **JSR**: si existe el paquete equivalente, y su puntuación.
-- **Snyk**: puntuación de salud, extraída de la página pública del paquete.
-- **npm-compare.com**: paquetes relacionados y su descripción, según idioma.
+`scripts/build-snapshot.mjs` (Node 22, fetch nativo, concurrencia 4, timeouts de 6 s, tope de 12 min)
+se ejecuta como `prebuild` y escribe `src/data/snapshot.json` y `public/snapshot.json` (ignorados por
+git). Contiene `generatedAt`, los datos de los ~136 paquetes curados (estrellas por deps.dev, sin
+GitHub), `starsIndex` y `trending`. Si falla, escribe `{generatedAt:null,packages:{}}` y sale con 0.
+La UI la usa como `initialData` de TanStack Query y siempre revalida en segundo plano.
 
-La búsqueda usa npms.io y completa con la búsqueda del registry ordenada con fuzzysort. Las
-tendencias usan la API `range/last-year` de npm (agrupada por semana) y `data.jsdelivr.com`.
-GitHub se consulta sin token salvo que exista `GITHUB_TOKEN` (60 req/h sin token).
-
-Cada llamada externa tiene un límite de 6 s (`EXTERNAL_FETCH_TIMEOUT_MS`, en `fetch-with-timeout.ts`) y GitHub se intenta una sola vez al cargar. Las que fallan devuelven `null` y la celda muestra N/A.
+**En tendencia:** candidatos por palabra clave (`trendingKeywords` por subcategoría, búsqueda del
+registry, máximo 300) más los curados; filtro de ≥ 2.000 descargas semanales (y ≥ 500 en el periodo
+previo), sin publicar en un año descartado; orden por crecimiento de descargas (28 días frente a los 28
+anteriores, consulta bulk de api.npmjs.org para no-scoped). El Δ de estrellas compara contra la
+instantánea publicada antes (`SNAPSHOT_PREVIOUS_URL`, por defecto
+`https://npm-scout.netlify.app/snapshot.json`; tolera 404), por eso aparece desde la segunda
+instantánea. `explore` y `explore/[category]` ocultan la sección si no hay datos.
 
 ## Seguridad
 
-- No hay secretos en el cliente. `PUBLIC_CACHE_STALE_TIME` es la única variable pública.
-- La clave de Algolia en `npm-fetcher.ts` es la pública de solo búsqueda que usa jsDelivr; está
-  documentada en `.gitleaksignore`.
-- No hay proveedor de IA, por lo que no existe clave de IA.
+- No hay secretos ni variables de entorno; el sitio no tiene backend.
+- Las peticiones a GitHub van sin token desde el navegador de cada visitante.
+- `.gitleaksignore` conserva la huella histórica de la clave pública de Algolia (ya no está en el código).
 
 ## Dependencias principales
 
-Astro 5, `@astrojs/react`, `@astrojs/node`, `@astrojs/netlify`, Hono 4, React 19, TanStack
-Query 5, Nanostores, Tailwind CSS 4, lightweight-charts, Three.js, react-markdown, fuzzysort,
-Drizzle ORM y `@libsql/client`.
+Astro 5, `@astrojs/react`, React 19, TanStack Query 5, Nanostores, Tailwind CSS 4,
+lightweight-charts, Three.js, react-markdown, fuzzysort.
 
 ## Infraestructura
 
-- **Local / Node**: `npm run build && npm start` (adaptador Node standalone).
-- **Netlify**: `netlify.toml` ejecuta `npm run build`; con `NETLIFY=true` el adaptador es
-  `@astrojs/netlify` y genera una función SSR en `.netlify/` más estáticos en `dist/`. Ninguna
-  variable es obligatoria; `GITHUB_TOKEN` es recomendable.
-- **Base de datos**: Turso o un archivo libSQL local (`file:local.db`), solo para `db:push` hasta
-  que alguna ruta la use.
+- **Netlify** (estático): `netlify.toml` con `npm run build`, `dist`, `NODE_VERSION=22`.
+- **Rebuild semanal**: `.github/workflows/weekly-rebuild.yml` (lunes 06:00 UTC o manual) hace POST al
+  build hook guardado en el secreto `NETLIFY_BUILD_HOOK`; sin secreto avisa y sale con 0.
