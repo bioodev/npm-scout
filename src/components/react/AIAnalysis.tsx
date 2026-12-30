@@ -39,6 +39,17 @@ function AIAnalysisBase({ packages }: AIAnalysisProps) {
         enabled: false // Passive listener
     });
 
+    // El panel solo se muestra si el servidor tiene la IA habilitada.
+    const { data: aiStatus } = useQuery({
+        queryKey: ['ai-status'],
+        queryFn: async () => {
+            const res = await fetch('/api/ai/status');
+            if (!res.ok) return { enabled: false };
+            return res.json() as Promise<{ enabled: boolean }>;
+        },
+        staleTime: Infinity,
+    });
+
     const analysis = mutation.data;
     const isLoading = mutation.isPending;
 
@@ -48,7 +59,7 @@ function AIAnalysisBase({ packages }: AIAnalysisProps) {
 
     // Don't render if no packages are loaded or comparison data is empty
     const hasValidData = comparisonData?.comparison?.packages && comparisonData.comparison.packages.length > 0;
-    if (!hasValidData) {
+    if (!hasValidData || !aiStatus?.enabled) {
         return null;
     }
 

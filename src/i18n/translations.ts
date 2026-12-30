@@ -4,7 +4,7 @@ import { languageStore } from '../stores/languageStore';
 export const translations = {
     en: {
         // General
-        appName: "PackageScout",
+        appName: "npm Scout",
         loading: "Loading...",
         error: "Error",
         and: "and",
@@ -24,7 +24,7 @@ export const translations = {
         home: "Home",
         heroTitle: "Find the perfect",
         heroTitleHighlight: "package",
-        heroSubtitle: "Compare download trends, bundle size, maintenance scores, and get AI-powered insights for your next project.",
+        heroSubtitle: "Compare download trends, bundle size, maintenance scores and GitHub activity before choosing your next dependency.",
 
         // Comparison Table
         metrics: {
@@ -81,7 +81,7 @@ export const translations = {
         sources: "Sources",
 
         // Footer
-        builtWith: "Built with Astro, Hono, and Turso.",
+        builtWith: "Built with",
         developedBy: "Developed by",
 
         // New Additions
@@ -106,7 +106,7 @@ export const translations = {
             stable: "Stable",
             recentUpdate: "Recent Update"
         },
-        poweredBy: "Powered by Google Gemini 1.5 Flash",
+        poweredBy: "Experimental",
         readme: "README",
         noReadme: "No README available for this package.",
 
@@ -140,7 +140,7 @@ export const translations = {
     },
     es: {
         // General
-        appName: "PackageScout",
+        appName: "npm Scout",
         loading: "Cargando...",
         error: "Error",
         and: "y",
@@ -160,7 +160,7 @@ export const translations = {
         home: "Inicio",
         heroTitle: "Encuentra el paquete",
         heroTitleHighlight: "perfecto",
-        heroSubtitle: "Compara tendencias de descarga, tamaño del bundle, puntuaciones de mantenimiento y obtén insights con IA para tu próximo proyecto.",
+        heroSubtitle: "Compara tendencias de descarga, tamaño del bundle, puntuaciones de mantenimiento y actividad en GitHub antes de elegir tu próxima dependencia.",
 
         // Comparison Table
         metrics: {
@@ -217,7 +217,7 @@ export const translations = {
         sources: "Fuentes",
 
         // Footer
-        builtWith: "Construido con Astro, Hono y Turso.",
+        builtWith: "Construido con",
         developedBy: "Desarrollado por",
 
         // New Additions
@@ -242,7 +242,7 @@ export const translations = {
             stable: "Estable",
             recentUpdate: "Actualización Reciente"
         },
-        poweredBy: "Impulsado por Google Gemini 1.5 Flash",
+        poweredBy: "Experimental",
         readme: "README",
         noReadme: "No hay README disponible para este paquete.",
 
