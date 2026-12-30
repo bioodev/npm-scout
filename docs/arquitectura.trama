@@ -1,0 +1,72 @@
+trama 1
+id: npm-scout-arquitectura
+tipo: arquitectura
+titulo: npm Scout
+subtitulo: Un servidor Astro con API Hono que reúne datos públicos de paquetes npm
+fuente: Código de npm-scout (src/)
+icono: package-variant-closed
+autor: bioodev
+fecha: dic 2026
+
+insignia: TypeScript | application-brackets-outline
+insignia: Astro SSR + Hono | api
+insignia: licencia MIT | license
+
+zona cliente : NAVEGADOR
+  icono: monitor
+  color: 1
+zona app : NPM SCOUT · servidor Astro
+  icono: package-variant-closed
+  color: 2
+  borde: punteado
+zona fuentes : FUENTES PÚBLICAS
+  icono: api
+  color: 3
+
+nodo persona [cliente] 🧑 Persona
+  detalle: busca y compara
+  icono: account
+nodo islas [cliente] ⚛️ Islas React
+  detalle: TanStack Query
+  icono: application-brackets-outline
+nodo paginas [app] 📄 Páginas Astro
+  detalle: SSR · /compare · /explore
+  icono: text-box-outline
+nodo api [app] 🔌 API Hono
+  detalle: /api/* · caché HTTP
+  icono: api
+nodo fetcher [app] 🧩 NpmDataFetcher
+  detalle: agrega · respaldos · reintentos
+  icono: tools
+  columna: 2
+nodo npm [fuentes] 📦 npm registry · npms.io
+  detalle: metadatos · descargas
+  icono: package-variant-closed
+nodo github [fuentes] 🐙 GitHub API
+  detalle: estrellas · issues
+  icono: github
+nodo cdn [fuentes] 📊 jsDelivr
+  detalle: hits de CDN
+  icono: chart-box-outline
+nodo otros [fuentes] 🔎 Snyk · JSR · npm-compare
+  detalle: seguridad · relacionados
+  icono: lock-open-outline
+
+persona -> paginas : 1
+  ruta: 1
+islas -> api : 2
+  ruta: 2
+api -> fetcher
+  ruta: 2
+fetcher -> npm
+fetcher -> github
+fetcher -> cdn
+fetcher -> otros
+
+leyenda: 1 | navegación con render en servidor
+leyenda: 2 | consultas JSON desde las islas
+cifra: 6 | grupos en /api | api
+cifra: 2 | idiomas | book-alphabet
+limite: Sin base de datos en uso | database
+limite: Insights de IA desactivados | robot-outline
+limite: Depende de APIs de terceros | alert-circle-outline
