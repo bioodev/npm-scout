@@ -1,0 +1,5 @@
+# Falso positivo: clave pública de SOLO BÚSQUEDA del índice "npm-search" de Algolia (app OFCNCOG2CU),
+# la misma que el sitio de jsDelivr y los buscadores de paquetes npm envían desde el navegador.
+# No da permisos de escritura. Hoy vive como constante comentada en src/server/services/npm-fetcher.ts;
+# esta huella corresponde a su ubicación anterior en el commit inicial.
+56fc7d47530085d38cd8931235fbaeea54e76e97:src/server/services/npm-fetcher.ts:algolia-api-key:400

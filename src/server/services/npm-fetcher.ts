@@ -1,5 +1,16 @@
 import fuzzysort from 'fuzzysort';
 
+// Índice público "npm-search" de Algolia (el que usan jsDelivr y los buscadores de paquetes npm).
+// Esta es la clave pública de SOLO BÚSQUEDA que el propio sitio envía desde el navegador:
+// no es un secreto ni da permisos de escritura. Ver .gitleaksignore.
+const ALGOLIA_NPM_SEARCH_APP_ID = 'OFCNCOG2CU';
+const ALGOLIA_NPM_SEARCH_PUBLIC_KEY = 'f54e21fa3a2a0160595bb058179bfb1e';
+const ALGOLIA_NPM_SEARCH_URL =
+    `https://ofcncog2cu-dsn.algolia.net/1/indexes/npm-search/query` +
+    `?x-algolia-agent=Algolia%20for%20JavaScript%20(3.35.1)%3B%20Browser%20(lite)` +
+    `&x-algolia-application-id=${ALGOLIA_NPM_SEARCH_APP_ID}` +
+    `&x-algolia-api-key=${ALGOLIA_NPM_SEARCH_PUBLIC_KEY}`;
+
 export class NpmDataFetcher {
     async search(query: string) {
         try {
@@ -196,7 +207,7 @@ export class NpmDataFetcher {
                 `https://packagephobia.com/v2/api.json?p=${packageName}@${version}`,
                 {
                     headers: {
-                        'User-Agent': 'PackageScout - https://packagescout.dev'
+                        'User-Agent': 'npm-scout (+https://github.com/bioodev/npm-scout)'
                     }
                 }
             );
@@ -397,7 +408,7 @@ export class NpmDataFetcher {
 
     async fetchJsDelivrStats(packageName: string) {
         try {
-            const response = await fetch('https://ofcncog2cu-dsn.algolia.net/1/indexes/npm-search/query?x-algolia-agent=Algolia%20for%20JavaScript%20(3.35.1)%3B%20Browser%20(lite)&x-algolia-application-id=OFCNCOG2CU&x-algolia-api-key=f54e21fa3a2a0160595bb058179bfb1e', {
+            const response = await fetch(ALGOLIA_NPM_SEARCH_URL, {
                 method: 'POST',
                 headers: {
                     'Accept-Language': 'es-419,es;q=0.5',
@@ -490,7 +501,7 @@ export class NpmDataFetcher {
         try {
             const response = await fetch(`https://security.snyk.io/package/npm/${packageName}`, {
                 headers: {
-                    'User-Agent': 'Mozilla/5.0 (compatible; PackageScout/1.0; +https://packagescout.dev)'
+                    'User-Agent': 'Mozilla/5.0 (compatible; npm-scout/0.1; +https://github.com/bioodev/npm-scout)'
                 }
             });
             if (!response.ok) return null;
@@ -529,8 +540,13 @@ export class NpmDataFetcher {
 
             const headers: Record<string, string> = {
                 'Accept': 'application/vnd.github.v3+json',
-                'User-Agent': 'PackageScout'
+                'User-Agent': 'npm-scout'
             };
+
+            // Token opcional (solo servidor) para subir el límite de la API de GitHub de 60 a 5000 req/h.
+            if (process.env.GITHUB_TOKEN) {
+                headers['Authorization'] = `Bearer ${process.env.GITHUB_TOKEN}`;
+            }
 
             // Fetch multiple endpoints in parallel (all public, no auth needed)
             const [repoData, commits, prs, issues, releases] = await Promise.all([
