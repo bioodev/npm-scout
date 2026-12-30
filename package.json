@@ -4,17 +4,14 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/build-snapshot.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "start": "node ./dist/server/entry.mjs",
-    "astro": "astro",
-    "db:push": "drizzle-kit push"
+    "snapshot": "node scripts/build-snapshot.mjs",
+    "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/netlify": "^6.6.5",
-    "@astrojs/node": "^9.5.1",
     "@astrojs/react": "^4.4.2",
-    "@libsql/client": "^0.15.15",
     "@nanostores/react": "^1.0.0",
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.1.17",
@@ -23,10 +20,7 @@
     "@types/react-dom": "^19.2.3",
     "@types/three": "^0.181.0",
     "astro": "^5.16.0",
-    "clsx": "^2.1.1",
-    "drizzle-orm": "^0.44.7",
     "fuzzysort": "^3.1.0",
-    "hono": "^4.10.6",
     "lightweight-charts": "^5.0.9",
     "lucide-react": "^0.554.0",
     "nanostores": "^1.1.0",
@@ -35,13 +29,7 @@
     "react-markdown": "^10.1.0",
     "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.1",
-    "tailwind-merge": "^3.4.0",
     "tailwindcss": "^4.1.17",
-    "three": "^0.181.2",
-    "zod": "^3.25.76"
-  },
-  "devDependencies": {
-    "dotenv": "^17.2.3",
-    "drizzle-kit": "^0.31.7"
+    "three": "^0.181.2"
   }
 }

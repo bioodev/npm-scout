@@ -1,0 +1,2 @@
+# /compare/a+b se sirve con la página estática /compare/; el cliente lee los paquetes de la URL.
+/compare/*  /compare/  200

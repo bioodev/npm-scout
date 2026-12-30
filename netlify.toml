@@ -1,10 +1,7 @@
-# Despliegue SSR de npm-scout en Netlify.
-# El build detecta NETLIFY=true y usa @astrojs/netlify (funciones SSR).
+# Despliegue estático de npm-scout en Netlify (sin funciones).
 [build]
   command = "npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
-  # El CLI de Netlify no define NETLIFY=true en builds locales (`netlify deploy --build`).
-  DEPLOY_TARGET = "netlify"
