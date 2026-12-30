@@ -1,5 +1,6 @@
 import { useStore } from '@nanostores/react';
-import { languageStore } from '../stores/languageStore';
+import { useEffect, useState } from 'react';
+import { languageStore, type Language } from '../stores/languageStore';
 
 export const translations = {
     en: {
@@ -276,7 +277,14 @@ export const translations = {
     }
 };
 
-export const useTranslation = () => {
+// El HTML del servidor siempre sale en inglés: no conoce localStorage ni navigator.language.
+// Hasta que la isla hidrata se devuelve 'en' para que el primer render coincida con el del
+// servidor (si no, React lanza el error #418); después se aplica el idioma del usuario.
+export const useLanguage = (): Language => {
     const lang = useStore(languageStore);
-    return translations[lang];
+    const [hydrated, setHydrated] = useState(false);
+    useEffect(() => setHydrated(true), []);
+    return hydrated ? lang : 'en';
 };
+
+export const useTranslation = () => translations[useLanguage()];

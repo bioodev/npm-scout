@@ -1,10 +1,10 @@
-import { useStore } from '@nanostores/react';
-import { languageStore, setLanguage } from '../../stores/languageStore';
+import { setLanguage } from '../../stores/languageStore';
+import { useLanguage } from '../../i18n/translations';
 import { Languages, ChevronDown } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 
 export const LanguageSelector = () => {
-    const lang = useStore(languageStore);
+    const lang = useLanguage();
     const [isOpen, setIsOpen] = useState(false);
     const [mounted, setMounted] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);

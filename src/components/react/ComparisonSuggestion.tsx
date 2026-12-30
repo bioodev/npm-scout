@@ -1,4 +1,4 @@
-import { useTranslation } from '../../i18n/translations';
+import { useLanguage, useTranslation } from '../../i18n/translations';
 import { ArrowRight } from 'lucide-react';
 
 interface ComparisonSuggestionProps {
@@ -17,7 +17,7 @@ interface ComparisonSuggestionProps {
 
 export const ComparisonSuggestion = ({ id, title, description, packages, featured }: ComparisonSuggestionProps) => {
     const t = useTranslation();
-    const lang = typeof window !== 'undefined' ? (localStorage.getItem('language') as 'en' | 'es' || 'en') : 'en';
+    const lang = useLanguage();
 
     const comparisonUrl = `/compare/${packages.join('+')}`;
 

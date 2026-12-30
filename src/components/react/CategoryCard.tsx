@@ -1,4 +1,4 @@
-import { useTranslation } from '../../i18n/translations';
+import { useLanguage, useTranslation } from '../../i18n/translations';
 
 interface CategoryCardProps {
     id: string;
@@ -16,7 +16,7 @@ interface CategoryCardProps {
 
 export const CategoryCard = ({ id, name, description, icon, subcategoryCount }: CategoryCardProps) => {
     const t = useTranslation();
-    const lang = typeof window !== 'undefined' ? (localStorage.getItem('language') as 'en' | 'es' || 'en') : 'en';
+    const lang = useLanguage();
 
     return (
         <a
