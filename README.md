@@ -11,7 +11,7 @@ desarrollan en JavaScript o TypeScript y quieren decidir con datos y no solo por
 ![React 19](https://img.shields.io/badge/React-19-61DAFB)
 ![Estado: temprano](https://img.shields.io/badge/estado-temprano-orange)
 
-**Demo:** <!-- DEMO -->
+**Demo:** https://npm-scout.netlify.app
 
 ## Capturas
 

@@ -6,3 +6,5 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # El CLI de Netlify no define NETLIFY=true en builds locales (`netlify deploy --build`).
+  DEPLOY_TARGET = "netlify"
