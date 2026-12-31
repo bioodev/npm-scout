@@ -37,6 +37,7 @@ const init = () => {
         alpha: true
     });
     renderer.setPixelRatio(window.devicePixelRatio);
+    canvas.setAttribute('aria-hidden', 'true');
     bg.appendChild(canvas);
 
     const MAX_CLICKS = 10;
@@ -75,23 +76,49 @@ const init = () => {
     };
     canvas.addEventListener('pointerdown', handlePointerDown);
 
+    let raf = 0;
     const resize = () => {
         const w = bg.clientWidth;
         const h = bg.clientHeight;
         renderer.setSize(w, h, false);
         uniforms.uResolution.value.set(w, h);
+        if (!raf) renderer.render(scene, camera); // fotograma estático tras redimensionar
     };
     window.addEventListener('resize', resize);
     resize();
 
     const clock = new THREE.Clock();
-    let raf = 0;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = true; // canvas dentro del viewport
     const animate = () => {
         uniforms.uTime.value = clock.getElapsedTime();
         renderer.render(scene, camera);
         raf = requestAnimationFrame(animate);
     };
-    animate();
+    // Bucle activo solo si el usuario admite movimiento, la pestaña está visible y el canvas en pantalla.
+    const sync = () => {
+        const shouldRun = !reduceMotion.matches && !document.hidden && visible;
+        if (shouldRun && !raf) {
+            clock.start();
+            animate();
+        } else if (!shouldRun && raf) {
+            cancelAnimationFrame(raf);
+            raf = 0;
+        }
+        // Con movimiento reducido (o en pausa) queda un fotograma estático.
+        if (!raf) {
+            uniforms.uTime.value = 0;
+            renderer.render(scene, camera);
+        }
+    };
+    const io = new IntersectionObserver((entries) => {
+        visible = entries[entries.length - 1].isIntersecting;
+        sync();
+    });
+    io.observe(canvas);
+    document.addEventListener('visibilitychange', sync);
+    reduceMotion.addEventListener('change', sync);
+    sync();
 
     // Theme observer
     const updateThemeColors = () => {
@@ -123,6 +150,10 @@ const init = () => {
     // Liberación completa: rAF, listeners, observer y contexto WebGL (sin fugas entre navegaciones).
     cleanup = () => {
         cancelAnimationFrame(raf);
+        raf = 0;
+        io.disconnect();
+        document.removeEventListener('visibilitychange', sync);
+        reduceMotion.removeEventListener('change', sync);
         window.removeEventListener('resize', resize);
         canvas.removeEventListener('pointerdown', handlePointerDown);
         observer.disconnect();
