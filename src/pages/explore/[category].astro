@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { PackageList } from '../../components/react/PackageList';
 import { ComparisonSuggestion } from '../../components/react/ComparisonSuggestion';
 import { CategoryIcon } from '../../components/react/CategoryIcon';
+import { ShareMenu } from '../../components/react/ShareMenu';
 import { SectionHeader } from '../../components/react/SectionHeader';
 import categories from '../../data/categories.json';
 import { TrendingSection } from '../../components/react/TrendingSection';
@@ -61,6 +62,7 @@ const ogDescription = `${category.description.es}. Compara paquetes npm con dato
                         {category.description.en}
                     </p>
                 </div>
+                <div class="ml-auto self-start"><ShareMenu title={`${category.name.en} | npm Scout`} client:load /></div>
             </div>
         </div>
 
