@@ -12,7 +12,7 @@ interface Props {
 
 const DEFAULT_DESCRIPTION =
 	'Pick dependencies on data, not hype. Compare npm packages: downloads, bundle size, OpenSSF Scorecard, vulnerabilities and trends.';
-const { title, mainClass = '', description = DEFAULT_DESCRIPTION } = Astro.props;
+const { title, mainClass = 'py-8', description = DEFAULT_DESCRIPTION } = Astro.props;
 const site = Astro.site ?? new URL('https://npm-scout.netlify.app');
 const ogImage = new URL('/og.png', site).href;
 const canonical = new URL(Astro.url.pathname, site).href;
@@ -61,9 +61,9 @@ const canonical = new URL(Astro.url.pathname, site).href;
 			}
 		</script>
 	</head>
-	<body class="min-h-screen bg-paper text-ink transition-colors duration-300 flex flex-col">
+	<body class="min-h-screen min-h-dvh bg-paper text-ink transition-colors duration-300 flex flex-col">
 		<Navbar client:load />
-		<main class={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow ${mainClass}`}>
+		<main class={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 min-h-0 ${mainClass}`}>
 			<slot />
 		</main>
 		<Footer client:load />

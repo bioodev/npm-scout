@@ -40,9 +40,23 @@
   primario `#6FA595`, acento `#F0B457`. Contraste AA en texto y botones.
 - Gráficos: musgo, ámbar, terracota, azul pizarra y oliva (`TrendChart`); el tramado del inicio usa
   musgo (`#2F5D50` claro, `#6FA595` oscuro).
-- Íconos de lucide-react en cada fila de métrica.
+- Íconos de Phosphor (`@phosphor-icons/react`, imports individuales) en filas de métrica, encabezados y
+  categorías; peso `duotone` en los decorativos, color con tokens (musgo `text-primary`, ámbar
+  `text-accent`). Sin emojis en la UI. El campo `icon` de `categories.json` es un nombre Phosphor que
+  `CategoryIcon.tsx` resuelve con un mapa explícito (agregar ahí los íconos nuevos).
+- Buscador: input y botón "Buscar" miden lo mismo (`h-12`, `rounded-xl`). Si la descarga semanal de una
+  sugerencia es desconocida (`null`) se muestra "—", no 0.
 - Insignias ámbar para el ganador de cada métrica y para el estado de mantenimiento.
 - Esqueletos y spinners mientras cargan los datos.
+
+## Layout y viewport
+
+- `body` es `min-h-dvh flex flex-col`, `main` es `flex-1` y el footer queda siempre al fondo.
+- La portada se ajusta a `100dvh` menos navbar y footer sin scroll (1280x800, 1440x900, 375x667,
+  390x844): el hero ocupa el espacio sobrante y su tipografía y márgenes usan `clamp()` con `dvh`.
+  El desplegable de sugerencias es `absolute` (z-50, alto máximo en `dvh`, scroll interno) y no
+  empuja el layout. El fondo animado es `fixed inset-0` con `overflow-hidden`.
+- Explorar y comparar hacen scroll normal; si el contenido es corto el footer queda al fondo.
 
 ## Tema e idioma
 
