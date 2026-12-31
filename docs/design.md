@@ -31,10 +31,17 @@
 ## Estilo visual
 
 - Tailwind CSS 4 con `@tailwindcss/typography` para los README.
-- Acento índigo (`indigo-600`) sobre grises neutros; fondo `gray-50` en claro y `gray-950` en
-  oscuro. El tramado del inicio usa `#a5b4fc` en claro y `#06b6d4` en oscuro.
+- Identidad "Explorador / brújula": logo de brújula cuya aguja es un caret `>` (`Logo.tsx`,
+  `public/favicon.svg`) y wordmark `npm·scout` en JetBrains Mono; texto en Inter (ambas
+  autohospedadas con `@fontsource-variable`). Eslogan: "Elige dependencias con datos, no con hype."
+- Paleta como tokens en `src/styles/global.css` (variables `--c-*` que cambian con `.dark`, expuestas
+  a Tailwind como `bg-paper`, `bg-surface`, `text-ink`, `text-primary`, `bg-accent`, `border-line`...).
+  Claro: papel `#F4F1EA`, primario musgo `#2F5D50`, acento ámbar `#E8A33D`. Oscuro: fondo `#0F1714`,
+  primario `#6FA595`, acento `#F0B457`. Contraste AA en texto y botones.
+- Gráficos: musgo, ámbar, terracota, azul pizarra y oliva (`TrendChart`); el tramado del inicio usa
+  musgo (`#2F5D50` claro, `#6FA595` oscuro).
 - Íconos de lucide-react en cada fila de métrica.
-- Insignias de color suave para el ganador de cada métrica y para el estado de mantenimiento.
+- Insignias ámbar para el ganador de cada métrica y para el estado de mantenimiento.
 - Esqueletos y spinners mientras cargan los datos.
 
 ## Tema e idioma

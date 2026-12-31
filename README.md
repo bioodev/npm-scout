@@ -1,4 +1,11 @@
-# npm Scout
+<p align="center">
+  <img src="docs/img/logo.svg" alt="Logo de npm Scout: brújula con aguja en forma de caret" width="96" height="96">
+</p>
+
+<h1 align="center">npm·scout</h1>
+
+<p align="center"><strong>Elige dependencias con datos, no con hype.</strong><br>
+<em>Pick dependencies on data, not hype.</em></p>
 
 npm Scout es una web para comparar paquetes npm lado a lado antes de elegir una dependencia. Reúne en
 una sola tabla datos que hoy están repartidos en varios sitios: descargas, estrellas e issues de
