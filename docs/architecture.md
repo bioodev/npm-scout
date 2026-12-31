@@ -13,6 +13,10 @@ automatizadas. Decisión y motivos: [plan](plans/2026-12-30-plan-sitio-estatico.
 |---|---|---|
 | Páginas Astro | `src/pages/` | `index`, `explore`, `explore/[category]` (getStaticPaths) y `compare/index` se prerenderizan. |
 | Comparación | `src/pages/compare/index.astro`, `CompareApp.tsx` | Una página única; el cliente lee `location.pathname` (`/compare/a+b`) o `?p=a+b`. `public/_redirects`: `/compare/*  /compare/  200`. |
+| Comparaciones curadas | `src/pages/compare/[...pkgs].astro`, `src/lib/curated.ts` | Prerender de `/compare/<a+b+c>/` solo para `curated-comparisons.json`, con `og:*` propios (descargas y estrellas de la instantánea). El resto de URLs usa el rewrite genérico. En Netlify un archivo existente gana a una regla 200 sin `!` ([Rewrites y proxies, «Shadowing»](https://docs.netlify.com/manage/routing/redirects/rewrites-proxies/)), por eso `public/_redirects` no lleva `!`. Las no curadas heredan las metas genéricas (`/og.png`, canonical `/compare/`); el `<title>` se actualiza en el cliente. |
+| Imágenes OG | `src/lib/og.ts`, `src/pages/og/[...slug].png.ts`, `scripts/build-og.mjs` | satori + `@resvg/resvg-js`: `/og/explore/<categoría>.png` y `/og/compare/<id>.png` se generan en el build (< 100 KB c/u). `node scripts/build-og.mjs` regenera `public/og.png`. Fuentes TTF OFL en `scripts/fonts/` (satori no lee WOFF2; Inter se convirtió desde `@fontsource/inter`). |
+| Íconos | `public/favicon.svg`, `scripts/build-icons.sh`, `scripts/icons/` | El script regenera `favicon.ico` (16/32/48), `apple-touch-icon.png`, `icon-192/512.png` e `icon-maskable-512.png` con `rsvg-convert` e ImageMagick; `site.webmanifest` enlazado en el `<head>`. |
+| Compartir | `src/components/react/ShareMenu.tsx` | Menú en comparación y categorías: Web Share API si existe, copiar enlace (con respaldo `execCommand` y campo manual), código QR (`uqr` cargado con `import()` al abrir, `<dialog>`, descarga PNG) y redes (X, LinkedIn, WhatsApp, Bluesky, Reddit, Telegram). Lee la URL al actuar y registra sus listeners dentro de React, compatible con `ClientRouter`. |
 | Capa de datos | `src/lib/data/` | `sources.ts` (una función por fuente), `http.ts` (`fetchJson`, timeout 6 s, un reintento ante 429), `cache.ts`, `index.ts` (`searchPackages`, `getPackageData`, `getTrends`). |
 | Caché local | `src/lib/data/cache.ts` | localStorage por paquete, TTL 24 h, versión de esquema en la clave (`npm-scout:v1:`); tolera almacenamiento lleno o ausente. |
 | Instantánea | `scripts/build-snapshot.mjs`, `src/lib/snapshot.ts` | Ver más abajo. |
@@ -73,7 +77,7 @@ instantánea. `explore` y `explore/[category]` ocultan la sección si no hay dat
 ## Dependencias principales
 
 Astro 5, `@astrojs/react`, React 19, TanStack Query 5, Nanostores, Tailwind CSS 4,
-lightweight-charts, Three.js, react-markdown, fuzzysort.
+lightweight-charts, Three.js, react-markdown, fuzzysort, satori + `@resvg/resvg-js` (OG en el build) y `uqr` (QR en el cliente).
 
 ## Infraestructura
 

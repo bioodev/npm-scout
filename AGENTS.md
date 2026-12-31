@@ -13,9 +13,9 @@ Guía operativa para agentes en npm-scout. El detalle está en [`docs/`](docs/RE
 ## Estructura
 
 - Sitio 100 % estático: sin servidor, API ni base de datos. No agregar adaptadores SSR.
-- `src/pages/`: `compare/index.astro` es la única página de comparación (el cliente lee los paquetes
-  de `location.pathname` o `?p=`; `public/_redirects` hace el rewrite). `explore/[category]` usa
-  `getStaticPaths`.
+- `src/pages/`: `compare/index.astro` es la página de comparación genérica (el cliente lee los paquetes
+  de `location.pathname` o `?p=`; `public/_redirects` hace el rewrite, sin `!`); `compare/[...pkgs].astro` prerenderiza solo las curadas. `explore/[category]` usa
+  `getStaticPaths`. OG por página: `src/pages/og/[...slug].png.ts` (+ `src/lib/og.ts`); `public/og.png` con `node scripts/build-og.mjs`.
 - `src/lib/data/`: capa de datos del navegador (`sources.ts` una función por fuente, `cache.ts`
   localStorage 24 h, `index.ts` alto nivel). `src/lib/snapshot.ts` carga la instantánea.
 - `src/components/react/`: islas React; las que usan React Query se envuelven con `withQuery()`.

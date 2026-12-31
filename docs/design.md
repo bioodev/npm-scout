@@ -34,6 +34,13 @@
 - Identidad "Explorador / brújula": logo de brújula cuya aguja es un caret `>` (`Logo.tsx`,
   `public/favicon.svg`) y wordmark `npm·scout` en JetBrains Mono; texto en Inter (ambas
   autohospedadas con `@fontsource-variable`). Eslogan: "Elige dependencias con datos, no con hype."
+- Favicon: círculo musgo macizo con aguja `>` ámbar gruesa (legible a 16 px); variante oscura con
+  `prefers-color-scheme`. Íconos PNG, maskable (zona segura) y `site.webmanifest` en `public/`.
+- Open Graph 1200x630: papel con trama de puntos, logo, wordmark, eslogan y panel de comparación
+  (sparklines y barras musgo/ámbar); las de página muestran paquetes con descargas semanales y estrellas.
+  Textos OG en español (`og:locale` es_CL, alternativo en_US).
+- Compartir: botón «Compartir» con menú (teclado, Esc, clic afuera) y diálogo QR; el QR es siempre
+  oscuro sobre blanco para escanearse también en modo oscuro.
 - Paleta como tokens en `src/styles/global.css` (variables `--c-*` que cambian con `.dark`, expuestas
   a Tailwind como `bg-paper`, `bg-surface`, `text-ink`, `text-primary`, `bg-accent`, `border-line`...).
   Claro: papel `#F4F1EA`, primario musgo `#2F5D50`, acento ámbar `#E8A33D`. Oscuro: fondo `#0F1714`,

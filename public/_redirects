@@ -1,2 +1,5 @@
 # /compare/a+b se sirve con la página estática /compare/; el cliente lee los paquetes de la URL.
+# Sin «!» (force): en Netlify un archivo existente gana a una regla 200, por lo que las comparaciones
+# curadas prerenderizadas (/compare/a+b+c/index.html, con su og:image) se sirven tal cual y el resto cae aquí.
+# https://docs.netlify.com/manage/routing/redirects/rewrites-proxies/ (sección «Shadowing»)
 /compare/*  /compare/  200

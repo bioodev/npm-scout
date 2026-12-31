@@ -115,7 +115,7 @@ Netlify guardado en el secreto `NETLIFY_BUILD_HOOK`; si el secreto no existe, av
 
 ```
 src/
-├── pages/            # Rutas Astro: inicio, /compare/ (única), /explore, /explore/[category]
+├── pages/            # Rutas Astro: inicio, /compare/ (genérica + curadas prerenderizadas), /explore, /og/*.png
 ├── components/react/ # Islas React (tabla, búsqueda, gráficos, tendencias, README, idioma)
 ├── components/       # ThreeShader.astro: fondo animado del inicio
 ├── lib/data/         # Capa de datos del navegador: fuentes, caché, tipos
@@ -123,7 +123,7 @@ src/
 ├── scripts/, shaders/# Efecto de tramado (Three.js + GLSL)
 ├── data/             # Categorías y comparaciones curadas (JSON); snapshot.json (generado)
 └── i18n/, stores/    # Traducciones EN/ES y estado con Nanostores
-scripts/              # build-snapshot.mjs: instantánea semanal
+scripts/              # build-snapshot.mjs (instantánea), build-og.mjs, build-icons.sh, fonts/ (TTF OFL)
 docs/                 # Documentación, diagrama e imágenes
 ```
 

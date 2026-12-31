@@ -288,9 +288,9 @@ export const ShareMenu = ({ title, className = '' }: ShareMenuProps) => {
                     aria-labelledby={`${menuId}-qr-title`}
                     onClose={() => setQrOpen(false)}
                     onClick={(e) => e.target === e.currentTarget && closeQr()}
-                    className="m-auto w-[min(92vw,26rem)] rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/50"
+                    className="m-auto w-[min(92vw,24rem)] max-h-[92dvh] overflow-y-auto rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/50"
                 >
-                    <div className="p-6">
+                    <div className="p-5">
                         <div className="mb-4 flex items-center justify-between">
                             <h2 id={`${menuId}-qr-title`} className="text-lg font-semibold">
                                 {s.qrTitle}
@@ -311,7 +311,7 @@ export const ShareMenu = ({ title, className = '' }: ShareMenuProps) => {
                                 ref={canvasRef}
                                 role="img"
                                 aria-label={`${s.qrTitle}: ${qrUrl}`}
-                                className="mx-auto block aspect-square w-full max-w-72 rounded-lg bg-white"
+                                className="mx-auto block aspect-square w-full max-w-56 rounded-lg bg-white"
                             />
                         )}
                         <p className="mt-3 break-all text-center font-mono text-xs text-muted">{qrUrl}</p>
