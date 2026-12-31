@@ -7,6 +7,7 @@ import { cacheDelete, cacheGet, cacheSet, PARTIAL_TTL_MS } from './cache';
 import { snapshot } from '../snapshot';
 import {
     fetchBundleSize,
+    fetchDependents,
     fetchCdnTrend,
     fetchDownloadTrend,
     fetchDownloads,
@@ -67,7 +68,7 @@ export async function getPackageData(name: string, opts: { force?: boolean } = {
     if (!meta) return null;
 
     const repoUrl = repoUrlOf(meta);
-    const [downloads, publishedAt, bundle, hits, repo, scorecard, vulns, jsr] = await Promise.all([
+    const [downloads, publishedAt, bundle, hits, repo, scorecard, vulns, jsr, dependents] = await Promise.all([
         settle(fetchDownloads(name)),
         settle(fetchPublishedAt(name, meta.version)),
         settle(fetchBundleSize(name, meta.version)),
@@ -75,7 +76,8 @@ export async function getPackageData(name: string, opts: { force?: boolean } = {
         settle(fetchRepoStats(repoUrl)),
         settle(fetchScorecard(repoUrl)),
         settle(fetchVulnerabilities(name, meta.version)),
-        settle(fetchJsr(name, repoUrl))
+        settle(fetchJsr(name, repoUrl)),
+        settle(fetchDependents(name))
     ]);
 
     const licenseMeta = typeof meta.license === 'string' ? meta.license : meta.license?.type ?? null;
@@ -94,12 +96,14 @@ export async function getPackageData(name: string, opts: { force?: boolean } = {
         forks: repo?.forks ?? null,
         openIssues: repo?.openIssues ?? null,
         repoSource: repo?.source ?? null,
+        archived: repo?.archived ?? null,
         scorecard,
         vulnerabilities: vulns,
         bundle,
         unpackedSize: meta.dist?.unpackedSize ?? null,
         fileCount: meta.dist?.fileCount ?? null,
         jsDelivrHits: hits,
+        dependents,
         jsr,
         fetchedAt: Date.now()
     };
@@ -107,7 +111,7 @@ export async function getPackageData(name: string, opts: { force?: boolean } = {
     // y la entrada se guarda poco tiempo para reintentar pronto.
     const snap = snapshot.packages[name] as PackageData | undefined;
     if (snap) {
-        for (const k of ['downloads', 'stars', 'forks', 'openIssues', 'scorecard', 'vulnerabilities', 'bundle', 'jsDelivrHits', 'lastUpdate'] as const) {
+        for (const k of ['downloads', 'stars', 'forks', 'openIssues', 'scorecard', 'vulnerabilities', 'bundle', 'jsDelivrHits', 'lastUpdate', 'dependents', 'archived'] as const) {
             if (data[k] == null && snap[k] != null) (data as any)[k] = snap[k];
         }
     }

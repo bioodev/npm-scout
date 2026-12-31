@@ -19,6 +19,8 @@ const OUT_FILES = [resolve(ROOT, 'src/data/snapshot.json'), resolve(ROOT, 'publi
 const PREVIOUS_URL = process.env.SNAPSHOT_PREVIOUS_URL || 'https://npm-scout.netlify.app/snapshot.json';
 
 const CONCURRENCY = 4;
+const ECOSYSTEMS_CONCURRENCY = 2; // ecosyste.ms limita por IP (5000/h anónimo) y bloquea el User-Agent por defecto
+const ECOSYSTEMS_UA = 'npm-scout-snapshot/0.1 (+https://npm-scout.netlify.app)';
 const TIMEOUT_MS = 6000;
 const DEADLINE_MS = (Number(process.env.SNAPSHOT_DEADLINE_S) || 540) * 1000; // tras esto se deja de pedir datos y se escribe lo reunido
 const MAX_CANDIDATES = 150;
@@ -95,6 +97,16 @@ async function depsDevProject(repoUrl) {
     return { stars: d.starsCount, forks: d.forksCount ?? null, openIssues: d.openIssuesCount ?? null, license: d.license ?? null };
 }
 
+/** «Usado por» (ecosyste.ms packages). El 429 se reintenta con backoff exponencial (getJson). */
+async function dependentsOf(name) {
+    const d = await getJson(`https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages/${enc(name)}`, {
+        headers: { 'User-Agent': ECOSYSTEMS_UA, Accept: 'application/json' }
+    });
+    return typeof d?.dependent_packages_count === 'number' && typeof d?.dependent_repos_count === 'number'
+        ? { packages: d.dependent_packages_count, repos: d.dependent_repos_count }
+        : null;
+}
+
 async function collectPackage(name, light = false) {
     const meta = await registryLatest(name);
     if (!meta) return null;
@@ -157,6 +169,8 @@ async function collectPackage(name, light = false) {
             bundle: gbundle,
             unpackedSize: meta.dist?.unpackedSize ?? null,
             fileCount: meta.dist?.fileCount ?? null,
+            dependents: null, // se completa después con concurrencia baja (dependentsOf)
+            archived: null,
             jsDelivrHits: typeof jsd?.total === 'number' ? jsd.total : null,
             jsr: jsrItem ? { scope: String(jsrItem.scope), name: String(jsrItem.name), score: jsrItem.score ?? null } : null,
             fetchedAt: Date.now()
@@ -296,6 +310,18 @@ async function main() {
         if (r) full.set(n, r);
         if (++done % 20 === 0) log(`curados ${done}/${curatedList.length}`);
     });
+    // «Usado por»: aparte y con concurrencia baja para respetar el límite de ecosyste.ms.
+    const tDep = Date.now();
+    let depOk = 0;
+    await pool(
+        [...full.values()].filter((r) => r.data),
+        async (r) => {
+            r.data.dependents = await dependentsOf(r.data.name);
+            if (r.data.dependents) depOk++;
+        },
+        ECOSYSTEMS_CONCURRENCY
+    );
+    log(`usado por (ecosyste.ms): ${depOk}/${full.size} en ${Math.round((Date.now() - tDep) / 1000)} s`);
     const extra = [...finalists].filter((n) => !full.has(n));
     await pool(extra, async (n) => {
         const r = await collectPackage(n, true);

@@ -150,7 +150,9 @@ export interface RepoStats {
     forks: number | null;
     openIssues: number | null;
     license: string | null;
-    source: 'github' | 'deps.dev';
+    /** true/false si la fuente lo informa; null si no (deps.dev no lo da). */
+    archived: boolean | null;
+    source: 'github' | 'deps.dev' | 'ecosyste.ms';
 }
 
 export async function fetchGitHubRepo(owner: string, repo: string): Promise<RepoStats | null> {
@@ -163,6 +165,7 @@ export async function fetchGitHubRepo(owner: string, repo: string): Promise<Repo
         forks: d.forks_count ?? null,
         openIssues: d.open_issues_count ?? null,
         license: d.license?.spdx_id && d.license.spdx_id !== 'NOASSERTION' ? d.license.spdx_id : null,
+        archived: typeof d.archived === 'boolean' ? d.archived : null,
         source: 'github'
     };
 }
@@ -175,14 +178,47 @@ export async function fetchDepsDevProject(owner: string, repo: string): Promise<
         forks: d.forksCount ?? null,
         openIssues: d.openIssuesCount ?? null,
         license: d.license ?? null,
+        archived: null,
         source: 'deps.dev'
     };
 }
 
+/** Tercer respaldo: repos.ecosyste.ms (CORS `*`, sin el límite de 60/h de GitHub). */
+export async function fetchEcosystemsRepo(owner: string, repo: string): Promise<RepoStats | null> {
+    const d = await fetchJson<any>(`https://repos.ecosyste.ms/api/v1/hosts/GitHub/repositories/${owner}/${repo}`);
+    if (!d || typeof d.stargazers_count !== 'number') return null;
+    return {
+        stars: d.stargazers_count,
+        forks: d.forks_count ?? null,
+        openIssues: d.open_issues_count ?? null,
+        license: typeof d.license === 'string' && d.license ? d.license.toUpperCase() : null,
+        archived: typeof d.archived === 'boolean' ? d.archived : null,
+        source: 'ecosyste.ms'
+    };
+}
+
+/** GitHub -> deps.dev -> ecosyste.ms. Si la fuente que respondió no informa `archived` (deps.dev),
+ *  se consulta ecosyste.ms solo para ese dato. */
 export async function fetchRepoStats(repoUrl: string | null): Promise<RepoStats | null> {
     const gh = parseGitHubRepo(repoUrl);
     if (!gh) return null;
-    return (await fetchGitHubRepo(gh.owner, gh.repo)) ?? (await fetchDepsDevProject(gh.owner, gh.repo));
+    const first = (await fetchGitHubRepo(gh.owner, gh.repo)) ?? (await fetchDepsDevProject(gh.owner, gh.repo));
+    if (first && first.archived !== null) return first;
+    const eco = await fetchEcosystemsRepo(gh.owner, gh.repo);
+    if (!first) return eco;
+    return { ...first, archived: eco?.archived ?? null };
+}
+
+// --- ecosyste.ms packages: «Usado por» -------------------------------------------------------
+
+/** Paquetes y repositorios que dependen de este. La respuesta pesa ~100 kB (lista de mantenedores).
+ *  El servidor bloquea el User-Agent por defecto de curl/Node, no el de un navegador. */
+export async function fetchDependents(name: string): Promise<{ packages: number; repos: number } | null> {
+    const d = await fetchJson<{ dependent_packages_count?: number; dependent_repos_count?: number }>(
+        `https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages/${encodeRegistryName(name)}`
+    );
+    if (typeof d?.dependent_packages_count !== 'number' || typeof d?.dependent_repos_count !== 'number') return null;
+    return { packages: d.dependent_packages_count, repos: d.dependent_repos_count };
 }
 
 /** Fecha de publicación de una versión (deps.dev; el packument completo pesa MB). */

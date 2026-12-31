@@ -27,7 +27,9 @@ export interface PackageData {
     forks: number | null;
     openIssues: number | null;
     /** Origen de estrellas/issues: GitHub (cupo del visitante) o deps.dev (respaldo). */
-    repoSource: 'github' | 'deps.dev' | null;
+    repoSource: 'github' | 'deps.dev' | 'ecosyste.ms' | null;
+    /** El repositorio está archivado (solo lectura): GitHub o ecosyste.ms. */
+    archived: boolean | null;
     /** OpenSSF Scorecard, 0-10. */
     scorecard: number | null;
     /** Vulnerabilidades OSV de la última versión. */
@@ -38,6 +40,8 @@ export interface PackageData {
     unpackedSize: number | null;
     fileCount: number | null;
     jsDelivrHits: number | null;
+    /** Cuántos paquetes y repositorios dependen de este (ecosyste.ms). */
+    dependents: { packages: number; repos: number } | null;
     jsr: { scope: string; name: string; score: number | null } | null;
     /** Marca de tiempo (ms) de cuando se obtuvo el dato. */
     fetchedAt: number;

@@ -2,8 +2,9 @@
  * Caché en localStorage con TTL y versión de esquema en la clave.
  * Tolera localStorage ausente (SSR, modo privado) o lleno: nunca lanza.
  */
+// v3: PackageData suma dependents y archived (v2 no los tiene).
 // v2: la v1 guardaba fallos (N/A) por 24 h; se invalida.
-export const CACHE_SCHEMA = 'v2';
+export const CACHE_SCHEMA = 'v3';
 export const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 /** Datos incompletos (alguna fuente falló, p. ej. 429 de npm) se guardan solo 10 min. */
 export const PARTIAL_TTL_MS = 10 * 60 * 1000;
