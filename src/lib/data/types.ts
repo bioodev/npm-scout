@@ -53,7 +53,7 @@ export interface SearchResult {
     name: string;
     description: string;
     version: string;
-    downloads: { weekly: number };
+    downloads: { weekly: number | null };
 }
 
 export interface TrendingItem {

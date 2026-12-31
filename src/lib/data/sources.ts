@@ -51,7 +51,7 @@ export async function fetchSearch(query: string): Promise<SearchResult[] | null>
         name: o.package.name,
         description: o.package.description ?? '',
         version: o.package.version,
-        downloads: { weekly: o.downloads?.weekly ?? 0 }
+        downloads: { weekly: typeof o.downloads?.weekly === 'number' ? o.downloads.weekly : null }
     }));
 }
 

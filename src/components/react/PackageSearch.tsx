@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState, useEffect } from 'react';
-import { Search } from 'lucide-react';
+import { MagnifyingGlass } from '@phosphor-icons/react';
 import { useTranslation } from '../../i18n/translations';
 import { searchPackages } from '../../lib/data';
 import { compareUrl } from '../../lib/packages';
@@ -57,7 +57,7 @@ function PackageSearchBase({ existingPackages = [] }: PackageSearchProps) {
     return (
         <div className="relative w-full max-w-2xl mx-auto" onClick={(e) => e.stopPropagation()}>
             <form
-                className="relative flex items-center gap-2"
+                className="relative flex items-stretch gap-2"
                 onSubmit={(e) => {
                     e.preventDefault();
                     // Enter / botón: abre el primer resultado, o el nombre escrito si aún no hay lista.
@@ -66,8 +66,8 @@ function PackageSearchBase({ existingPackages = [] }: PackageSearchProps) {
                     else if (typed.length >= 2) handleSelect(typed.split(/\s+/)[0]);
                 }}
             >
-                <div className="relative min-w-0 flex-1">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-subtle w-5 h-5 pointer-events-none" />
+                <div className="relative min-w-0 flex-1 h-12">
+                    <MagnifyingGlass className="absolute left-3 top-1/2 -translate-y-1/2 text-subtle w-5 h-5 pointer-events-none" aria-hidden="true" />
                     <input
                         type="text"
                         value={query}
@@ -78,20 +78,20 @@ function PackageSearchBase({ existingPackages = [] }: PackageSearchProps) {
                         onFocus={() => setIsOpen(true)}
                         placeholder={narrow ? t.searchPlaceholderShort : t.searchPlaceholder}
                         aria-label={t.searchButton}
-                        className="w-full min-w-0 px-4 py-3 pl-10 text-base text-ellipsis bg-surface border border-line rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all shadow-sm"
+                        className="w-full h-full min-w-0 px-4 pl-10 text-base leading-none text-ellipsis bg-surface border border-line rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all shadow-sm"
                     />
                 </div>
                 <button
                     type="submit"
                     disabled={isFetching || !query.trim()}
-                    className="shrink-0 px-4 py-3 bg-primary hover:bg-primary-hover text-white text-sm font-medium rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="shrink-0 h-12 px-5 sm:px-7 inline-flex items-center justify-center whitespace-nowrap bg-primary hover:bg-primary-hover text-on-primary text-base font-semibold leading-none rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     {isFetching ? t.loading : t.searchButton}
                 </button>
             </form>
 
             {isOpen && results.length > 0 && (
-                <div className="absolute w-full mt-2 bg-surface rounded-xl shadow-xl border border-line overflow-hidden z-50">
+                <div className="absolute left-0 right-0 top-full mt-2 bg-surface rounded-xl shadow-xl border border-line overflow-y-auto max-h-[min(24rem,40vh)] max-h-[min(24rem,40dvh)] text-left z-50">
                     {results.map((pkg) => (
                         <button
                             key={pkg.name}
@@ -108,7 +108,7 @@ function PackageSearchBase({ existingPackages = [] }: PackageSearchProps) {
                                 <div className="text-sm text-muted truncate">{pkg.description}</div>
                             </div>
                             <div className="flex justify-between items-center gap-3 mt-1 text-xs text-muted shrink-0">
-                                <span>{pkg.downloads.weekly.toLocaleString()} {t.downloadsPerWeek}</span>
+                                <span>{pkg.downloads.weekly == null ? '—' : pkg.downloads.weekly.toLocaleString()} {t.downloadsPerWeek}</span>
                                 <span>v{pkg.version}</span>
                             </div>
                         </button>
