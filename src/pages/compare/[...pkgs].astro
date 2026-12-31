@@ -39,5 +39,5 @@ const ogDescription = `${comparison.description.es}.${dataLine}`;
   ogImage={`/og/compare/${comparison.id}.png`}
   ogImageAlt={`${comparison.title.es}: ${names.join(', ')}`}
 >
-  <CompareApp client:load />
+  <CompareApp client:load initialPackages={names} />
 </Layout>

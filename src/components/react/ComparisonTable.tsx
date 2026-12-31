@@ -64,6 +64,19 @@ const Cell = ({ children, className = '' }: { children: ReactNode; className?: s
     <td className={`p-3 sm:p-4 ${className}`}>{children}</td>
 );
 
+/** Esqueleto con altura estable (tabla + gráfico) mientras llegan los datos: evita saltos de diseño (CLS). */
+export const TableSkeleton = () => {
+    const t = useTranslation();
+    return (
+        <div role="status" aria-live="polite" className="animate-pulse motion-reduce:animate-none">
+            <span className="sr-only">{t.loading}</span>
+            <div className="mb-3 h-[34px]"></div>
+            <div className="h-[620px] rounded-xl border border-line bg-surface"></div>
+            <div className="mt-8 h-[386px] rounded-xl border border-line bg-surface"></div>
+        </div>
+    );
+};
+
 const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
     const t = useTranslation();
     const queryClient = useQueryClient();
@@ -98,11 +111,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
 
     const entries = packages.map((name, i) => ({ name, data: (results[i]?.data ?? null) as PackageData | null, pending: results[i]?.isPending }));
     if (entries.some((e) => e.pending && !e.data)) {
-        return (
-            <div className="flex justify-center items-center py-12">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-            </div>
-        );
+        return <TableSkeleton />;
     }
 
     const visible = entries.filter((e) => !removed.includes(e.name));
@@ -199,8 +208,9 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                                 rel="noreferrer"
                                                 className="text-subtle hover:text-[#CB3837] transition-colors"
                                                 title={t.viewOnNpm}
+                                                aria-label={`${t.viewOnNpm}: ${pkg.name}`}
                                             >
-                                                <ArrowSquareOut className="w-4 h-4" />
+                                                <ArrowSquareOut className="w-4 h-4" aria-hidden="true" />
                                             </a>
                                         </div>
                                         <div className="flex items-center gap-1">
@@ -208,15 +218,17 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                                 onClick={() => openReadme(pkg)}
                                                 className="p-1.5 text-subtle hover:text-primary hover:bg-primary/10 rounded-lg transition-colors"
                                                 title={t.viewReadme}
+                                                aria-label={`${t.viewReadme}: ${pkg.name}`}
                                             >
-                                                <BookOpen className="w-4 h-4" />
+                                                <BookOpen className="w-4 h-4" aria-hidden="true" />
                                             </button>
                                             <button
                                                 onClick={() => handleRemove(pkg.name)}
                                                 className="p-1.5 text-subtle hover:text-bad hover:bg-bad/10 rounded-lg transition-colors"
                                                 title={t.removePackage}
+                                                aria-label={`${t.removePackage}: ${pkg.name}`}
                                             >
-                                                <X className="w-4 h-4" />
+                                                <X className="w-4 h-4" aria-hidden="true" />
                                             </button>
                                         </div>
                                     </div>

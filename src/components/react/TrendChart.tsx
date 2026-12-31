@@ -202,8 +202,8 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
 
     if (isLoading) {
         return (
-            <div className="mt-8 p-4 bg-surface rounded-xl border border-line shadow-sm animate-pulse">
-                <div className="flex items-center justify-between mb-4">
+            <div className="mt-8 p-4 bg-surface rounded-xl border border-line shadow-sm animate-pulse motion-reduce:animate-none min-h-[386px]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div className="h-6 w-32 bg-sunken rounded"></div>
                     <div className="flex gap-2">
                         <div className="h-8 w-24 bg-sunken rounded"></div>
@@ -219,14 +219,15 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
 
     return (
         <div ref={chartWrapperRef} className="mt-8 p-4 bg-surface rounded-xl border border-line shadow-sm">
-            <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-ink">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h2 className="text-lg font-semibold text-ink">
                     {t.trendsTitle}
-                </h3>
-                <div className="flex items-center gap-2">
+                </h2>
+                <div className="flex flex-wrap items-center gap-2">
                     {/* Metric Switcher */}
-                    <div className="flex bg-sunken rounded-lg p-1">
+                    <div className="flex bg-sunken rounded-lg p-1" role="group" aria-label={t.trendsTitle}>
                         <button
+                            aria-pressed={metric === 'downloads'}
                             onClick={() => setMetric('downloads')}
                             className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${metric === 'downloads'
                                 ? 'bg-surface text-ink shadow-sm'
@@ -236,6 +237,7 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
                             {t.metrics.downloads}
                         </button>
                         <button
+                            aria-pressed={metric === 'cdn'}
                             onClick={() => setMetric('cdn')}
                             className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${metric === 'cdn'
                                 ? 'bg-surface text-ink shadow-sm'
@@ -291,7 +293,7 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
                     </div>
                 </div>
             </div>
-            <div ref={chartContainerRef} className="w-full" />
+            <div ref={chartContainerRef} className="w-full min-h-[300px]" />
         </div>
     );
 };
