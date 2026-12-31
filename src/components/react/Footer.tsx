@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from '../../i18n/translations';
+import { Logo, Wordmark } from './Logo';
 
 export const Footer = () => {
     const [mounted, setMounted] = useState(false);
@@ -11,9 +12,13 @@ export const Footer = () => {
 
     if (!mounted) {
         return (
-            <footer className="border-t border-slate-200 dark:border-slate-800 py-8 mt-16">
+            <footer className="border-t border-line py-8 mt-16">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <p className="text-center text-sm text-slate-600 dark:text-slate-400">
+                    <div className="flex items-center justify-center gap-2 mb-3 text-primary">
+                        <Logo className="w-5 h-5" />
+                        <Wordmark className="text-sm" />
+                    </div>
+                    <p className="text-center text-sm text-muted">
                         {/* Render placeholder during SSR */}
                         Built with Astro and React.
                     </p>
@@ -23,15 +28,19 @@ export const Footer = () => {
     }
 
     return (
-        <footer className="border-t border-slate-200 dark:border-slate-800 py-8 mt-16">
+        <footer className="border-t border-line py-8 mt-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <p className="text-center text-sm text-slate-600 dark:text-slate-400">
+                <div className="flex items-center justify-center gap-2 mb-3 text-primary">
+                    <Logo className="w-5 h-5" />
+                    <Wordmark className="text-sm" />
+                </div>
+                <p className="text-center text-sm text-muted">
                     {t.builtWith} <strong>Astro {t.and} React</strong>. {t.developedBy}{' '}
                     <a
                         href="https://github.com/bioodev"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
+                        className="font-semibold text-primary hover:text-primary transition-colors"
                     >
                         Bioodev
                     </a>.

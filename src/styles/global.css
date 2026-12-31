@@ -1,7 +1,84 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Identidad "Explorador / brújula".
+ * Los valores viven en variables CSS que cambian con `.dark`; los tokens de
+ * Tailwind (bg-paper, text-ink, text-primary...) apuntan a ellas.
+ */
+:root {
+    --c-paper: #F4F1EA;
+    --c-surface: #FFFFFF;
+    --c-sunken: #EBE6DA;
+    --c-ink: #1D2A26;
+    --c-muted: #55625D;
+    --c-subtle: #5F6B66;
+    --c-line: #DDD6C8;
+    --c-primary: #2F5D50;
+    --c-primary-hover: #244A40;
+    --c-on-primary: #FFFFFF;
+    --c-accent: #E8A33D;
+    --c-on-accent: #1D2A26;
+    --c-ok: #2E6B45;
+    --c-bad: #A4412B;
+    --c-warn: #8A5A00;
+    --c-info: #3E5C76;
+    --c-s1: #2F5D50; /* musgo */
+    --c-s2: #C98A1B; /* ámbar */
+    --c-s3: #B5553A; /* terracota */
+    --c-s4: #4A6B8A; /* azul pizarra */
+    --c-s5: #7A8238; /* oliva */
+}
+
+.dark {
+    --c-paper: #0F1714;
+    --c-surface: #16211D;
+    --c-sunken: #1C2A25;
+    --c-ink: #E9E4D8;
+    --c-muted: #A9B3AC;
+    --c-subtle: #8A958E;
+    --c-line: #26332E;
+    --c-primary: #6FA595;
+    --c-primary-hover: #8DBCAE;
+    --c-on-primary: #0F1714;
+    --c-accent: #F0B457;
+    --c-on-accent: #1D2A26;
+    --c-ok: #7CC59A;
+    --c-bad: #E58A74;
+    --c-warn: #F0B457;
+    --c-info: #8FB0CC;
+    --c-s1: #6FA595;
+    --c-s2: #F0B457;
+    --c-s3: #E0846A;
+    --c-s4: #8FB0CC;
+    --c-s5: #B3BB6A;
+}
+
+@theme inline {
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-paper: var(--c-paper);
+    --color-surface: var(--c-surface);
+    --color-sunken: var(--c-sunken);
+    --color-ink: var(--c-ink);
+    --color-muted: var(--c-muted);
+    --color-subtle: var(--c-subtle);
+    --color-line: var(--c-line);
+    --color-primary: var(--c-primary);
+    --color-primary-hover: var(--c-primary-hover);
+    --color-on-primary: var(--c-on-primary);
+    --color-accent: var(--c-accent);
+    --color-on-accent: var(--c-on-accent);
+    --color-ok: var(--c-ok);
+    --color-bad: var(--c-bad);
+    --color-warn: var(--c-warn);
+    --color-info: var(--c-info);
+}
 
 @layer base {
     html {
@@ -9,10 +86,15 @@
     }
 
     body {
-        @apply bg-gray-50 text-gray-900 transition-colors duration-300;
+        @apply bg-paper text-ink transition-colors duration-300;
     }
 
-    html.dark body {
-        @apply bg-gray-950 text-gray-100;
+    :focus-visible {
+        outline: 2px solid var(--c-primary);
+        outline-offset: 2px;
+    }
+
+    ::selection {
+        background: color-mix(in srgb, var(--c-accent) 45%, transparent);
     }
 }

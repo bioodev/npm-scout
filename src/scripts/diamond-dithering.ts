@@ -92,10 +92,8 @@ const init = () => {
     // Theme observer
     const updateThemeColors = () => {
         const isDark = document.documentElement.classList.contains('dark');
-        // Define colors for light and dark modes
-        // Dark mode: Cyan-500 (#06b6d4) for a cool, techy look that contrasts with the indigo text
-        // Light mode: Indigo-300 (#a5b4fc) for a soft, complementary background
-        const newColor = isDark ? '#06b6d4' : '#a5b4fc';
+        // Musgo sobre papel (claro) y musgo aclarado sobre noche (oscuro), atenuados
+        const newColor = isDark ? '#6FA595' : '#2F5D50';
 
         // Update uniform
         uniforms.uColor.value.set(newColor);

@@ -16,7 +16,7 @@ import { snapshot } from '../../lib/snapshot';
 import { compareUrl } from '../../lib/packages';
 
 const STALE_TIME = 5 * 60 * 1000;
-const NA = <span className="text-gray-400 text-sm">N/A</span>;
+const NA = <span className="text-subtle text-sm">N/A</span>;
 
 const formatBytes = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(2)} MB` : `${(n / 1024).toFixed(1)} kB`);
 
@@ -27,8 +27,9 @@ const WinnerBadge = ({ label, color, icon: Icon }: { label: string; color: strin
     </span>
 );
 
-const GREEN = 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400';
-const EMERALD = 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400';
+const GREEN = 'bg-ok/15 text-ok';
+const EMERALD = 'bg-ok/15 text-ok';
+const WINNER = 'bg-accent text-on-accent';
 
 /** Índice del ganador (mayor o menor valor); ignora null/NaN. -1 si no hay datos. */
 const winnerOf = (pkgs: PackageData[], get: (p: PackageData) => number | null | undefined, preferLower = false) => {
@@ -48,7 +49,7 @@ interface RowProps {
 
 const Row = ({ icon: Icon, label, tooltip, children }: RowProps) => (
     <tr>
-        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100 sticky left-0 bg-white dark:bg-gray-900 z-10 group">
+        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-ink sticky left-0 bg-surface z-10 group">
             <div className="flex items-center gap-2" title={tooltip}>
                 <Icon className="w-4 h-4 shrink-0" />
                 {label}
@@ -98,7 +99,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
     if (entries.some((e) => e.pending && !e.data)) {
         return (
             <div className="flex justify-center items-center py-12">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
             </div>
         );
     }
@@ -132,7 +133,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
     const sparkOf = (name: string, kind: 'downloads' | 'cdn') => trendsQuery.data?.find((x) => x.name === name)?.[kind];
 
     const missingBanner = missing.length > 0 && (
-        <div className="mb-4 flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-900/20 dark:text-amber-200">
+        <div className="mb-4 flex items-start gap-2 rounded-lg border border-accent bg-accent/15 p-3 text-sm text-ink">
             <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
             <span>
                 {t.packageUnavailable} <strong>{missing.join(', ')}</strong>
@@ -145,8 +146,8 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
             <div>
                 {missingBanner}
                 <div className="text-center py-12">
-                    <p className="text-gray-500 dark:text-gray-400">{t.noPackages}</p>
-                    <a href="/" className="text-indigo-600 dark:text-indigo-400 hover:underline mt-2 inline-block">
+                    <p className="text-muted">{t.noPackages}</p>
+                    <a href="/" className="text-primary hover:underline mt-2 inline-block">
                         {t.goBack}
                     </a>
                 </div>
@@ -173,27 +174,27 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                 <button
                     onClick={handleRefresh}
                     disabled={refreshing}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 disabled:opacity-50 transition-colors"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-primary border border-line rounded-lg hover:bg-primary/10 disabled:opacity-50 transition-colors"
                 >
                     <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} />
                     {refreshing ? t.refreshing : t.refreshData}
                 </button>
             </div>
-            <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
+            <div className="overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
                 <table className="w-full text-left border-collapse table-fixed">
                     <thead>
-                        <tr className="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-800">
-                            <th className="p-3 sm:p-4 w-48 font-semibold text-gray-600 dark:text-gray-300 shrink-0">{t.metric}</th>
+                        <tr className="bg-paper border-b border-line">
+                            <th className="p-3 sm:p-4 w-48 font-semibold text-muted shrink-0">{t.metric}</th>
                             {pkgs.map((pkg) => (
                                 <th key={pkg.name} className="p-3 sm:p-4 w-auto">
                                     <div className="flex items-start justify-between">
-                                        <div className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2 break-all">
+                                        <div className="text-lg font-bold text-ink flex items-center gap-2 break-all">
                                             {pkg.name}
                                             <a
                                                 href={pkg.npmUrl}
                                                 target="_blank"
                                                 rel="noreferrer"
-                                                className="text-gray-400 hover:text-[#CB3837] transition-colors"
+                                                className="text-subtle hover:text-[#CB3837] transition-colors"
                                                 title={t.viewOnNpm}
                                             >
                                                 <ExternalLink className="w-4 h-4" />
@@ -202,14 +203,14 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                         <div className="flex items-center gap-1">
                                             <button
                                                 onClick={() => openReadme(pkg)}
-                                                className="p-1.5 text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 rounded-lg transition-colors"
+                                                className="p-1.5 text-subtle hover:text-primary hover:bg-primary/10 rounded-lg transition-colors"
                                                 title={t.viewReadme}
                                             >
                                                 <BookOpen className="w-4 h-4" />
                                             </button>
                                             <button
                                                 onClick={() => handleRemove(pkg.name)}
-                                                className="p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                                                className="p-1.5 text-subtle hover:text-bad hover:bg-bad/10 rounded-lg transition-colors"
                                                 title={t.removePackage}
                                             >
                                                 <X className="w-4 h-4" />
@@ -220,11 +221,11 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                             ))}
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
+                    <tbody className="divide-y divide-line">
                         <Row icon={FileText} label={t.description}>
                             {pkgs.map((p) => (
                                 <Cell key={p.name}>
-                                    <p className="text-sm text-gray-600 dark:text-gray-400 font-normal text-balance">{p.description}</p>
+                                    <p className="text-sm text-muted font-normal text-balance">{p.description}</p>
                                 </Cell>
                             ))}
                         </Row>
@@ -233,7 +234,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                             {pkgs.map((p) => (
                                 <Cell key={p.name}>
                                     {p.license ? (
-                                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700">
+                                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-sunken text-ink border border-line">
                                             {p.license}
                                         </span>
                                     ) : NA}
@@ -246,8 +247,8 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                 <Cell key={p.name}>
                                     {p.stars !== null ? (
                                         <div className="flex items-center gap-2 flex-wrap">
-                                            <span className="font-medium text-gray-900 dark:text-gray-100">{p.stars.toLocaleString()}</span>
-                                            {i === starsWinner && <WinnerBadge label={t.badges.mostStarred} color="bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400" icon={Star} />}
+                                            <span className="font-medium text-ink">{p.stars.toLocaleString()}</span>
+                                            {i === starsWinner && <WinnerBadge label={t.badges.mostStarred} color={WINNER} icon={Star} />}
                                         </div>
                                     ) : NA}
                                 </Cell>
@@ -260,17 +261,17 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                     {p.downloads ? (
                                         <div className="flex flex-col gap-1">
                                             <div className="flex items-center gap-2 flex-wrap">
-                                                <span className="font-medium text-gray-900 dark:text-gray-100">{p.downloads.yearly.toLocaleString()}</span>
-                                                <span className="text-xs text-gray-500">{t.perYear}</span>
-                                                {i === dlWinner && <WinnerBadge label={t.badges.mostPopular} color={GREEN} icon={Trophy} />}
+                                                <span className="font-medium text-ink">{p.downloads.yearly.toLocaleString()}</span>
+                                                <span className="text-xs text-muted">{t.perYear}</span>
+                                                {i === dlWinner && <WinnerBadge label={t.badges.mostPopular} color={WINNER} icon={Trophy} />}
                                             </div>
                                             <div className="flex items-center gap-2">
-                                                <span className="text-sm text-gray-700 dark:text-gray-300">{p.downloads.monthly.toLocaleString()}</span>
-                                                <span className="text-xs text-gray-500">{t.perMonth}</span>
+                                                <span className="text-sm text-ink">{p.downloads.monthly.toLocaleString()}</span>
+                                                <span className="text-xs text-muted">{t.perMonth}</span>
                                             </div>
                                             <div className="flex items-center gap-2">
-                                                <span className="text-sm text-gray-700 dark:text-gray-300">{p.downloads.weekly.toLocaleString()}</span>
-                                                <span className="text-xs text-gray-500">{t.perWeek}</span>
+                                                <span className="text-sm text-ink">{p.downloads.weekly.toLocaleString()}</span>
+                                                <span className="text-xs text-muted">{t.perWeek}</span>
                                             </div>
                                             {sparkOf(p.name, 'downloads') && (
                                                 <div className="mt-2">
@@ -289,9 +290,9 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                     {p.jsDelivrHits !== null ? (
                                         <div className="flex flex-col gap-1">
                                             <div className="flex items-center gap-2 flex-wrap">
-                                                <span className="font-medium text-gray-900 dark:text-gray-100">{p.jsDelivrHits.toLocaleString()}</span>
-                                                <span className="text-xs text-gray-500">{t.perYear}</span>
-                                                {i === cdnWinner && p.jsDelivrHits > 0 && <WinnerBadge label={t.badges.mostUsed} color={GREEN} icon={Cloud} />}
+                                                <span className="font-medium text-ink">{p.jsDelivrHits.toLocaleString()}</span>
+                                                <span className="text-xs text-muted">{t.perYear}</span>
+                                                {i === cdnWinner && p.jsDelivrHits > 0 && <WinnerBadge label={t.badges.mostUsed} color={WINNER} icon={Cloud} />}
                                             </div>
                                             {sparkOf(p.name, 'cdn') && (
                                                 <div className="mt-2">
@@ -310,14 +311,14 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                 if (ts === null) return <Cell key={p.name}>{NA}</Cell>;
                                 const days = (now - ts) / 86400000;
                                 let status = { text: t.status.active, color: GREEN };
-                                if (days > 365) status = { text: t.status.inactive, color: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' };
-                                else if (days > 180) status = { text: t.status.stable, color: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400' };
+                                if (days > 365) status = { text: t.status.inactive, color: 'bg-bad/15 text-bad' };
+                                else if (days > 180) status = { text: t.status.stable, color: 'bg-info/15 text-info' };
                                 else if (days < 30) status = { text: t.status.recentUpdate, color: EMERALD };
                                 return (
                                     <Cell key={p.name}>
                                         <div className="flex items-center gap-2 flex-wrap">
                                             <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${status.color}`}>{status.text}</span>
-                                            {i === recentWinner && <WinnerBadge label={t.badges.mostRecent} color={EMERALD} icon={Clock} />}
+                                            {i === recentWinner && <WinnerBadge label={t.badges.mostRecent} color={WINNER} icon={Clock} />}
                                         </div>
                                     </Cell>
                                 );
@@ -326,7 +327,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
 
                         <Row icon={Calendar} label={t.metrics.lastUpdate}>
                             {pkgs.map((p) => (
-                                <Cell key={p.name} className="whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                                <Cell key={p.name} className="whitespace-nowrap text-sm text-muted">
                                     {p.lastUpdate ? new Date(p.lastUpdate).toLocaleDateString() : t.notAvailable}
                                 </Cell>
                             ))}
@@ -346,11 +347,11 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                     {p.bundle ? (
                                         <div className="flex flex-col gap-1">
                                             <div className="flex items-center gap-2 flex-wrap">
-                                                <span className="font-medium text-gray-900 dark:text-gray-100">{formatBytes(p.bundle.gzip)}</span>
-                                                <span className="text-xs text-gray-500">{t.gzip}</span>
-                                                {i === gzipWinner && <WinnerBadge label={t.badges.smallest} color="bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400" icon={Zap} />}
+                                                <span className="font-medium text-ink">{formatBytes(p.bundle.gzip)}</span>
+                                                <span className="text-xs text-muted">{t.gzip}</span>
+                                                {i === gzipWinner && <WinnerBadge label={t.badges.smallest} color={WINNER} icon={Zap} />}
                                             </div>
-                                            <div className="text-xs text-gray-500">
+                                            <div className="text-xs text-muted">
                                                 {formatBytes(p.bundle.min)} {t.minified}
                                             </div>
                                         </div>
@@ -365,11 +366,11 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                     {p.unpackedSize ? (
                                         <div className="flex flex-col gap-1">
                                             <div className="flex items-center gap-2 flex-wrap">
-                                                <span className="font-medium text-gray-900 dark:text-gray-100">{formatBytes(p.unpackedSize)}</span>
-                                                {i === sizeWinner && <WinnerBadge label={t.badges.smallest} color={GREEN} icon={Zap} />}
+                                                <span className="font-medium text-ink">{formatBytes(p.unpackedSize)}</span>
+                                                {i === sizeWinner && <WinnerBadge label={t.badges.smallest} color={WINNER} icon={Zap} />}
                                             </div>
                                             {p.fileCount ? (
-                                                <div className="text-xs text-gray-500">
+                                                <div className="text-xs text-muted">
                                                     {p.fileCount.toLocaleString()} {t.totalFiles.toLowerCase()}
                                                 </div>
                                             ) : null}
@@ -381,7 +382,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
 
                         <Row icon={AlertCircle} label={t.metrics.openIssues}>
                             {pkgs.map((p) => (
-                                <Cell key={p.name} className="font-medium text-gray-900 dark:text-gray-100">
+                                <Cell key={p.name} className="font-medium text-ink">
                                     {p.openIssues !== null ? p.openIssues.toLocaleString() : NA}
                                 </Cell>
                             ))}
@@ -392,11 +393,11 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                 <Cell key={p.name}>
                                     {p.vulnerabilities !== null ? (
                                         <div className="flex items-center gap-2 flex-wrap">
-                                            <span className={`font-medium ${p.vulnerabilities === 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+                                            <span className={`font-medium ${p.vulnerabilities === 0 ? 'text-ok' : 'text-bad'}`}>
                                                 {p.vulnerabilities === 0 ? t.noVulnerabilities : `${p.vulnerabilities} ${t.vulnerabilitiesCount}`}
                                             </span>
                                             {i === vulnWinner && p.vulnerabilities === 0 && pkgs.some((o) => (o.vulnerabilities ?? 0) > 0) && (
-                                                <WinnerBadge label={t.badges.safest} color={GREEN} icon={ShieldCheck} />
+                                                <WinnerBadge label={t.badges.safest} color={WINNER} icon={ShieldCheck} />
                                             )}
                                         </div>
                                     ) : NA}
@@ -409,11 +410,11 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                 <Cell key={p.name}>
                                     {p.scorecard !== null ? (
                                         <div className="flex items-center gap-2 flex-wrap">
-                                            <span className={`font-medium ${p.scorecard >= 7 ? 'text-green-600 dark:text-green-400' : p.scorecard >= 4 ? 'text-yellow-600 dark:text-yellow-400' : 'text-red-600 dark:text-red-400'}`}>
+                                            <span className={`font-medium ${p.scorecard >= 7 ? 'text-ok' : p.scorecard >= 4 ? 'text-warn' : 'text-bad'}`}>
                                                 {p.scorecard.toFixed(1)}
                                             </span>
-                                            <span className="text-xs text-gray-500">/ 10</span>
-                                            {i === scoreWinner && <WinnerBadge label={t.badges.safest} color={GREEN} icon={ShieldCheck} />}
+                                            <span className="text-xs text-muted">/ 10</span>
+                                            {i === scoreWinner && <WinnerBadge label={t.badges.safest} color={WINNER} icon={ShieldCheck} />}
                                         </div>
                                     ) : NA}
                                 </Cell>
@@ -428,13 +429,13 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                             href={`https://jsr.io/@${p.jsr.scope}/${p.jsr.name}`}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="text-blue-600 hover:underline"
+                                            className="text-primary hover:underline"
                                         >
                                             @{p.jsr.scope}/{p.jsr.name}
-                                            {p.jsr.score !== null && <span className="ml-2 text-xs text-gray-500">{p.jsr.score}%</span>}
+                                            {p.jsr.score !== null && <span className="ml-2 text-xs text-muted">{p.jsr.score}%</span>}
                                         </a>
                                     ) : (
-                                        <span className="text-gray-400">-</span>
+                                        <span className="text-subtle">-</span>
                                     )}
                                 </Cell>
                             ))}
@@ -454,8 +455,8 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                     <Cell key={p.name}>
                                         <div className="flex flex-col gap-2 text-sm">
                                             {links.filter((l) => l.href).map((l) => (
-                                                <a key={l.label} href={l.href!} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline flex items-center gap-2">
-                                                    <l.icon className="w-4 h-4 text-gray-500" /> {l.label} <ArrowUpRight className="w-3 h-3" />
+                                                <a key={l.label} href={l.href!} target="_blank" rel="noreferrer" className="text-primary hover:underline flex items-center gap-2">
+                                                    <l.icon className="w-4 h-4 text-muted" /> {l.label} <ArrowUpRight className="w-3 h-3" />
                                                 </a>
                                             ))}
                                         </div>
@@ -472,12 +473,12 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                             {p.keywords.slice(0, 5).map((tag, idx) => (
                                                 <span
                                                     key={idx}
-                                                    className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800"
+                                                    className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-primary/10 text-primary border border-primary"
                                                 >
                                                     {tag}
                                                 </span>
                                             ))}
-                                            {p.keywords.length > 5 && <span className="text-xs text-gray-500">+{p.keywords.length - 5}</span>}
+                                            {p.keywords.length > 5 && <span className="text-xs text-muted">+{p.keywords.length - 5}</span>}
                                         </div>
                                     ) : NA}
                                 </Cell>

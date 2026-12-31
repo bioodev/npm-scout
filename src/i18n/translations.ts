@@ -21,9 +21,10 @@ export const translations = {
 
         // Home
         home: "Home",
-        heroTitle: "Find the perfect",
-        heroTitleHighlight: "package",
-        heroSubtitle: "Compare download trends, bundle size, maintenance scores and GitHub activity before choosing your next dependency.",
+        heroTitle: "Pick dependencies on data,",
+        heroTitleHighlight: "not hype.",
+        heroSubtitle: "Compare npm packages side by side: weekly downloads, bundle size, OpenSSF Scorecard health, known vulnerabilities and download trends.",
+        tagline: "Pick dependencies on data, not hype.",
 
         // Comparison Table
         metrics: {
@@ -160,9 +161,10 @@ export const translations = {
 
         // Home
         home: "Inicio",
-        heroTitle: "Encuentra el paquete",
-        heroTitleHighlight: "perfecto",
-        heroSubtitle: "Compara tendencias de descarga, tamaño del bundle, puntuaciones de mantenimiento y actividad en GitHub antes de elegir tu próxima dependencia.",
+        heroTitle: "Elige dependencias con datos,",
+        heroTitleHighlight: "no con hype.",
+        heroSubtitle: "Compara paquetes npm lado a lado: descargas semanales, tamaño del bundle, salud según OpenSSF Scorecard, vulnerabilidades conocidas y tendencias de descarga.",
+        tagline: "Elige dependencias con datos, no con hype.",
 
         // Comparison Table
         metrics: {

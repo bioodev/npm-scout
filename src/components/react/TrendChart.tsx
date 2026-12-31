@@ -140,11 +140,11 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
         const chart = createChart(chartContainerRef.current, {
             layout: {
                 background: { type: ColorType.Solid, color: 'transparent' },
-                textColor: isDark ? '#9ca3af' : '#4b5563',
+                textColor: isDark ? '#A9B3AC' : '#55625D',
             },
             grid: {
-                vertLines: { color: isDark ? '#374151' : '#e5e7eb' },
-                horzLines: { color: isDark ? '#374151' : '#e5e7eb' },
+                vertLines: { color: isDark ? '#26332E' : '#DDD6C8' },
+                horzLines: { color: isDark ? '#26332E' : '#DDD6C8' },
             },
             width: chartContainerRef.current.clientWidth,
             height: 300,
@@ -156,13 +156,10 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
             },
         });
 
-        const colors = [
-            '#4f46e5', // indigo-600
-            '#ef4444', // red-500
-            '#10b981', // emerald-500
-            '#f59e0b', // amber-500
-            '#8b5cf6', // violet-500
-        ];
+        // Series: musgo, ámbar, terracota, azul pizarra, oliva (tokens --c-s1..s5)
+        const colors = isDark
+            ? ['#6FA595', '#F0B457', '#E0846A', '#8FB0CC', '#B3BB6A']
+            : ['#2F5D50', '#C98A1B', '#B5553A', '#4A6B8A', '#7A8238'];
 
         data.forEach((pkg: any, index: number) => {
             const trendData = metric === 'downloads'
@@ -205,15 +202,15 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
 
     if (isLoading) {
         return (
-            <div className="mt-8 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm animate-pulse">
+            <div className="mt-8 p-4 bg-surface rounded-xl border border-line shadow-sm animate-pulse">
                 <div className="flex items-center justify-between mb-4">
-                    <div className="h-6 w-32 bg-gray-200 dark:bg-gray-700 rounded"></div>
+                    <div className="h-6 w-32 bg-sunken rounded"></div>
                     <div className="flex gap-2">
-                        <div className="h-8 w-24 bg-gray-200 dark:bg-gray-700 rounded"></div>
-                        <div className="h-8 w-24 bg-gray-200 dark:bg-gray-700 rounded"></div>
+                        <div className="h-8 w-24 bg-sunken rounded"></div>
+                        <div className="h-8 w-24 bg-sunken rounded"></div>
                     </div>
                 </div>
-                <div className="h-[300px] w-full bg-gray-100 dark:bg-gray-800 rounded"></div>
+                <div className="h-[300px] w-full bg-sunken rounded"></div>
             </div>
         );
     }
@@ -221,19 +218,19 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
     if (!data || data.length === 0 || data.every((p) => p.downloads.length === 0 && p.cdn.length === 0)) return null;
 
     return (
-        <div ref={chartWrapperRef} className="mt-8 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
+        <div ref={chartWrapperRef} className="mt-8 p-4 bg-surface rounded-xl border border-line shadow-sm">
             <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                <h3 className="text-lg font-semibold text-ink">
                     {t.trendsTitle}
                 </h3>
                 <div className="flex items-center gap-2">
                     {/* Metric Switcher */}
-                    <div className="flex bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+                    <div className="flex bg-sunken rounded-lg p-1">
                         <button
                             onClick={() => setMetric('downloads')}
                             className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${metric === 'downloads'
-                                ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm'
-                                : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                                ? 'bg-surface text-ink shadow-sm'
+                                : 'text-muted hover:text-ink'
                                 }`}
                         >
                             {t.metrics.downloads}
@@ -241,8 +238,8 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
                         <button
                             onClick={() => setMetric('cdn')}
                             className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${metric === 'cdn'
-                                ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm'
-                                : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                                ? 'bg-surface text-ink shadow-sm'
+                                : 'text-muted hover:text-ink'
                                 }`}
                         >
                             {t.metrics.cdnHits}
@@ -253,7 +250,7 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
                     <div className="relative">
                         <button
                             onClick={() => setShowExportMenu(!showExportMenu)}
-                            className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                            className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-ink bg-surface border border-line rounded-lg hover:bg-sunken transition-colors"
                         >
                             <Download className="w-4 h-4" />
                             {t.export}
@@ -269,22 +266,22 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
                                 />
 
                                 {/* Dropdown Menu */}
-                                <div className="absolute right-0 mt-2 w-40 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-20 overflow-hidden">
+                                <div className="absolute right-0 mt-2 w-40 bg-surface border border-line rounded-lg shadow-lg z-20 overflow-hidden">
                                     <button
                                         onClick={exportPNG}
-                                        className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                                        className="w-full px-4 py-2 text-left text-sm text-ink hover:bg-sunken transition-colors"
                                     >
                                         {t.exportPng}
                                     </button>
                                     <button
                                         onClick={exportSVG}
-                                        className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                                        className="w-full px-4 py-2 text-left text-sm text-ink hover:bg-sunken transition-colors"
                                     >
                                         {t.exportSvg}
                                     </button>
                                     <button
                                         onClick={exportCSV}
-                                        className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                                        className="w-full px-4 py-2 text-left text-sm text-ink hover:bg-sunken transition-colors"
                                     >
                                         {t.exportCsv}
                                     </button>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" fill="none">
+  <title>npm Scout</title>
+  <circle cx="32" cy="32" r="27" stroke="#2F5D50" stroke-width="7"/>
+  <path d="M25 20.5 40.5 32 25 43.5" stroke="#E8A33D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

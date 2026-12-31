@@ -67,7 +67,7 @@ function PackageSearchBase({ existingPackages = [] }: PackageSearchProps) {
                 }}
             >
                 <div className="relative min-w-0 flex-1">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 pointer-events-none" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-subtle w-5 h-5 pointer-events-none" />
                     <input
                         type="text"
                         value={query}
@@ -78,20 +78,20 @@ function PackageSearchBase({ existingPackages = [] }: PackageSearchProps) {
                         onFocus={() => setIsOpen(true)}
                         placeholder={narrow ? t.searchPlaceholderShort : t.searchPlaceholder}
                         aria-label={t.searchButton}
-                        className="w-full min-w-0 px-4 py-3 pl-10 text-base text-ellipsis bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent outline-none transition-all shadow-sm"
+                        className="w-full min-w-0 px-4 py-3 pl-10 text-base text-ellipsis bg-surface border border-line rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all shadow-sm"
                     />
                 </div>
                 <button
                     type="submit"
                     disabled={isFetching || !query.trim()}
-                    className="shrink-0 px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="shrink-0 px-4 py-3 bg-primary hover:bg-primary-hover text-white text-sm font-medium rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     {isFetching ? t.loading : t.searchButton}
                 </button>
             </form>
 
             {isOpen && results.length > 0 && (
-                <div className="absolute w-full mt-2 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 overflow-hidden z-50">
+                <div className="absolute w-full mt-2 bg-surface rounded-xl shadow-xl border border-line overflow-hidden z-50">
                     {results.map((pkg) => (
                         <button
                             key={pkg.name}
@@ -101,13 +101,13 @@ function PackageSearchBase({ existingPackages = [] }: PackageSearchProps) {
                                 e.stopPropagation();
                                 handleSelect(pkg.name);
                             }}
-                            className="w-full px-4 py-3 text-left hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 group cursor-pointer"
+                            className="w-full px-4 py-3 text-left hover:bg-sunken transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 group cursor-pointer"
                         >
                             <div className="min-w-0 flex-1">
-                                <div className="font-medium text-gray-900 dark:text-gray-100 truncate">{pkg.name}</div>
-                                <div className="text-sm text-gray-500 dark:text-gray-400 truncate">{pkg.description}</div>
+                                <div className="font-medium text-ink truncate">{pkg.name}</div>
+                                <div className="text-sm text-muted truncate">{pkg.description}</div>
                             </div>
-                            <div className="flex justify-between items-center gap-3 mt-1 text-xs text-gray-500 dark:text-gray-400 shrink-0">
+                            <div className="flex justify-between items-center gap-3 mt-1 text-xs text-muted shrink-0">
                                 <span>{pkg.downloads.weekly.toLocaleString()} {t.downloadsPerWeek}</span>
                                 <span>v{pkg.version}</span>
                             </div>

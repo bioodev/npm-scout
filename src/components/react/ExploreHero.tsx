@@ -10,10 +10,10 @@ export const ExploreHero = ({ title, subtitle }: ExploreHeroProps) => {
 
     return (
         <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
-                {t.explore} <span className="text-indigo-600 dark:text-indigo-400">NPM Packages</span>
+            <h1 className="text-4xl md:text-5xl font-bold text-ink mb-4">
+                {t.explore} <span className="text-primary">NPM Packages</span>
             </h1>
-            <p className="text-xl text-slate-600 dark:text-slate-400 mb-8 max-w-3xl mx-auto">
+            <p className="text-xl text-muted mb-8 max-w-3xl mx-auto">
                 {t.exploreSubtitle}
             </p>
         </div>

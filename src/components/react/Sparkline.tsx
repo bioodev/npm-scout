@@ -10,7 +10,7 @@ interface SparklineProps {
 
 export function Sparkline({
     data,
-    color = '#4f46e5',
+    color = 'var(--c-primary)',
     height = 40,
     width = 120,
     className = ''
@@ -34,7 +34,7 @@ export function Sparkline({
     const first = counts[0];
     const last = counts[counts.length - 1];
     const isUp = last >= first;
-    const trendColor = isUp ? '#10b981' : '#ef4444'; // green-500 : red-500
+    const trendColor = isUp ? 'var(--c-ok)' : 'var(--c-bad)';
 
     return (
         <div className={`flex flex-col ${className}`}>

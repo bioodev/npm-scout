@@ -32,7 +32,7 @@ export const LanguageSelector = () => {
     if (!mounted) {
         return (
             <div className="relative">
-                <button className="flex items-center gap-2 p-2 rounded-lg text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                <button className="flex items-center gap-2 p-2 rounded-lg text-muted hover:text-ink hover:bg-sunken transition-colors">
                     <Languages className="w-5 h-5" />
                     <span className="text-sm font-medium uppercase opacity-0">en</span>
                     <ChevronDown className="w-3 h-3" />
@@ -45,7 +45,7 @@ export const LanguageSelector = () => {
         <div className="relative" ref={dropdownRef}>
             <button
                 onClick={toggleOpen}
-                className="flex items-center gap-2 p-2 rounded-lg text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                className="flex items-center gap-2 p-2 rounded-lg text-muted hover:text-ink hover:bg-sunken transition-colors"
                 aria-label="Select Language"
             >
                 <Languages className="w-5 h-5" />
@@ -54,17 +54,17 @@ export const LanguageSelector = () => {
             </button>
 
             {isOpen && (
-                <div className="absolute right-0 mt-2 w-32 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg shadow-lg z-50 overflow-hidden">
+                <div className="absolute right-0 mt-2 w-32 bg-surface border border-line rounded-lg shadow-lg z-50 overflow-hidden">
                     <button
                         onClick={() => handleSelect('en')}
-                        className={`w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors ${lang === 'en' ? 'text-blue-600 dark:text-blue-400 font-medium' : 'text-gray-700 dark:text-gray-300'
+                        className={`w-full px-4 py-2 text-left text-sm hover:bg-sunken transition-colors ${lang === 'en' ? 'text-primary font-medium' : 'text-ink'
                             }`}
                     >
                         English
                     </button>
                     <button
                         onClick={() => handleSelect('es')}
-                        className={`w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors ${lang === 'es' ? 'text-blue-600 dark:text-blue-400 font-medium' : 'text-gray-700 dark:text-gray-300'
+                        className={`w-full px-4 py-2 text-left text-sm hover:bg-sunken transition-colors ${lang === 'es' ? 'text-primary font-medium' : 'text-ink'
                             }`}
                     >
                         Español

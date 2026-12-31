@@ -8,7 +8,7 @@ export const SectionHeader = ({ translationKey }: SectionHeaderProps) => {
     const t = useTranslation();
 
     return (
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
+        <h2 className="text-2xl font-bold text-ink mb-6">
             {t[translationKey]}
         </h2>
     );

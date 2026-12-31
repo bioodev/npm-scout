@@ -20,10 +20,10 @@ export const TrendingSection = ({ items, limit, generatedAt }: TrendingSectionPr
     return (
         <section className="mb-12">
             <div className="flex items-center gap-2 mb-2">
-                <Flame className="w-6 h-6 text-orange-500" />
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{t.trendingNow}</h2>
+                <Flame className="w-6 h-6 text-accent" />
+                <h2 className="text-2xl font-bold text-ink">{t.trendingNow}</h2>
             </div>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+            <p className="text-sm text-muted mb-6">
                 {t.trendingSubtitle}
                 {generatedAt ? ` (${generatedAt.slice(0, 10)})` : ''}
             </p>
@@ -32,22 +32,22 @@ export const TrendingSection = ({ items, limit, generatedAt }: TrendingSectionPr
                     <a
                         key={item.name}
                         href={compareUrl([item.name])}
-                        className="group flex flex-col gap-2 p-4 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all hover:shadow-md"
+                        className="group flex flex-col gap-2 p-4 bg-surface rounded-lg border border-line hover:border-primary transition-all hover:shadow-md"
                     >
                         <div className="flex items-start justify-between gap-2">
-                            <span className="font-mono text-sm font-medium text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+                            <span className="font-mono text-sm font-medium text-ink truncate group-hover:text-primary">
                                 {item.name}
                             </span>
                             <span
-                                className={`shrink-0 text-xs font-semibold ${item.growth >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}
+                                className={`shrink-0 text-xs font-semibold ${item.growth >= 0 ? 'text-ok' : 'text-bad'}`}
                                 title={`${t.trendingDownloadsGrowth}`}
                             >
                                 {item.growth >= 0 ? '+' : ''}
                                 {Math.round(item.growth * 100)}% {t.trendingDownloadsGrowth}
                             </span>
                         </div>
-                        <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 min-h-8">{item.description}</p>
-                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-muted line-clamp-2 min-h-8">{item.description}</p>
+                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-muted">
                             <span>
                                 {nf.format(item.weeklyDownloads)} {t.trendingWeekly}
                             </span>
@@ -58,7 +58,7 @@ export const TrendingSection = ({ items, limit, generatedAt }: TrendingSectionPr
                                     {nf.format(item.starsDelta)}
                                 </span>
                             )}
-                            <span className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400">
+                            <span className="inline-flex items-center gap-1 text-primary">
                                 {t.trendingCompare} <ArrowUpRight className="w-3 h-3" />
                             </span>
                         </div>

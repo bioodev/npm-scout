@@ -30,12 +30,12 @@ const title = `${category.name.en} | Explore | npm Scout`;
 <Layout title={title}>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <!-- Breadcrumb -->
-        <nav class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 mb-8">
-            <a href="/explore" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+        <nav class="flex items-center gap-2 text-sm text-muted mb-8">
+            <a href="/explore" class="hover:text-primary transition-colors">
                 Explore
             </a>
             <span>/</span>
-            <span class="text-slate-900 dark:text-white font-medium">
+            <span class="text-ink font-medium">
                 {category.name.en}
             </span>
         </nav>
@@ -45,10 +45,10 @@ const title = `${category.name.en} | Explore | npm Scout`;
             <div class="flex items-center gap-4 mb-4">
                 <span class="text-6xl">{category.icon}</span>
                 <div>
-                    <h1 class="text-4xl font-bold text-slate-900 dark:text-white mb-2">
+                    <h1 class="text-4xl font-bold text-ink mb-2">
                         {category.name.en}
                     </h1>
-                    <p class="text-lg text-slate-600 dark:text-slate-400">
+                    <p class="text-lg text-muted">
                         {category.description.en}
                     </p>
                 </div>
@@ -85,8 +85,8 @@ const title = `${category.name.en} | Explore | npm Scout`;
             <SectionHeader translationKey="librariesBySubcategory" client:load />
             <div class="space-y-12">
                 {category.subcategories.map((subcategory) => (
-                    <div key={subcategory.id} class="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700">
-                        <h3 class="text-xl font-semibold text-slate-900 dark:text-white mb-6">
+                    <div key={subcategory.id} class="bg-surface rounded-xl p-6 border border-line">
+                        <h3 class="text-xl font-semibold text-ink mb-6">
                             {subcategory.name.en}
                         </h3>
                         
