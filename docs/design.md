@@ -103,3 +103,12 @@ Categoría con la sección «En tendencia» (`/explore/state-management`):
 Comparación en tema oscuro:
 
 ![Comparación en tema oscuro](img/comparacion-oscuro.png)
+
+
+## Accesibilidad (auditoría 2026-12-31)
+
+- Skip link «Saltar al contenido» (`.skip-link`, visible con foco) hacia `<main id="contenido">`; la barra superior es `<header>` con un único `<nav>`.
+- `ReadmeModal`: `role="dialog"`, `aria-modal`, Escape, trampa de foco y retorno del foco. `LanguageSelector`: menú con `aria-haspopup`/`aria-expanded`, flechas, Home/End y Escape; el nombre accesible empieza por el texto visible («ES, Idioma»).
+- Fondo WebGL de la portada: `aria-hidden`, un solo fotograma con `prefers-reduced-motion`, en pausa con la pestaña oculta o fuera de vista.
+- Comparación: esqueleto de altura estable (`TableSkeleton`, gráfico reservado a 300 px) para evitar CLS; controles del gráfico con `flex-wrap` (sin desbordamiento a 375 px).
+- Números y fechas con el idioma de la UI (`toLocaleString(lang)`).

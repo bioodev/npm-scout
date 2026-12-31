@@ -170,3 +170,34 @@ Ninguno.
 - Teclado, foco, contraste calculado con los tokens, 375 px, objetivos táctiles y `lang` verificados en navegador; contraste claro/oscuro calculado (no se capturó cada pantalla).
 - El iframe del "badge" de Netlify aparece en la traza de comparación (`nl-badge-frame`); no pertenece al código del proyecto y se excluyó del análisis.
 - El filtrado de WIG se aplicó sobre los archivos de `src/` indicados; `ComparisonTable.tsx` (535 líneas) se revisó por patrones y secciones clave, no línea a línea.
+
+
+---
+
+## Estado tras las correcciones (2026-12-31)
+
+Commits locales (sin push): `fix(compare): esqueleto...` (H-01, H-02, M-01 parcial, M-02, M-09 en la tabla), `feat(seo): robots.txt, sitemap...` (H-03, H-04, H-05, B-01, B-02, B-04), `feat(a11y): fondo WebGL...` (H-06, H-07, H-08, M-04 tema), `fix(a11y,i18n): formato por idioma...` (M-03, M-04, M-06 parcial, M-07, M-08, B-03).
+
+| Hallazgo | Estado |
+|---|---|
+| H-01 CLS y desbordamiento | Corregido: `flex-wrap`, esqueleto y gráfico con altura reservada. `scrollWidth` = 375 |
+| H-02 LCP `/compare/*` | Corregido en curadas (h1 y tabla en HTML estático); genérica con h1 neutro estático |
+| H-03 robots/sitemap/404 | Corregido (sitemap propio, sin `@astrojs/sitemap`) |
+| H-04 canonical/OG | Portada y sugerencias enlazan a curadas con barra final; la genérica `/compare/` queda `noindex` con canonical `/compare/` |
+| H-05 skip link / nav anidado | Corregido |
+| H-06 WebGL | Corregido (verificado: 0 rAF con reduced-motion) |
+| H-07 ReadmeModal | Corregido (verificado con teclado) |
+| H-08 selector de idioma | Corregido |
+| M-01 | `h3`->`h2` en TrendChart y `h4` en PackageList |
+| M-02 | Corregido (`aria-label` y `aria-hidden`) |
+| M-03 | `aria-pressed`, `aria-expanded`, Escape y `role="img"` en gráfico y Sparkline; falta foco gestionado en el menú Exportar |
+| M-04 | Corregido (tema, pie sin doble render, textos de explore y listas); quedan `[category].astro` títulos y `explore.astro` subtítulo |
+| M-05 | Parcial: idioma y tema a 44 px, cierre del modal; resto pendiente |
+| M-06 | Parcial: `name`, `spellCheck`, `enterKeyHint`, Escape; pendiente patrón combobox y contraste del borde |
+| M-07 | Corregido |
+| M-08 | Corregido salvo `preload` de fuentes |
+| M-09 | Corregido en tabla (`role="status"`) |
+| B-01, B-02, B-03, B-04 | Corregidos |
+| B-05, B-06, B-07 | Sin cambios (por diseño / bajo riesgo) |
+
+Medición local (móvil 375 px, CPU 4x, Fast 4G): `/compare/hono+fastify+express/` LCP 4,71 s -> 0,83 s, CLS 0,14 -> 0,03; genérica (`react+vue+svelte`) LCP 2,8 s, CLS 0,00. Lighthouse: accesibilidad 100 en curada, genérica y portada (la genérica marca SEO 66 por el `noindex` intencional). Escritorio curada: CLS 0,877 -> 0,13 en una pasada y < 0,1 en otra (varía con la llegada de datos en vivo, que reajusta filas de la tabla).
