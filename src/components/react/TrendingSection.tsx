@@ -1,5 +1,5 @@
 import { ArrowUpRight, Flame, Star } from '@phosphor-icons/react';
-import { useTranslation } from '../../i18n/translations';
+import { useLanguage, useTranslation } from '../../i18n/translations';
 import { compareUrl } from '../../lib/packages';
 import type { TrendingItem } from '../../lib/data/types';
 
@@ -10,10 +10,11 @@ interface TrendingSectionProps {
     generatedAt?: string | null;
 }
 
-const nf = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 
 export const TrendingSection = ({ items, limit, generatedAt }: TrendingSectionProps) => {
     const t = useTranslation();
+    const lang = useLanguage();
+    const nf = new Intl.NumberFormat(lang, { notation: 'compact', maximumFractionDigits: 1 });
     const shown = limit ? items.slice(0, limit) : items;
     if (shown.length === 0) return null;
 
@@ -32,7 +33,7 @@ export const TrendingSection = ({ items, limit, generatedAt }: TrendingSectionPr
                     <a
                         key={item.name}
                         href={compareUrl([item.name])}
-                        className="group flex flex-col gap-2 p-4 bg-surface rounded-lg border border-line hover:border-primary transition-all hover:shadow-md"
+                        className="group flex flex-col gap-2 p-4 bg-surface rounded-lg border border-line hover:border-primary transition-shadow hover:shadow-md"
                     >
                         <div className="flex items-start justify-between gap-2">
                             <span className="font-mono text-sm font-medium text-ink truncate group-hover:text-primary">

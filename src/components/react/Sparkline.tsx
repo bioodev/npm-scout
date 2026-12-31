@@ -38,7 +38,7 @@ export function Sparkline({
 
     return (
         <div className={`flex flex-col ${className}`}>
-            <svg width={width} height={height} className="overflow-visible">
+            <svg width={width} height={height} className="overflow-visible" role="img" aria-label={`${first.toLocaleString()} → ${last.toLocaleString()}`}>
                 {/* Line */}
                 <polyline
                     points={points}

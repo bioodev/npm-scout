@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState, useEffect } from 'react';
 import { navigate } from 'astro:transitions/client';
 import { CircleNotch, MagnifyingGlass, Plus, Scales } from '@phosphor-icons/react';
-import { useTranslation } from '../../i18n/translations';
+import { useLanguage, useTranslation } from '../../i18n/translations';
 import { searchPackages } from '../../lib/data';
 import { compareUrl, MAX_PACKAGES } from '../../lib/packages';
 import { withQuery } from './withQuery';
@@ -36,6 +36,7 @@ function PackageSearchBase({ existingPackages = [], mode = 'compare' }: PackageS
     // El placeholder largo se recorta en pantallas angostas; se decide tras hidratar.
     const [narrow, setNarrow] = useState(false);
     const t = useTranslation();
+    const lang = useLanguage();
     const queryClient = useQueryClient();
 
     const typed = query.trim();
@@ -147,8 +148,13 @@ function PackageSearchBase({ existingPackages = [], mode = 'compare' }: PackageS
                         onFocus={() => setIsOpen(true)}
                         placeholder={placeholder}
                         aria-label={isAdd ? t.addToComparison : t.searchButton}
+                        name="package"
+                        spellCheck={false}
+                        autoCapitalize="none"
+                        enterKeyHint="search"
                         autoComplete="off"
-                        className="w-full h-full min-w-0 pl-10 pr-10 text-base leading-none text-ellipsis bg-surface border border-line rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all shadow-sm"
+                        onKeyDown={(e) => { if (e.key === 'Escape') setIsOpen(false); }}
+                        className="w-full h-full min-w-0 pl-10 pr-10 text-base leading-none text-ellipsis bg-surface border border-line rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-shadow shadow-sm"
                     />
                     {showSpinner && (
                         <span className="absolute right-3 top-1/2 -translate-y-1/2 text-primary pointer-events-none" data-testid="search-spinner">
@@ -203,7 +209,7 @@ function PackageSearchBase({ existingPackages = [], mode = 'compare' }: PackageS
                                     <div className="text-sm text-muted truncate">{pkg.description}</div>
                                 </div>
                                 <div className="flex justify-between items-center gap-3 mt-1 text-xs text-muted shrink-0">
-                                    <span>{pkg.downloads.weekly == null ? '—' : pkg.downloads.weekly.toLocaleString()} {t.downloadsPerWeek}</span>
+                                    <span>{pkg.downloads.weekly == null ? '—' : pkg.downloads.weekly.toLocaleString(lang)} {t.downloadsPerWeek}</span>
                                     <span>v{pkg.version}</span>
                                     {isAdd && (
                                         <span

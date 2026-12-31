@@ -22,7 +22,7 @@ export const CategoryCard = ({ id, name, description, icon, subcategoryCount }: 
     return (
         <a
             href={`/explore/${id}`}
-            className="group block p-6 bg-surface rounded-xl border border-line hover:border-primary transition-all duration-300 hover:shadow-lg hover:scale-105"
+            className="group block p-6 bg-surface rounded-xl border border-line hover:border-primary transition-[box-shadow,border-color,transform] duration-300 hover:shadow-lg motion-safe:hover:scale-105"
         >
             <div className="flex items-start gap-4">
                 <CategoryIcon name={icon} className="w-10 h-10 shrink-0 text-primary" />
@@ -35,7 +35,7 @@ export const CategoryCard = ({ id, name, description, icon, subcategoryCount }: 
                     </p>
                     <div className="flex items-center gap-2 text-xs text-muted">
                         <span className="px-2 py-1 bg-sunken rounded-full">
-                            {subcategoryCount} {subcategoryCount === 1 ? 'subcategory' : 'subcategories'}
+                            {subcategoryCount} {t.subcategories.toLowerCase()}
                         </span>
                     </div>
                 </div>

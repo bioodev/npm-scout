@@ -22,7 +22,7 @@ export const ComparisonSuggestion = ({ id, title, description, packages, feature
     const comparisonUrl = `/compare/${packages.join("+")}/`; // curadas: con barra final (prerender con canonical y OG propios)
 
     return (
-        <div className={`group relative p-6 bg-surface rounded-xl border transition-all duration-300 hover:shadow-lg ${featured
+        <div className={`group relative p-6 bg-surface rounded-xl border transition-[box-shadow,border-color] duration-300 hover:shadow-lg ${featured
             ? 'border-primary bg-surface ring-1 ring-primary/30'
             : 'border-line hover:border-primary'
             }`}>

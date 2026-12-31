@@ -40,9 +40,9 @@ export const PackageList = ({ packages, type, title }: PackageListProps) => {
                     ) : (
                         <Star className="w-5 h-5 text-accent" weight="duotone" />
                     )}
-                    <h3 className="text-lg font-semibold text-ink">
-                        {title}
-                    </h3>
+                    <h4 className="text-lg font-semibold text-ink">
+                        {type === 'trending' ? t.trendingLibraries : t.consolidatedLibraries}
+                    </h4>
                 </div>
             )}
 
@@ -51,7 +51,7 @@ export const PackageList = ({ packages, type, title }: PackageListProps) => {
                     <a
                         key={pkg}
                         href={getPackageUrl(pkg)}
-                        className="group flex items-center gap-3 p-4 bg-surface rounded-lg border border-line hover:border-primary transition-all duration-200 hover:shadow-md"
+                        className="group flex items-center gap-3 p-4 bg-surface rounded-lg border border-line hover:border-primary transition-[box-shadow,border-color] duration-200 hover:shadow-md"
                     >
                         <div className="flex-shrink-0">
                             <div className="w-10 h-10 bg-sunken rounded-lg flex items-center justify-center group-hover:bg-primary/10 transition-colors">
@@ -67,7 +67,7 @@ export const PackageList = ({ packages, type, title }: PackageListProps) => {
                                 <div className="flex items-center gap-1 mt-1">
                                     <TrendUp className="w-3 h-3 text-ok" />
                                     <span className="text-xs text-ok font-medium">
-                                        Trending
+                                        {t.trendingNow}
                                     </span>
                                 </div>
                             )}

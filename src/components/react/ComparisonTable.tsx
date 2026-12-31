@@ -10,7 +10,7 @@ import { withQuery } from './withQuery';
 import { ReadmeModal } from './ReadmeModal';
 import { Sparkline } from './Sparkline';
 import { TrendChart } from './TrendChart';
-import { useTranslation } from '../../i18n/translations';
+import { useLanguage, useTranslation } from '../../i18n/translations';
 import { navigate } from 'astro:transitions/client';
 import { fetchReadme, getPackageData, getTrends, type PackageData } from '../../lib/data';
 import { snapshot } from '../../lib/snapshot';
@@ -79,6 +79,7 @@ export const TableSkeleton = () => {
 
 const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
     const t = useTranslation();
+    const lang = useLanguage();
     const queryClient = useQueryClient();
     const forceRef = useRef(false);
     const [refreshing, setRefreshing] = useState(false);
@@ -271,7 +272,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                 <Cell key={p.name}>
                                     {p.stars !== null ? (
                                         <div className="flex items-center gap-2 flex-wrap">
-                                            <span className="font-medium text-ink">{p.stars.toLocaleString()}</span>
+                                            <span className="font-medium text-ink">{p.stars.toLocaleString(lang)}</span>
                                             {i === starsWinner && <WinnerBadge label={t.badges.mostStarred} color={WINNER} icon={Star} />}
                                         </div>
                                     ) : NA}
@@ -285,16 +286,16 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                     {p.downloads ? (
                                         <div className="flex flex-col gap-1">
                                             <div className="flex items-center gap-2 flex-wrap">
-                                                <span className="font-medium text-ink">{p.downloads.yearly.toLocaleString()}</span>
+                                                <span className="font-medium text-ink">{p.downloads.yearly.toLocaleString(lang)}</span>
                                                 <span className="text-xs text-muted">{t.perYear}</span>
                                                 {i === dlWinner && <WinnerBadge label={t.badges.mostPopular} color={WINNER} icon={Trophy} />}
                                             </div>
                                             <div className="flex items-center gap-2">
-                                                <span className="text-sm text-ink">{p.downloads.monthly.toLocaleString()}</span>
+                                                <span className="text-sm text-ink">{p.downloads.monthly.toLocaleString(lang)}</span>
                                                 <span className="text-xs text-muted">{t.perMonth}</span>
                                             </div>
                                             <div className="flex items-center gap-2">
-                                                <span className="text-sm text-ink">{p.downloads.weekly.toLocaleString()}</span>
+                                                <span className="text-sm text-ink">{p.downloads.weekly.toLocaleString(lang)}</span>
                                                 <span className="text-xs text-muted">{t.perWeek}</span>
                                             </div>
                                             {sparkOf(p.name, 'downloads') && (
@@ -314,7 +315,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                     {p.jsDelivrHits !== null ? (
                                         <div className="flex flex-col gap-1">
                                             <div className="flex items-center gap-2 flex-wrap">
-                                                <span className="font-medium text-ink">{p.jsDelivrHits.toLocaleString()}</span>
+                                                <span className="font-medium text-ink">{p.jsDelivrHits.toLocaleString(lang)}</span>
                                                 <span className="text-xs text-muted">{t.perYear}</span>
                                                 {i === cdnWinner && p.jsDelivrHits > 0 && <WinnerBadge label={t.badges.mostUsed} color={WINNER} icon={Cloud} />}
                                             </div>
@@ -335,12 +336,12 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                     {p.dependents ? (
                                         <div className="flex flex-col gap-1">
                                             <div className="flex items-center gap-2 flex-wrap">
-                                                <span className="font-medium text-ink">{p.dependents.packages.toLocaleString()}</span>
+                                                <span className="font-medium text-ink">{p.dependents.packages.toLocaleString(lang)}</span>
                                                 <span className="text-xs text-muted">{t.dependentPackages}</span>
                                                 {i === dependentsWinner && <WinnerBadge label={t.badges.mostUsed} color={WINNER} icon={TreeStructure} />}
                                             </div>
                                             <div className="flex items-center gap-2">
-                                                <span className="text-sm text-ink">{p.dependents.repos.toLocaleString()}</span>
+                                                <span className="text-sm text-ink">{p.dependents.repos.toLocaleString(lang)}</span>
                                                 <span className="text-xs text-muted">{t.dependentRepos}</span>
                                             </div>
                                         </div>
@@ -372,7 +373,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                         <Row icon={Calendar} label={t.metrics.lastUpdate}>
                             {pkgs.map((p) => (
                                 <Cell key={p.name} className="whitespace-nowrap text-sm text-muted">
-                                    {p.lastUpdate ? new Date(p.lastUpdate).toLocaleDateString() : t.notAvailable}
+                                    {p.lastUpdate ? new Date(p.lastUpdate).toLocaleDateString(lang) : t.notAvailable}
                                 </Cell>
                             ))}
                         </Row>
@@ -415,7 +416,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                             </div>
                                             {p.fileCount ? (
                                                 <div className="text-xs text-muted">
-                                                    {p.fileCount.toLocaleString()} {t.totalFiles.toLowerCase()}
+                                                    {p.fileCount.toLocaleString(lang)} {t.totalFiles.toLowerCase()}
                                                 </div>
                                             ) : null}
                                         </div>
@@ -427,7 +428,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                         <Row icon={WarningCircle} label={t.metrics.openIssues}>
                             {pkgs.map((p) => (
                                 <Cell key={p.name} className="font-medium text-ink">
-                                    {p.openIssues !== null ? p.openIssues.toLocaleString() : NA}
+                                    {p.openIssues !== null ? p.openIssues.toLocaleString(lang) : NA}
                                 </Cell>
                             ))}
                         </Row>

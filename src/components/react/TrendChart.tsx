@@ -252,11 +252,14 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
                     <div className="relative">
                         <button
                             onClick={() => setShowExportMenu(!showExportMenu)}
+                            onKeyDown={(e) => { if (e.key === 'Escape') setShowExportMenu(false); }}
+                            aria-haspopup="menu"
+                            aria-expanded={showExportMenu}
                             className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-ink bg-surface border border-line rounded-lg hover:bg-sunken transition-colors"
                         >
-                            <DownloadSimple className="w-4 h-4" />
+                            <DownloadSimple className="w-4 h-4" aria-hidden="true" />
                             {t.export}
-                            <CaretDown className="w-3 h-3" />
+                            <CaretDown className="w-3 h-3" aria-hidden="true" />
                         </button>
 
                         {showExportMenu && (
@@ -293,7 +296,7 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
                     </div>
                 </div>
             </div>
-            <div ref={chartContainerRef} className="w-full min-h-[300px]" />
+            <div ref={chartContainerRef} className="w-full min-h-[300px]" role="img" aria-label={`${t.trendsTitle}: ${packages.join(', ')}`} />
         </div>
     );
 };
