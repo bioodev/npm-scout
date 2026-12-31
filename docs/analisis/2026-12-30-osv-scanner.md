@@ -37,5 +37,16 @@ No se aplicó ninguna actualización:
 - Migrar a Astro 6/7 y `@astrojs/react` 7 (revisar la guía de migración; el proyecto no tiene pruebas
   automatizadas, así que verificar con build y navegador).
 - Reescanear tras la migración y fijar un umbral en CI si se quiere bloquear (`fail-on-vuln`).
-- El workflow de CI (`.github/workflows/osv-scanner.yml`) fallará mientras existan estos hallazgos
-  (comportamiento por defecto del workflow oficial); es el aviso buscado hasta migrar.
+- El workflow de CI reporta estos hallazgos sin fallar (ver sección CI).
+
+## CI
+
+`.github/workflows/osv-scanner.yml` usa el workflow reutilizable oficial
+`google/osv-scanner-action` (v2.8.1):
+
+- En push a la rama principal, cada lunes y a mano: escanea y reporta **sin fallar**, porque los
+  avisos restantes (tabla de abajo) están aceptados hasta hacer las actualizaciones mayores.
+- En PR: **falla solo si el cambio introduce vulnerabilidades nuevas** frente a la rama base.
+- Los resultados se suben a *Security > Code scanning* solo si el repositorio es público (en
+  privados eso exige GitHub Advanced Security).
+
