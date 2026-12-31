@@ -1,0 +1,30 @@
+/* Transiciones entre páginas (ClientRouter de Astro). Patrón de transiciones de otro proyecto
+   personal (bioing): fade puro corto, sin movimiento, en grupos con nombre. La navbar y el pie
+   persisten (transition:persist) y no se animan; solo el contenido (<main>) hace fade. Se
+   desactivan con prefers-reduced-motion. */
+@keyframes scout-fade-out {
+    to { opacity: 0; }
+}
+@keyframes scout-fade-in {
+    from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root),
+    ::view-transition-old(contenido) {
+        animation: scout-fade-out 0.18s ease both;
+    }
+    ::view-transition-new(root),
+    ::view-transition-new(contenido) {
+        animation: scout-fade-in 0.26s ease both;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root),
+    ::view-transition-old(contenido),
+    ::view-transition-new(contenido) {
+        animation: none;
+    }
+}

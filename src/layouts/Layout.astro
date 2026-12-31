@@ -1,5 +1,5 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { Navbar } from '../components/react/Navbar';
 import { Footer } from '../components/react/Footer';
@@ -42,6 +42,7 @@ const canonical = new URL(Astro.url.pathname, site).href;
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<ClientRouter />
 		<script is:inline>
 			// Immediate theme check to prevent FOUC
 			const theme = (() => {
@@ -62,10 +63,14 @@ const canonical = new URL(Astro.url.pathname, site).href;
 		</script>
 	</head>
 	<body class="min-h-screen min-h-dvh bg-paper text-ink transition-colors duration-300 flex flex-col">
-		<Navbar client:load />
-		<main class={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 min-h-0 ${mainClass}`}>
+		<p id="anuncio-navegacion" class="sr-only" role="status" aria-live="polite" transition:persist></p>
+		<Navbar client:load transition:persist />
+		<main id="contenido" tabindex="-1" transition:name="contenido" class={`focus:outline-none max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 min-h-0 ${mainClass}`}>
 			<slot />
 		</main>
-		<Footer client:load />
+		<Footer client:load transition:persist />
+		<script>
+			import '../scripts/page-transitions';
+		</script>
 	</body>
 </html>

@@ -2,6 +2,7 @@
 @plugin "@tailwindcss/typography";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
+@import "./transitions.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

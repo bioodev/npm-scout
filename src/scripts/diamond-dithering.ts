@@ -4,7 +4,10 @@ import vertexSrc from '../shaders/vertex.glsl?raw';
 // @ts-ignore
 import fragmentSrc from '../shaders/fragment.glsl?raw';
 
+let cleanup: (() => void) | null = null;
+
 const init = () => {
+    if (cleanup) return; // ya iniciado: evita un segundo canvas
     const bg = document.getElementById('hero_bg');
     if (!bg) return;
 
@@ -82,10 +85,11 @@ const init = () => {
     resize();
 
     const clock = new THREE.Clock();
+    let raf = 0;
     const animate = () => {
         uniforms.uTime.value = clock.getElapsedTime();
         renderer.render(scene, camera);
-        requestAnimationFrame(animate);
+        raf = requestAnimationFrame(animate);
     };
     animate();
 
@@ -115,9 +119,30 @@ const init = () => {
         });
     });
     observer.observe(document.documentElement, { attributes: true });
+
+    // Liberación completa: rAF, listeners, observer y contexto WebGL (sin fugas entre navegaciones).
+    cleanup = () => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener('resize', resize);
+        canvas.removeEventListener('pointerdown', handlePointerDown);
+        observer.disconnect();
+        plane.geometry.dispose();
+        material.dispose();
+        renderer.dispose();
+        renderer.forceContextLoss();
+        canvas.remove();
+        cleanup = null;
+    };
 };
 
-// Run init when DOM is ready
+const destroy = () => cleanup?.();
+
+// ClientRouter: el módulo se evalúa una sola vez, así que el ciclo de vida va con sus eventos.
+// Se destruye antes de reemplazar el DOM y se recrea si la página nueva tiene el fondo.
+document.addEventListener('astro:before-swap', destroy);
+document.addEventListener('astro:page-load', init);
+
+// Carga directa (o módulo evaluado después de astro:page-load): init es idempotente.
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
 } else {
