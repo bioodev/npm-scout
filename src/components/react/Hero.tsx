@@ -16,7 +16,7 @@ export const Hero = () => {
                 </p>
 
                 <div className="w-full max-w-2xl mx-auto px-4">
-                    <PackageSearch />
+                    <PackageSearch mode="compare" />
                 </div>
 
                 <div className="mt-[clamp(1rem,4dvh,3rem)] flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-muted justify-center">

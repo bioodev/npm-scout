@@ -147,7 +147,20 @@ export const translations = {
         trendingDownloadsGrowth: "downloads",
         trendingStarsDelta: "stars since last snapshot",
         trendingWeekly: "weekly downloads",
-        trendingCompare: "Compare"
+        trendingCompare: "Compare",
+        compareButton: "Compare",
+        addToComparison: "Add to comparison",
+        addShort: "Add",
+        addPlaceholder: "Add a package to the comparison...",
+        addPlaceholderShort: "Add a package...",
+        addAction: "Add",
+        alreadyInComparison: "Already in the comparison",
+        maxPackagesReached: "Maximum of {n} packages",
+        notFoundOnNpm: 'No "{q}" found on npm',
+        alreadyAddedNotice: '"{q}" is already in the comparison',
+        resultsCount: "{n} results",
+        resultsOne: "1 result",
+        searching: "Searching..."
     },
     es: {
         // General
@@ -293,7 +306,20 @@ export const translations = {
         trendingDownloadsGrowth: "descargas",
         trendingStarsDelta: "estrellas desde la instantánea anterior",
         trendingWeekly: "descargas semanales",
-        trendingCompare: "Comparar"
+        trendingCompare: "Comparar",
+        compareButton: "Comparar",
+        addToComparison: "Agregar a la comparación",
+        addShort: "Agregar",
+        addPlaceholder: "Agrega un paquete a la comparación...",
+        addPlaceholderShort: "Agrega un paquete...",
+        addAction: "Agregar",
+        alreadyInComparison: "Ya en la comparación",
+        maxPackagesReached: "Máximo {n} paquetes",
+        notFoundOnNpm: 'No se encontró "{q}" en npm',
+        alreadyAddedNotice: '"{q}" ya está en la comparación',
+        resultsCount: "{n} resultados",
+        resultsOne: "1 resultado",
+        searching: "Buscando..."
     }
 };
 

@@ -11,6 +11,7 @@ import { ReadmeModal } from './ReadmeModal';
 import { Sparkline } from './Sparkline';
 import { TrendChart } from './TrendChart';
 import { useTranslation } from '../../i18n/translations';
+import { navigate } from 'astro:transitions/client';
 import { fetchReadme, getPackageData, getTrends, type PackageData } from '../../lib/data';
 import { snapshot } from '../../lib/snapshot';
 import { compareUrl } from '../../lib/packages';
@@ -110,7 +111,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
 
     const handleRemove = (name: string) => {
         const rest = packages.filter((p) => p !== name);
-        window.location.href = rest.length > 0 ? compareUrl(rest) : '/';
+        void navigate(rest.length > 0 ? compareUrl(rest) : '/');
     };
 
     const handleRefresh = async () => {
