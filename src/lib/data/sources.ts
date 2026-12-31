@@ -47,12 +47,23 @@ export async function fetchSearch(query: string): Promise<SearchResult[] | null>
     const data = await fetchJson<any>(`https://registry.npmjs.org/-/v1/search?text=${encodeURIComponent(query)}&size=20`);
     const objects = data?.objects ?? (await fetchJson<any>(`https://registry.npmmirror.com/-/v1/search?text=${encodeURIComponent(query)}&size=20`))?.objects;
     if (!Array.isArray(objects)) return null;
-    return objects.map((o: any) => ({
+    const results: SearchResult[] = objects.map((o: any) => ({
         name: o.package.name,
         description: o.package.description ?? '',
         version: o.package.version,
         downloads: { weekly: typeof o.downloads?.weekly === 'number' ? o.downloads.weekly : null }
     }));
+    // El buscador del registry trae descargas desactualizadas (a veces 0 en paquetes con uso real):
+    // se reemplazan por la API de descargas en una sola consulta en bloque (solo paquetes sin scope).
+    const plain = results.map((r) => r.name).filter((n) => !n.startsWith('@'));
+    if (plain.length > 0) {
+        const bulk = await fetchJson<any>(`https://api.npmjs.org/downloads/point/last-week/${plain.join(',')}`);
+        for (const r of results) {
+            const v = plain.length === 1 ? (bulk?.package === r.name ? bulk.downloads : undefined) : bulk?.[r.name]?.downloads;
+            if (typeof v === 'number') r.downloads.weekly = v;
+        }
+    }
+    return results;
 }
 
 // --- descargas ------------------------------------------------------------------------
