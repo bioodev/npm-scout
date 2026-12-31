@@ -7,7 +7,7 @@ export const Navbar = () => {
     const t = useTranslation();
 
     return (
-        <nav className="border-b border-line bg-paper/85 backdrop-blur-sm sticky top-0 z-50">
+        <header className="border-b border-line bg-paper/85 backdrop-blur-sm sticky top-0 z-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between gap-3 h-16 items-center">
                     <div className="flex items-center shrink-0">
@@ -27,6 +27,6 @@ export const Navbar = () => {
                     </nav>
                 </div>
             </div>
-        </nav>
+        </header>
     );
 };

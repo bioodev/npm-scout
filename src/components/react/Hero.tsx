@@ -22,9 +22,9 @@ export const Hero = () => {
                 <div className="mt-[clamp(1rem,4dvh,3rem)] flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-muted justify-center">
                     <span className="font-medium">{t.popular}</span>
                     <div className="flex flex-wrap justify-center gap-2 sm:gap-4">
-                        <a href="/compare/react+vue+svelte" className="text-primary hover:underline">react vs vue vs svelte</a>
+                        <a href="/compare/vite+esbuild+webpack/" className="text-primary hover:underline py-1">vite vs esbuild vs webpack</a>
                         <span className="hidden sm:inline text-subtle">|</span>
-                        <a href="/compare/express+fastify+hono" className="text-primary hover:underline">express vs fastify vs hono</a>
+                        <a href="/compare/hono+fastify+express/" className="text-primary hover:underline py-1">hono vs fastify vs express</a>
                     </div>
                 </div>
             </div>

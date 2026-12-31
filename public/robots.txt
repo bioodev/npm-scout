@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://npm-scout.netlify.app/sitemap.xml

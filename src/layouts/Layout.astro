@@ -15,6 +15,8 @@ interface Props {
 	ogImage?: string;
 	ogImageAlt?: string;
 	ogType?: 'website' | 'article';
+	/** Páginas sin valor propio para buscadores (404, comparación genérica sin paquetes). */
+	noindex?: boolean;
 }
 
 const DEFAULT_DESCRIPTION =
@@ -29,7 +31,8 @@ const {
 	ogDescription = DEFAULT_OG_DESCRIPTION,
 	ogImage = '/og.png',
 	ogImageAlt = 'npm·scout: elige dependencias con datos, no con hype.',
-	ogType = 'website'
+	ogType = 'website',
+	noindex = false
 } = Astro.props;
 const site = Astro.site ?? new URL('https://npm-scout.netlify.app');
 const ogImageUrl = new URL(ogImage, site).href;
@@ -41,7 +44,9 @@ const canonical = new URL(Astro.url.pathname, site).href;
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#2F5D50" />
+		<meta name="theme-color" content="#2F5D50" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0F1714" media="(prefers-color-scheme: dark)" />
+		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="canonical" href={canonical} />
 		<meta property="og:type" content={ogType} />
 		<meta property="og:site_name" content="npm Scout" />
@@ -60,7 +65,7 @@ const canonical = new URL(Astro.url.pathname, site).href;
 		<meta name="twitter:description" content={ogDescription} />
 		<meta name="twitter:image" content={ogImageUrl} />
 		<meta name="twitter:image:alt" content={ogImageAlt} />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -96,6 +101,7 @@ const canonical = new URL(Astro.url.pathname, site).href;
 	</head>
 	<body class="min-h-screen min-h-dvh bg-paper text-ink transition-colors duration-300 flex flex-col">
 		<p id="anuncio-navegacion" class="sr-only" role="status" aria-live="polite" transition:persist></p>
+		<a href="#contenido" class="skip-link"><span data-lang="en">Skip to content</span><span data-lang="es">Saltar al contenido</span></a>
 		<Navbar client:load transition:persist />
 		<main id="contenido" tabindex="-1" transition:name="contenido" class={`focus:outline-none max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 min-h-0 ${mainClass}`}>
 			<slot />

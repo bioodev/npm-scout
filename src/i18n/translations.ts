@@ -16,6 +16,8 @@ export const translations = {
         searchButton: "Search",
         popular: "Popular:",
         comparing: "Comparing",
+        notFoundTitle: "Page not found",
+        notFoundText: "The page you are looking for does not exist or was moved.",
         downloadsPerWeek: "downloads/week",
         perYear: "/ year",
 
@@ -191,6 +193,8 @@ export const translations = {
         searchButton: "Buscar",
         popular: "Popular:",
         comparing: "Comparando",
+        notFoundTitle: "Página no encontrada",
+        notFoundText: "La página que buscas no existe o se movió.",
         downloadsPerWeek: "descargas/sem",
         perYear: "/ año",
 

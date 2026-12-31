@@ -19,7 +19,7 @@ export const ComparisonSuggestion = ({ id, title, description, packages, feature
     const t = useTranslation();
     const lang = useLanguage();
 
-    const comparisonUrl = `/compare/${packages.join('+')}`;
+    const comparisonUrl = `/compare/${packages.join("+")}/`; // curadas: con barra final (prerender con canonical y OG propios)
 
     return (
         <div className={`group relative p-6 bg-surface rounded-xl border transition-all duration-300 hover:shadow-lg ${featured

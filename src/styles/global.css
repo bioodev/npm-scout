@@ -12,6 +12,7 @@
  * Tailwind (bg-paper, text-ink, text-primary...) apuntan a ellas.
  */
 :root {
+    color-scheme: light;
     --c-paper: #F4F1EA;
     --c-surface: #FFFFFF;
     --c-sunken: #EBE6DA;
@@ -36,6 +37,7 @@
 }
 
 .dark {
+    color-scheme: dark;
     --c-paper: #0F1714;
     --c-surface: #16211D;
     --c-sunken: #1C2A25;
@@ -104,4 +106,32 @@
 html[lang='es'] [data-lang='en'],
 html:not([lang='es']) [data-lang='es'] {
     display: none !important;
+}
+
+/* Enlace para saltar al contenido: visible solo con el foco del teclado. */
+.skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--c-surface);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    font-weight: 600;
+    transform: translateY(-200%);
+}
+.skip-link:focus {
+    transform: none;
+}
+
+/* Sin retardo de doble toque en controles. */
+a,
+button,
+input,
+select,
+summary,
+[role='button'] {
+    touch-action: manipulation;
 }
