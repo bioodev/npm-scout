@@ -4,8 +4,7 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/build-snapshot.mjs",
-    "build": "astro build",
+    "build": "node scripts/build-snapshot.mjs && astro build",
     "preview": "astro preview",
     "snapshot": "node scripts/build-snapshot.mjs",
     "astro": "astro"

@@ -38,8 +38,12 @@ devuelve `null` y la celda muestra N/A.
 
 ## Instantánea semanal
 
-`scripts/build-snapshot.mjs` (Node 22, fetch nativo, concurrencia 4, timeouts de 6 s, tope de 12 min)
-se ejecuta como `prebuild` y escribe `src/data/snapshot.json` y `public/snapshot.json` (ignorados por
+`scripts/build-snapshot.mjs` (Node 22, fetch nativo, concurrencia 4, timeouts de 6 s, tope de 9 min,
+hasta 150 candidatos) se ejecuta al inicio de `npm run build`. Si la instantánea publicada en
+`/snapshot.json` tiene menos de 6 días (`SNAPSHOT_MAX_AGE_DAYS`) se reutiliza tal cual y el build tarda
+segundos; si no, o con `SNAPSHOT_FORCE=1`, se regenera (~8 min, casi todo espera por el 429 de
+api.npmjs.org). Las descargas se piden en bloque (100 paquetes por consulta) y bundlejs no se consulta
+en el build (lo pide el navegador). El script escribe `src/data/snapshot.json` y `public/snapshot.json` (ignorados por
 git). Contiene `generatedAt`, los datos de los ~136 paquetes curados (estrellas por deps.dev, sin
 GitHub), `starsIndex` y `trending`. Si falla, escribe `{generatedAt:null,packages:{}}` y sale con 0.
 La UI la usa como `initialData` de TanStack Query y siempre revalida en segundo plano.

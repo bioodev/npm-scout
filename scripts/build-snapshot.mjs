@@ -20,10 +20,9 @@ const PREVIOUS_URL = process.env.SNAPSHOT_PREVIOUS_URL || 'https://npm-scout.net
 
 const CONCURRENCY = 4;
 const TIMEOUT_MS = 6000;
-const BUNDLE_TIMEOUT_MS = 25000; // bundlejs compila el paquete en el momento
-const DEADLINE_MS = 12 * 60 * 1000; // tras esto se deja de pedir datos y se escribe lo reunido
-const MAX_CANDIDATES = 300;
-const PER_SUBCATEGORY_CANDIDATES = 14;
+const DEADLINE_MS = (Number(process.env.SNAPSHOT_DEADLINE_S) || 540) * 1000; // tras esto se deja de pedir datos y se escribe lo reunido
+const MAX_CANDIDATES = 150;
+const PER_SUBCATEGORY_CANDIDATES = 8;
 const MIN_WEEKLY = 2000; // ruido: menos descargas semanales se descartan
 const MIN_PREV_WEEKLY = 500; // evita porcentajes absurdos sobre bases minúsculas
 const TOP_SUBCATEGORY = 8;
@@ -34,14 +33,16 @@ const started = Date.now();
 const expired = () => Date.now() - started > DEADLINE_MS;
 const log = (...a) => console.log('[snapshot]', ...a);
 
+/** Descargas por periodo de los paquetes curados, llenadas en bloque antes del detalle. */
+const DOWNLOADS = { 'last-week': new Map(), 'last-month': new Map(), 'last-year': new Map() };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function getJson(url, init, timeout = TIMEOUT_MS, attempt = 0) {
     if (expired()) return null;
     try {
         const res = await fetch(url, { ...init, signal: AbortSignal.timeout(timeout) });
-        if (res.status === 429 && attempt < 2) {
-            await sleep(1500 * (attempt + 1)); // api.npmjs.org limita ráfagas
+        if (res.status === 429 && attempt < 4) {
+            await sleep(2000 * 2 ** attempt); // api.npmjs.org limita ráfagas
             return getJson(url, init, timeout, attempt + 1);
         }
         if (!res.ok) return null;
@@ -111,12 +112,11 @@ async function collectPackage(name, light = false) {
     const clean = repoUrl ? repoUrl.replace(/^git\+/, '').replace(/\.git$/, '') : null;
     const gh = parseRepo(repoUrl);
     const get = (u, i, t) => getJson(u, i, t);
-    const [dl, published, bundle, jsd, scorecard, osv, jsr] = await Promise.all([
-        Promise.all(
-            ['last-week', 'last-month', 'last-year'].map((p) => get(`https://api.npmjs.org/downloads/point/${p}/${name}`))
-        ),
+    // Las descargas vienen de consultas en bloque hechas antes (DOWNLOADS): evita el 429 de
+    // api.npmjs.org. El tamaño min+gzip (bundlejs) no se pide aquí: compila cada paquete en el
+    // momento y alargaba el build a ~12 min; el navegador lo consulta al abrir la comparación.
+    const [published, jsd, scorecard, osv, jsr] = await Promise.all([
         get(`https://api.deps.dev/v3/systems/npm/packages/${encodeURIComponent(name)}/versions/${encodeURIComponent(meta.version)}`),
-        get(`https://deno.bundlejs.com/?q=${name}@${meta.version}`, undefined, BUNDLE_TIMEOUT_MS),
         get(`https://data.jsdelivr.com/v1/package/npm/${name}/stats/date/year`),
         gh ? get(`https://api.securityscorecards.dev/projects/github.com/${gh.owner}/${gh.repo}`) : null,
         get('https://api.osv.dev/v1/query', {
@@ -126,11 +126,8 @@ async function collectPackage(name, light = false) {
         get(`https://api.jsr.io/packages?query=${encodeURIComponent(name)}`)
     ]);
 
-    const [w, m, y] = dl.map((d) => d?.downloads ?? null);
-    const gbundle =
-        bundle?.size && typeof bundle.size.rawCompressedSize === 'number'
-            ? { min: bundle.size.rawUncompressedSize, gzip: bundle.size.rawCompressedSize }
-            : null;
+    const [w, m, y] = ['last-week', 'last-month', 'last-year'].map((p) => DOWNLOADS[p].get(name) ?? null);
+    const gbundle = null;
     const ghLower = gh ? `${gh.owner}/${gh.repo}`.toLowerCase() : null;
     const jsrItem = (jsr?.items ?? []).find((it) => {
         const r = it.githubRepository ? `${it.githubRepository.owner}/${it.githubRepository.name}`.toLowerCase() : null;
@@ -171,6 +168,11 @@ async function collectPackage(name, light = false) {
 
 /** Total de descargas de un rango para muchos paquetes: bulk para no-scoped, uno a uno para scoped. */
 async function downloadsRange(names, from, to) {
+    return downloadsPeriod(names, `${from}:${to}`);
+}
+
+/** Igual que downloadsRange pero con un periodo de la API (`last-week`, `last-month`, `last-year` o `desde:hasta`). */
+async function downloadsPeriod(names, period) {
     const result = new Map();
     const plain = names.filter((n) => !n.startsWith('@'));
     const scoped = names.filter((n) => n.startsWith('@'));
@@ -178,7 +180,7 @@ async function downloadsRange(names, from, to) {
     for (let i = 0; i < plain.length; i += 100) chunks.push(plain.slice(i, i + 100));
 
     await pool(chunks, async (chunk) => {
-        const d = await getJson(`https://api.npmjs.org/downloads/point/${from}:${to}/${chunk.join(',')}`);
+        const d = await getJson(`https://api.npmjs.org/downloads/point/${period}/${chunk.join(',')}`);
         if (!d) return;
         if (chunk.length === 1) {
             if (typeof d.downloads === 'number') result.set(chunk[0], d.downloads);
@@ -187,7 +189,7 @@ async function downloadsRange(names, from, to) {
         }
     });
     await pool(scoped, async (n) => {
-        const d = await getJson(`https://api.npmjs.org/downloads/point/${from}:${to}/${n}`);
+        const d = await getJson(`https://api.npmjs.org/downloads/point/${period}/${n}`);
         if (typeof d?.downloads === 'number') result.set(n, d.downloads);
     });
     return result;
@@ -286,6 +288,8 @@ async function main() {
     const full = new Map();
     const light = new Map();
     const curatedList = [...curatedAll];
+    for (const p of Object.keys(DOWNLOADS)) DOWNLOADS[p] = await downloadsPeriod(curatedList, p);
+    log(`descargas en bloque: ${DOWNLOADS['last-year'].size}/${curatedList.length}`);
     let done = 0;
     await pool(curatedList, async (n) => {
         const r = await collectPackage(n, false);
@@ -362,9 +366,25 @@ async function write(snapshot) {
     }
 }
 
+// Regenerar cuesta varios minutos de build. Los despliegues normales reutilizan la instantánea ya
+// publicada; solo se regenera si tiene más de SNAPSHOT_MAX_AGE_DAYS días, si no existe o si se
+// fuerza con SNAPSHOT_FORCE=1 (el rebuild semanal cae solo en el caso "más de 6 días").
+const MAX_AGE_MS = (Number(process.env.SNAPSHOT_MAX_AGE_DAYS) || 6) * 86400e3;
+const published = process.env.SNAPSHOT_FORCE === '1' ? null : await loadPrevious();
+const publishedAge = published?.generatedAt ? Date.now() - Date.parse(published.generatedAt) : Infinity;
+if (published?.packages && Object.keys(published.packages).length > 0 && publishedAge < MAX_AGE_MS) {
+    log(`se reutiliza la instantánea publicada (${published.generatedAt}, ${Math.round(publishedAge / 3600e3)} h)`);
+    await write(published);
+    process.exit(0);
+}
+
 let snapshot;
 try {
     snapshot = await main();
+    if (Object.keys(snapshot.packages).length === 0 && published?.packages) {
+        log('la regeneración no reunió paquetes: se conserva la instantánea publicada');
+        snapshot = published;
+    }
     log(`listo en ${Math.round((Date.now() - started) / 1000)} s: ${Object.keys(snapshot.packages).length} paquetes`);
 } catch (e) {
     console.warn('[snapshot] falló, se escribe instantánea vacía:', e?.message ?? e);

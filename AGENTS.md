@@ -6,7 +6,7 @@ Guía operativa para agentes en npm-scout. El detalle está en [`docs/`](docs/RE
 
 - `npm run dev`: desarrollo en http://localhost:4321 (funciona sin instantánea).
 - `npm run snapshot`: genera `src/data/snapshot.json` y `public/snapshot.json` (~6 min, red).
-- `npm run build`: `prebuild` corre la instantánea y luego `astro build` (salida estática en `dist/`).
+- `npm run build`: corre la instantánea (`npm run snapshot`) y luego `astro build` (salida estática en `dist/`). La instantánea se reutiliza si la publicada tiene menos de 6 días; `SNAPSHOT_FORCE=1` la regenera (~8 min).
 - `npx tsc --noEmit`: tipos. No hay pruebas automatizadas: verifica con build y navegador.
 
 ## Estructura

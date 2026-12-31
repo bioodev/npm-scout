@@ -94,7 +94,8 @@ instantánea**. Si no hay datos, la sección se oculta.
 npm install
 npm run dev          # http://localhost:4321 (sin instantánea: todo se pide en vivo)
 npm run snapshot     # genera src/data/snapshot.json (unos 6 minutos)
-npm run build        # prebuild genera la instantánea; salida estática en dist/
+npm run build        # instantánea (reutiliza la publicada si tiene < 6 días) + salida estática en dist/
+SNAPSHOT_FORCE=1 npm run snapshot   # regenera la instantánea (~8 min, limitado por el 429 de npm)
 ```
 
 `npm run build` nunca falla por la instantánea: si no se puede generar, escribe una vacía.
