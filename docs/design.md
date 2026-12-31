@@ -15,8 +15,9 @@
   Al fondo, un tramado animado de diamantes que reacciona a los clics
   (ver [hero-dithering.md](hero-dithering.md)).
 - **Comparación (`/compare/a+b+c`)**: encabezado con los paquetes, buscador para sumar otro, tabla
-  comparativa, gráfico de tendencias y, si la IA estuviera activa, el panel de análisis. Cada
-  columna permite abrir el paquete en npm, ver su README en un modal o quitarlo.
+  comparativa y gráfico de tendencias. El encabezado incluye el menú «Compartir». Cada columna
+  permite abrir el paquete en npm, ver su README en un modal o quitarlo. En móvil la tabla se
+  desplaza en horizontal (`overflow-x-auto`).
 - **Explorar (`/explore`)**: comparaciones destacadas, categorías y todas las comparaciones curadas.
 - **Categoría (`/explore/<id>`)**: subcategorías con librerías consolidadas y en tendencia, y
   comparaciones recomendadas.
@@ -84,9 +85,21 @@ título se anuncia en `#anuncio-navegacion`. Análisis: [analisis/2026-12-30-tra
   preferencia del sistema, para evitar parpadeos. `ThemeToggle` lo cambia. Con `ClientRouter`, `.dark` y
   `lang` se reaplican sobre el documento entrante en `astro:before-swap` (`src/scripts/page-transitions.ts`).
 - El idioma se guarda en `localStorage` y se sincroniza con Nanostores. El servidor renderiza en
-  inglés, lo que hoy provoca una advertencia de hidratación cuando el idioma es español.
+  inglés; el hook `useLanguage` devuelve `en` hasta que la isla hidrata y luego aplica el idioma del
+  usuario, así que el primer render coincide con el HTML del servidor y no hay error de hidratación
+  (React #418). Consecuencia: en español puede verse un instante el texto en inglés al cargar.
 
 ## Pendiente
 
-Ordenar por columna, filtros, columnas visibles, exportación, vista móvil revisada y las pestañas
-del panel de IA (resumen, seguridad, alternativas), que hoy no tienen contenido.
+Ordenar por columna, filtros, columnas visibles y exportación. La vista móvil existe (tabla
+desplazable, buscador compacto) pero no tiene un diseño propio por tarjetas.
+
+## Capturas
+
+Categoría con la sección «En tendencia» (`/explore/state-management`):
+
+![Categoría con la sección En tendencia](img/tendencias.png)
+
+Comparación en tema oscuro:
+
+![Comparación en tema oscuro](img/comparacion-oscuro.png)

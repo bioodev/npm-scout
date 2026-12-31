@@ -18,10 +18,17 @@ diamantes, animado con ruido fractal y con ondas que salen de cada clic.
 |---|---|
 | `uResolution` | Tamaño del canvas en píxeles; se actualiza en `resize`. |
 | `uTime` | Tiempo en segundos para animar el ruido y las ondas. |
-| `uColor` | Color de la tinta; cambia con el tema (claro `#a5b4fc`, oscuro `#06b6d4`). |
+| `uColor` | Color de la tinta; cambia con el tema: musgo `#2F5D50` en claro y `#6FA595` en oscuro (`updateThemeColors` en `diamond-dithering.ts`; el valor inicial sale de `ink` en `ThreeShader.astro`). |
 | `uShapeType` | 0 cuadrado, 1 círculo, 2 triángulo, 3 diamante. |
 | `uPixelSize` | Tamaño de cada celda del tramado. |
 | `uClickPos[10]`, `uClickTimes[10]` | Posición e instante de los últimos 10 clics (búfer circular). |
+
+## Ciclo de vida con ClientRouter
+
+El layout usa `ClientRouter`, así que la página no se recarga al navegar. El script registra
+`astro:before-swap` para destruir el renderer (animación, listeners y canvas) y `astro:page-load`
+para recrearlo cuando la página entrante contiene `#hero_bg`. `init` es idempotente: si el módulo se
+evalúa después de `astro:page-load`, también inicia.
 
 ## Cómo se forma la imagen
 

@@ -13,30 +13,53 @@ GitHub, tamaño, licencia, uso en CDN, seguridad y vulnerabilidades. Está pensa
 desarrollan en JavaScript o TypeScript y quieren decidir con datos y no solo por costumbre.
 
 ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)
-![Astro 5](https://img.shields.io/badge/Astro-5-BC52EE)
+![Astro 5](https://img.shields.io/badge/Astro-5-BC52EE?logo=astro&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Sitio estático](https://img.shields.io/badge/sitio-est%C3%A1tico-2ea44f)
-![React 19](https://img.shields.io/badge/React-19-61DAFB)
-![Estado: temprano](https://img.shields.io/badge/estado-temprano-orange)
+![Netlify](https://img.shields.io/badge/desplegado%20en-Netlify-00C7B7?logo=netlify&logoColor=white)
 
 **Demo:** https://npm-scout.netlify.app
 
 ## Capturas
 
-![Búsqueda de paquetes con sugerencias y descargas semanales](docs/img/busqueda.png)
+![Portada con el buscador escribiendo «zustand» y sugerencias de paquetes](docs/img/portada.png)
 
-![Tabla comparativa de zustand, jotai y valtio](docs/img/comparacion.png)
+![Comparación de hono, fastify y express en tema claro](docs/img/comparacion.png)
+
+| Tema oscuro | Menú Compartir | Móvil (390 px) |
+|---|---|---|
+| ![Comparación en tema oscuro](docs/img/comparacion-oscuro.png) | ![Menú Compartir abierto](docs/img/compartir.png) | ![Comparación en un móvil](docs/img/movil.png) |
+
+Imagen Open Graph generada en el build para una comparación curada:
+
+![Imagen Open Graph de la comparación de frameworks backend](docs/img/og-ejemplo.png)
+
+Más capturas (categoría con «En tendencia») en [docs/design.md](docs/design.md).
 
 ## Qué hace
 
 - **Búsqueda con sugerencias.** Consulta el registry de npm desde el navegador y ordena con fuzzysort.
+  En la portada el botón es «Comparar»; dentro de una comparación, «Agregar a la comparación»
+  (hasta 8 paquetes). Cada sugerencia indica si ya está en la tabla.
 - **Comparación en `/compare/a+b+c`.** Una tabla con descripción, licencia, estrellas, descargas
   (semana, mes y año), hits en jsDelivr, mantenimiento, última versión y fecha, tamaño min+gzip
   (bundlejs) y publicado (registry), vulnerabilidades (OSV), OpenSSF Scorecard (0-10), JSR y palabras
   clave. Marca con una insignia al mejor de cada métrica. Acepta paquetes con scope
-  (`@tanstack/react-query`) y la variante `/compare/?p=a+b`.
+  (`@tanstack/react-query`) y la variante `/compare/?p=a+b`. Muestra «Usado por» (paquetes y
+  repositorios dependientes) y avisa si el repositorio está archivado.
+- **Comparaciones curadas prerenderizadas.** Las 12 de `curated-comparisons.json` se generan como
+  HTML estático con sus propias metas Open Graph.
 - **Tendencias.** Gráfico de descargas semanales del último año y de hits de CDN (lightweight-charts).
 - **En tendencia.** En `/explore` y en cada categoría: paquetes con mayor crecimiento de descargas,
   calculado en el build semanal (ver más abajo).
+- **Compartir.** Menú con Web Share (si el navegador la ofrece), copiar enlace, código QR
+  (descargable en PNG) y redes (X, LinkedIn, WhatsApp, Bluesky, Reddit, Telegram), en comparaciones
+  y categorías.
+- **Imágenes Open Graph.** Una por categoría y una por comparación curada, generadas en el build con
+  satori y resvg. Las comparaciones no curadas usan la imagen genérica.
+- **Transiciones de página** con `ClientRouter` de Astro: fundido corto en el contenido, navbar y
+  pie persistentes; se desactivan con `prefers-reduced-motion`.
 - **README en un modal**, renderizado con react-markdown.
 - **Explorar.** 10 categorías y 20 subcategorías curadas a mano (`src/data/categories.json`) y 12
   comparaciones sugeridas (`src/data/curated-comparisons.json`).
@@ -83,6 +106,21 @@ El script reúne, por subcategoría, los paquetes curados y candidatos del regis
 instantánea publicada antes (`SNAPSHOT_PREVIOUS_URL`, por defecto
 `https://npm-scout.netlify.app/snapshot.json`), así que **el Δ de estrellas aparece desde la segunda
 instantánea**. Si no hay datos, la sección se oculta.
+
+## Decisiones de diseño
+
+Por qué es estático:
+
+- **Costo cero.** Netlify sirve archivos; no hay servidor, funciones ni base de datos que mantener.
+- **Sin secretos.** No hay claves ni variables de entorno. Las fuentes se consultan desde el
+  navegador de cada visitante (sin token de GitHub).
+- **Caché local.** Cada paquete se guarda 24 h en `localStorage`; si una fuente falla, la celda
+  muestra N/A y el resto sigue.
+- **Instantánea semanal.** Un script precalcula los datos curados y las tendencias en el build y la
+  UI los usa como dato inicial. Un workflow reconstruye el sitio cada lunes.
+
+El plan de la migración está en [docs/plans/2026-12-30-plan-sitio-estatico.md](docs/plans/2026-12-30-plan-sitio-estatico.md).
+Análisis de herramientas y cambios: [docs/analisis/](docs/analisis/).
 
 ## Requisitos
 
@@ -137,8 +175,14 @@ tendencias, consola sin errores).
 
 - **Sin "paquetes relacionados"**: la única fuente (npm-compare) no tiene CORS.
 - **npms.io eliminado**: no hay puntuación de mantenimiento; se deduce de la fecha de la última versión.
-- **Cupo de GitHub: 60 peticiones/hora por visitante.** Si se agota se usa deps.dev (estrellas, forks
-  e issues; la licencia viene del registry).
+- **Cupo de GitHub: 60 peticiones/hora por visitante.** Si se agota se usa deps.dev y después
+  repos.ecosyste.ms (estrellas, forks e issues; la licencia viene del registry).
+- **Estrellas según el repositorio declarado.** Se toma el campo `repository` del paquete en npm.
+  Si apunta a un repositorio distinto del esperado, las cifras corresponden a ese repositorio.
+  Ejemplo: `prisma` declara `prisma/prisma-cli` (unas 27 estrellas), no `prisma/prisma`.
+- **Textos de `<title>` y `description` en inglés, Open Graph en español.** El HTML estático no
+  conoce el idioma del visitante; las metas Open Graph se escriben en español (`es_CL`).
+- **Comparaciones no curadas**: usan la imagen Open Graph genérica y el canonical `/compare/`.
 - **«Usado por» (ecosyste.ms).** La respuesta pesa ~100 kB por paquete y el servidor bloquea el
   User-Agent por defecto de curl o Node (responde 429 sin CORS); un navegador y el script del build envían uno propio.
   Con 200 sí envía `access-control-allow-origin: *`. Si falla o se agota el cupo anónimo (5.000/h por IP), la celda usa la
@@ -147,8 +191,8 @@ tendencias, consola sin errores).
   ecosyste.ms solo para ese dato. La instantánea no lo trae.
 - **bundlejs compila el paquete al vuelo** y a veces supera los 6 s: el tamaño min+gzip queda en N/A
   hasta reintentar (botón «Actualizar datos») o hasta la próxima instantánea.
-- Las fuentes de terceros no tienen acuerdo de servicio; api.npmjs.org limita ráfagas (se reintenta
-  una vez).
+- Las fuentes de terceros no tienen acuerdo de servicio. api.npmjs.org limita ráfagas con 429 (se
+  reintenta una vez y las descargas se piden en bloque en el build).
 - Datos de la instantánea: son de la última construcción semanal; los datos en vivo la reemplazan.
 - Sin IA, sin base de datos, sin comparaciones guardadas.
 - `npm audit` y OSV-Scanner reportan avisos en dependencias de Astro 5 que piden actualizaciones mayores
