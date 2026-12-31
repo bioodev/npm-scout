@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { PackageList } from '../../components/react/PackageList';
 import { ComparisonSuggestion } from '../../components/react/ComparisonSuggestion';
+import { CategoryIcon } from '../../components/react/CategoryIcon';
 import { SectionHeader } from '../../components/react/SectionHeader';
 import categories from '../../data/categories.json';
 import { TrendingSection } from '../../components/react/TrendingSection';
@@ -43,7 +44,7 @@ const title = `${category.name.en} | Explore | npm Scout`;
         <!-- Category Header -->
         <div class="mb-12">
             <div class="flex items-center gap-4 mb-4">
-                <span class="text-6xl">{category.icon}</span>
+                <CategoryIcon name={category.icon} className="w-16 h-16 shrink-0 text-primary" />
                 <div>
                     <h1 class="text-4xl font-bold text-ink mb-2">
                         {category.name.en}
@@ -96,7 +97,7 @@ const title = `${category.name.en} | Explore | npm Scout`;
                                 <PackageList
                                     packages={subcategory.consolidated}
                                     type="consolidated"
-                                    title="⭐ Consolidated Libraries"
+                                    title="Consolidated Libraries"
                                     client:load
                                 />
                             </div>
@@ -108,7 +109,7 @@ const title = `${category.name.en} | Explore | npm Scout`;
                                 <PackageList
                                     packages={subcategory.trending}
                                     type="trending"
-                                    title="🔥 Trending Libraries"
+                                    title="Trending Libraries"
                                     client:load
                                 />
                             </div>

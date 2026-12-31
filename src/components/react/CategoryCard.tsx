@@ -1,3 +1,4 @@
+import { CategoryIcon } from './CategoryIcon';
 import { useLanguage, useTranslation } from '../../i18n/translations';
 
 interface CategoryCardProps {
@@ -24,7 +25,7 @@ export const CategoryCard = ({ id, name, description, icon, subcategoryCount }: 
             className="group block p-6 bg-surface rounded-xl border border-line hover:border-primary transition-all duration-300 hover:shadow-lg hover:scale-105"
         >
             <div className="flex items-start gap-4">
-                <div className="text-4xl">{icon}</div>
+                <CategoryIcon name={icon} className="w-10 h-10 shrink-0 text-primary" />
                 <div className="flex-1">
                     <h3 className="text-lg font-semibold text-ink mb-2 group-hover:text-primary transition-colors">
                         {name[lang]}
