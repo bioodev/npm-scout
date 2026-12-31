@@ -30,6 +30,14 @@ automatizadas. Decisión y motivos: [plan](plans/2026-12-30-plan-sitio-estatico.
 - **bundlejs**: tamaño min y min+gzip (`size.rawUncompressedSize`, `rawCompressedSize`); puede tardar.
 - **GitHub** `repos/<owner>/<repo>` (cupo de 60/h por visitante) con respaldo **deps.dev**
   `projects/github.com%2F<owner>%2F<repo>`; deps.dev también da la fecha de publicación de la versión.
+- **ecosyste.ms repos** (`repos.ecosyste.ms/api/v1/hosts/GitHub/repositories/<owner>/<repo>`, CORS `*`):
+  tercer respaldo de estrellas, forks e issues (GitHub -> deps.dev -> ecosyste.ms; `repoSource` indica
+  cuál respondió) y fuente de `archived` (también viene de GitHub). Si el repo está archivado, la
+  cabecera de la columna muestra «Repositorio archivado».
+- **ecosyste.ms packages** (`packages.ecosyste.ms/api/v1/registries/npmjs.org/packages/<pkg>`, CORS `*`
+  en 200; scope como `@scope%2Fname` o `@scope/name`, ambos válidos): `dependent_packages_count` y
+  `dependent_repos_count` -> fila «Usado por» (`dependents`). Respuesta de ~100 kB. Rechaza con 429 (sin
+  CORS) los clientes con User-Agent por defecto; cupo anónimo 5.000/h por IP. Respaldo: instantánea.
 - **OpenSSF Scorecard** (`score` 0-10) y **OSV** (`POST /v1/query`, cantidad de `vulns`).
 - **jsDelivr** (hits anuales y tendencia) y **JSR** (paquete equivalente y puntuación).
 
@@ -45,7 +53,7 @@ segundos; si no, o con `SNAPSHOT_FORCE=1`, se regenera (~8 min, casi todo espera
 api.npmjs.org). Las descargas se piden en bloque (100 paquetes por consulta) y bundlejs no se consulta
 en el build (lo pide el navegador). El script escribe `src/data/snapshot.json` y `public/snapshot.json` (ignorados por
 git). Contiene `generatedAt`, los datos de los ~136 paquetes curados (estrellas por deps.dev, sin
-GitHub), `starsIndex` y `trending`. Si falla, escribe `{generatedAt:null,packages:{}}` y sale con 0.
+GitHub) más `dependents` de ecosyste.ms (concurrencia 2, reintento con backoff ante 429; ~25 s extra en el build: 454 s antes y 498 s después en la medición del 2026-12-30, el resto es variación de api.npmjs.org), `starsIndex` y `trending`. Si falla, escribe `{generatedAt:null,packages:{}}` y sale con 0.
 La UI la usa como `initialData` de TanStack Query y siempre revalida en segundo plano.
 
 **En tendencia:** candidatos por palabra clave (`trendingKeywords` por subcategoría, búsqueda del

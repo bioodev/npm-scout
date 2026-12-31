@@ -7,6 +7,7 @@ Guía operativa para agentes en npm-scout. El detalle está en [`docs/`](docs/RE
 - `npm run dev`: desarrollo en http://localhost:4321 (funciona sin instantánea).
 - `npm run snapshot`: genera `src/data/snapshot.json` y `public/snapshot.json` (~6 min, red).
 - `npm run build`: corre la instantánea (`npm run snapshot`) y luego `astro build` (salida estática en `dist/`). La instantánea se reutiliza si la publicada tiene menos de 6 días; `SNAPSHOT_FORCE=1` la regenera (~8 min).
+- `npm run audit:osv`: OSV-Scanner local (requiere el binario `osv-scanner`; en CI corre `.github/workflows/osv-scanner.yml`).
 - `npx tsc --noEmit`: tipos. No hay pruebas automatizadas: verifica con build y navegador.
 
 ## Estructura
@@ -23,7 +24,7 @@ Guía operativa para agentes en npm-scout. El detalle está en [`docs/`](docs/RE
 
 ## Reglas
 
-- Integraciones externas solo en `src/lib/data/sources.ts`, con CORS verificado por curl, timeout de
+- Integraciones externas solo en `src/lib/data/sources.ts`, con CORS verificado por curl (con un User-Agent descriptivo: ecosyste.ms bloquea el de curl), timeout de
   6 s y `null` si fallan; nunca lanzar al componente.
 - Sin secretos ni variables de entorno: todo corre en el navegador. No hay tokens de GitHub.
 - No leer `localStorage` en el primer render (hidratación, React #418): usar `useEffect`.

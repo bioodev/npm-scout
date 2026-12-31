@@ -1,6 +1,6 @@
 # Pendiente: fuentes y herramientas adicionales
 
-Fecha: 2026-12-30. Estado: propuesto (sin implementar).
+Fecha: 2026-12-30. Estado: puntos 1, 2 y 3 ejecutados el 2026-12-30 (3 solo en este repo); el resto sigue propuesto.
 
 Revisión de alternativas gratuitas a deps.dev. Criterio para npm-scout: la fuente debe ser gratuita,
 sin clave y con CORS, o bien poder usarse en el build semanal (`scripts/build-snapshot.mjs`).
@@ -10,7 +10,7 @@ CORS verificado con curl el 2026-12-30.
 
 | Fuente | CORS | Qué aporta | Propuesta |
 |---|---|---|---|
-| **ecosyste.ms packages** (`packages.ecosyste.ms/api/v1/registries/npmjs.org/packages/<pkg>`) | Dudoso: respondió 429 sin cabecera CORS en la prueba; repos.ecosyste.ms sí envía `*` | `dependent_packages_count` y `dependent_repos_count` (zustand: 11.413 paquetes, 713.120 repos), cantidad de mantenedores y versiones | **Prioridad alta.** Métrica nueva «Usado por». Pedirla en el build semanal para los paquetes curados y probar en el navegador con respaldo N/A. Respetar su límite de peticiones. |
+| **ecosyste.ms packages** (`packages.ecosyste.ms/api/v1/registries/npmjs.org/packages/<pkg>`) | `*` en 200 (el 429 sin CORS salía solo con el User-Agent por defecto de curl); repos.ecosyste.ms sí envía `*` | `dependent_packages_count` y `dependent_repos_count` (zustand: 11.413 paquetes, 713.120 repos), cantidad de mantenedores y versiones | **Prioridad alta.** Métrica nueva «Usado por». Pedirla en el build semanal para los paquetes curados y probar en el navegador con respaldo N/A. Respetar su límite de peticiones. |
 | **ecosyste.ms repos** (`repos.ecosyste.ms/api/v1/hosts/GitHub/repositories/<owner>/<repo>`) | `*` | Estrellas, forks, `pushed_at` y archivado, sin el límite de 60/h de GitHub | **Prioridad media.** Tercer respaldo de estadísticas de repo (GitHub → deps.dev → ecosyste.ms) y aviso «repositorio archivado». |
 | **GitHub Advisory Database** (`api.github.com/advisories?ecosystem=npm&affects=<pkg>`) | `*` | Avisos con severidad (critical, high…) | **Prioridad baja.** OSV ya incluye los avisos GHSA. Solo sirve para mostrar la severidad; consume el mismo cupo de 60/h de GitHub. |
 | OSV.dev | `*` | Vulnerabilidades | Ya en uso. |
@@ -34,6 +34,6 @@ sanos los repos del portafolio:
 
 ## Siguiente paso sugerido
 
-1. «Usado por» (ecosyste.ms) en el build semanal y en la tabla.
-2. Respaldo ecosyste.ms repos y aviso de repositorio archivado.
-3. OSV-Scanner en el CI de los repos del portafolio.
+1. [x] «Usado por» (ecosyste.ms) en el build semanal y en la tabla. CORS `*` en 200; el 429 de la prueba inicial era por el User-Agent de curl.
+2. [x] Respaldo ecosyste.ms repos y aviso de repositorio archivado.
+3. [~] OSV-Scanner en el CI: hecho en npm-scout (`.github/workflows/osv-scanner.yml`, `npm run audit:osv`, ver `docs/analisis/2026-12-30-osv-scanner.md`); pendiente en los demás repos del portafolio.

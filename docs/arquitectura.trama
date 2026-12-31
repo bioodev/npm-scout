@@ -49,8 +49,8 @@ nodo datos [cliente] 🧩 Capa de datos
 nodo npm [fuentes] 📦 npm · npmmirror
   detalle: registry · descargas
   icono: package-variant-closed
-nodo repo [fuentes] 🐙 GitHub · deps.dev
-  detalle: estrellas · forks · issues
+nodo repo [fuentes] 🐙 GitHub · ecosyste.ms
+  detalle: repos · usado por
   icono: github
 nodo seg [fuentes] 🛡️ Scorecard · OSV
   detalle: salud · vulnerabilidades

@@ -51,7 +51,8 @@ Todas se consultan desde el navegador (CORS abierto) y cada una que falle deja s
 | Búsqueda, metadatos, tamaño publicado | registry de npm (respaldo: npmmirror) |
 | Descargas y tendencias | api.npmjs.org (`range/last-year`) |
 | Tamaño min+gzip | bundlejs (deno.bundlejs.com) |
-| Estrellas, forks, issues | API de GitHub (respaldo: deps.dev) |
+| Estrellas, forks, issues, repositorio archivado | API de GitHub (respaldos: deps.dev y repos.ecosyste.ms) |
+| Usado por (paquetes y repos dependientes) | packages.ecosyste.ms |
 | Salud del repositorio | OpenSSF Scorecard |
 | Vulnerabilidades | OSV |
 | Hits de CDN | jsDelivr |
@@ -138,13 +139,21 @@ tendencias, consola sin errores).
 - **npms.io eliminado**: no hay puntuación de mantenimiento; se deduce de la fecha de la última versión.
 - **Cupo de GitHub: 60 peticiones/hora por visitante.** Si se agota se usa deps.dev (estrellas, forks
   e issues; la licencia viene del registry).
+- **«Usado por» (ecosyste.ms).** La respuesta pesa ~100 kB por paquete y el servidor bloquea el
+  User-Agent por defecto de curl o Node (responde 429 sin CORS); un navegador y el script del build envían uno propio.
+  Con 200 sí envía `access-control-allow-origin: *`. Si falla o se agota el cupo anónimo (5.000/h por IP), la celda usa la
+  instantánea o N/A. El build lo pide con concurrencia 2 y reintento con backoff ante 429.
+- **Repositorio archivado**: se detecta con GitHub o repos.ecosyste.ms; con deps.dev (que no lo informa) se consulta
+  ecosyste.ms solo para ese dato. La instantánea no lo trae.
 - **bundlejs compila el paquete al vuelo** y a veces supera los 6 s: el tamaño min+gzip queda en N/A
   hasta reintentar (botón «Actualizar datos») o hasta la próxima instantánea.
 - Las fuentes de terceros no tienen acuerdo de servicio; api.npmjs.org limita ráfagas (se reintenta
   una vez).
 - Datos de la instantánea: son de la última construcción semanal; los datos en vivo la reemplazan.
 - Sin IA, sin base de datos, sin comparaciones guardadas.
-- `npm audit` reporta avisos en dependencias de Astro 5 que piden actualizaciones mayores.
+- `npm audit` y OSV-Scanner reportan avisos en dependencias de Astro 5 que piden actualizaciones mayores
+  (ver [`docs/analisis/2026-12-30-osv-scanner.md`](docs/analisis/2026-12-30-osv-scanner.md)). CI: `.github/workflows/osv-scanner.yml`;
+  local: `npm run audit:osv` (requiere el binario `osv-scanner`).
 
 ## Autoría
 
@@ -153,4 +162,4 @@ Enrique Fernández Mora ([@bioodev](https://github.com/bioodev)). Construido con
 ## Licencia
 
 MIT. Ver [LICENSE](LICENSE). Los datos mostrados pertenecen a sus respectivas fuentes (npm, GitHub,
-jsDelivr, deps.dev, OpenSSF, OSV, bundlejs, JSR).
+jsDelivr, deps.dev, ecosyste.ms, OpenSSF, OSV, bundlejs, JSR).
