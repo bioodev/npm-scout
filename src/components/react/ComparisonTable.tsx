@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
     DownloadSimple, Star, Calendar, Pulse, Cloud, Package, Tag, Globe, GithubLogo, ArrowUpRight, TrendUp, BookOpen, X,
-    Trophy, Lightning, Clock, ArrowSquareOut, FileText, UploadSimple, Scales, Bug, ShieldCheck, WarningCircle, ArrowsClockwise
+    Trophy, Lightning, Clock, ArrowSquareOut, FileText, UploadSimple, Scales, Bug, ShieldCheck, WarningCircle, ArrowsClockwise, TreeStructure, Archive
 } from '@phosphor-icons/react';
 import type { ComponentType, ReactNode } from 'react';
 
@@ -161,6 +161,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
     const starsWinner = best((p) => p.stars);
     const dlWinner = best((p) => p.downloads?.yearly);
     const cdnWinner = best((p) => p.jsDelivrHits);
+    const dependentsWinner = best((p) => p.dependents?.repos);
     const recentWinner = best(time);
     const gzipWinner = best((p) => p.bundle?.gzip, true);
     const sizeWinner = best((p) => p.unpackedSize, true);
@@ -218,6 +219,15 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                             </button>
                                         </div>
                                     </div>
+                                    {pkg.archived && (
+                                        <div
+                                            className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium bg-bad/15 text-bad"
+                                            title={t.archivedRepoHint}
+                                        >
+                                            <Archive className="w-3.5 h-3.5 shrink-0" />
+                                            {t.archivedRepo}
+                                        </div>
+                                    )}
                                 </th>
                             ))}
                         </tr>
@@ -300,6 +310,26 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                                     <Sparkline data={sparkOf(p.name, 'cdn')!} width={120} height={30} color="auto" />
                                                 </div>
                                             )}
+                                        </div>
+                                    ) : NA}
+                                </Cell>
+                            ))}
+                        </Row>
+
+                        <Row icon={TreeStructure} label={t.metrics.dependents} tooltip={t.tooltips.dependents}>
+                            {pkgs.map((p, i) => (
+                                <Cell key={p.name}>
+                                    {p.dependents ? (
+                                        <div className="flex flex-col gap-1">
+                                            <div className="flex items-center gap-2 flex-wrap">
+                                                <span className="font-medium text-ink">{p.dependents.packages.toLocaleString()}</span>
+                                                <span className="text-xs text-muted">{t.dependentPackages}</span>
+                                                {i === dependentsWinner && <WinnerBadge label={t.badges.mostUsed} color={WINNER} icon={TreeStructure} />}
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <span className="text-sm text-ink">{p.dependents.repos.toLocaleString()}</span>
+                                                <span className="text-xs text-muted">{t.dependentRepos}</span>
+                                            </div>
                                         </div>
                                     ) : NA}
                                 </Cell>
