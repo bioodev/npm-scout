@@ -22,7 +22,8 @@ automatizadas. Decisión y motivos: [plan](plans/2026-12-30-plan-sitio-estatico.
 | Instantánea | `scripts/build-snapshot.mjs`, `src/lib/snapshot.ts` | Ver más abajo. |
 | Islas React | `src/components/react/` | Tabla, búsqueda, gráficos, tendencias, modal de README, idioma y tema. |
 | Estado cliente | `src/lib/react-query.ts`, `src/stores/` | TanStack Query y Nanostores (idioma). |
-| Fondo animado | `src/components/ThreeShader.astro`, `src/scripts/`, `src/shaders/` | Ver [hero-dithering.md](hero-dithering.md). |
+| Fondo animado | `src/components/ThreeShader.astro`, `src/scripts/`, `src/shaders/` | Ver [hero-dithering.md](hero-dithering.md). Se destruye en `astro:before-swap` y se recrea en `astro:page-load`. |
+| Navegación | `src/layouts/Layout.astro`, `src/scripts/page-transitions.ts`, `src/styles/transitions.css` | `ClientRouter` (View Transitions): navbar y pie con `transition:persist`, fade en `<main>`, tema/idioma reaplicados en el swap, foco y anuncio del título. Las islas navegan con `navigate()` de `astro:transitions/client`. Ver [análisis](analisis/2026-12-30-transiciones-de-pagina.md). |
 
 ## Fuentes de datos (todas desde el navegador)
 
