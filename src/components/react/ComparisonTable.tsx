@@ -49,7 +49,7 @@ interface RowProps {
 
 const Row = ({ icon: Icon, label, tooltip, children }: RowProps) => (
     <tr>
-        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-ink sticky left-0 bg-surface z-10 group">
+        <td className="px-3 sm:px-6 py-4 whitespace-normal sm:whitespace-nowrap text-sm font-medium text-ink sticky left-0 bg-surface z-10 group">
             <div className="flex items-center gap-2" title={tooltip}>
                 <Icon className="w-4 h-4 shrink-0" />
                 {label}
@@ -181,10 +181,11 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                 </button>
             </div>
             <div className="overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
-                <table className="w-full text-left border-collapse table-fixed">
+                {/* En pantallas angostas la tabla no se comprime: mantiene un ancho mínimo por paquete y se desplaza en horizontal. */}
+                <table className="w-full text-left border-collapse table-fixed" style={{ minWidth: `${9 + pkgs.length * 15}rem` }}>
                     <thead>
                         <tr className="bg-paper border-b border-line">
-                            <th className="p-3 sm:p-4 w-48 font-semibold text-muted shrink-0">{t.metric}</th>
+                            <th className="p-3 sm:p-4 w-36 sm:w-48 font-semibold text-muted shrink-0 sticky left-0 bg-paper z-20">{t.metric}</th>
                             {pkgs.map((pkg) => (
                                 <th key={pkg.name} className="p-3 sm:p-4 w-auto">
                                     <div className="flex items-start justify-between">

@@ -3,7 +3,8 @@
  * falla deja su campo en null.
  */
 import fuzzysort from 'fuzzysort';
-import { cacheDelete, cacheGet, cacheSet } from './cache';
+import { cacheDelete, cacheGet, cacheSet, PARTIAL_TTL_MS } from './cache';
+import { snapshot } from '../snapshot';
 import {
     fetchBundleSize,
     fetchCdnTrend,
@@ -102,7 +103,16 @@ export async function getPackageData(name: string, opts: { force?: boolean } = {
         jsr,
         fetchedAt: Date.now()
     };
-    cacheSet(key, data);
+    // Si una fuente en vivo falló, se completa con la instantánea semanal (si el paquete está en ella)
+    // y la entrada se guarda poco tiempo para reintentar pronto.
+    const snap = snapshot.packages[name] as PackageData | undefined;
+    if (snap) {
+        for (const k of ['downloads', 'stars', 'forks', 'openIssues', 'scorecard', 'vulnerabilities', 'bundle', 'jsDelivrHits', 'lastUpdate'] as const) {
+            if (data[k] == null && snap[k] != null) (data as any)[k] = snap[k];
+        }
+    }
+    const complete = data.downloads != null && data.stars != null && data.bundle != null;
+    cacheSet(key, data, complete ? undefined : PARTIAL_TTL_MS);
     return data;
 }
 
@@ -115,7 +125,7 @@ export async function getTrends(names: string[]): Promise<PackageTrends[]> {
             if (cached) return cached;
             const [downloads, cdn] = await Promise.all([settle(fetchDownloadTrend(name)), settle(fetchCdnTrend(name))]);
             const trends: PackageTrends = { name, downloads: downloads ?? [], cdn: cdn ?? [] };
-            if (downloads || cdn) cacheSet(key, trends);
+            if (downloads?.length || cdn?.length) cacheSet(key, trends, downloads?.length && cdn?.length ? undefined : PARTIAL_TTL_MS);
             return trends;
         })
     );
