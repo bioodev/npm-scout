@@ -1,0 +1,43 @@
+---
+// Prerender SOLO de las comparaciones curadas (/compare/a+b+c/) para tener og:image y metas propias.
+// El resto de URLs /compare/* cae en el rewrite genérico de public/_redirects (ver docs/architecture.md).
+import Layout from '../../layouts/Layout.astro';
+import { CompareApp } from '../../components/react/CompareApp';
+import { curatedComparisons, packageStats } from '../../lib/curated';
+import { compact } from '../../lib/og';
+
+export function getStaticPaths() {
+  return curatedComparisons.map((c) => ({
+    params: { pkgs: c.packages.join('+') },
+    props: { comparison: c }
+  }));
+}
+
+const { comparison } = Astro.props;
+const names = comparison.packages;
+const stats = names.map(packageStats);
+const hasData = stats.some((s) => s.weekly != null);
+const dataLine = hasData
+  ? ' ' +
+    stats
+      .filter((s) => s.weekly != null)
+      .map((s) => `${s.name}: ${compact(s.weekly!)} descargas/semana${s.stars ? `, ${compact(s.stars)} estrellas` : ''}`)
+      .join('; ') +
+    '.'
+  : '';
+
+const title = `Compare ${names.join(' vs ')} | npm Scout`;
+const ogTitle = `${names.join(' vs ')}: comparación | npm Scout`;
+const ogDescription = `${comparison.description.es}.${dataLine}`;
+---
+
+<Layout
+  title={title}
+  description={`${comparison.description.en}. Weekly downloads, stars, bundle size and security for ${names.join(', ')}.`}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  ogImage={`/og/compare/${comparison.id}.png`}
+  ogImageAlt={`${comparison.title.es}: ${names.join(', ')}`}
+>
+  <CompareApp client:load />
+</Layout>

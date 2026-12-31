@@ -26,9 +26,17 @@ const categoryComparisons = curatedComparisons.comparisons.filter(
 );
 
 const title = `${category.name.en} | Explore | npm Scout`;
+const ogTitle = `${category.name.es}: comparaciones y paquetes | npm Scout`;
+const ogDescription = `${category.description.es}. Compara paquetes npm con datos de descargas, estrellas y seguridad.`;
 ---
 
-<Layout title={title}>
+<Layout
+    title={title}
+    ogTitle={ogTitle}
+    ogDescription={ogDescription}
+    ogImage={`/og/explore/${categoryId}.png`}
+    ogImageAlt={`${category.name.es} en npm Scout`}
+>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <!-- Breadcrumb -->
         <nav class="flex items-center gap-2 text-sm text-muted mb-8">
