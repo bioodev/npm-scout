@@ -24,9 +24,11 @@
 ## Flujo principal
 
 1. Escribir al menos 2 caracteres en el buscador.
-2. Elegir un paquete de la lista: lleva a `/compare/<paquete>`.
-3. Usar el buscador de la página de comparación para sumar más paquetes; la URL acumula
-   `+<paquete>` y se puede compartir.
+2. Elegir un paquete de la lista, o pulsar Enter / «Comparar»: lleva a `/compare/<paquete>`.
+   Si no existe, la lista muestra «No se encontró "x" en npm».
+3. En la comparación, el buscador de cabecera dice «Agregar a la comparación» (ícono `Plus`); cada
+   sugerencia muestra «+ Agregar» (o «Ya en la comparación», deshabilitada). La URL acumula
+   `+<paquete>` y se puede compartir. Tope de 8 paquetes.
 
 ## Estilo visual
 
@@ -44,7 +46,11 @@
   categorías; peso `duotone` en los decorativos, color con tokens (musgo `text-primary`, ámbar
   `text-accent`). Sin emojis en la UI. El campo `icon` de `categories.json` es un nombre Phosphor que
   `CategoryIcon.tsx` resuelve con un mapa explícito (agregar ahí los íconos nuevos).
-- Buscador: input y botón "Buscar" miden lo mismo (`h-12`, `rounded-xl`). Si la descarga semanal de una
+- Buscador: input y botón miden lo mismo (`h-12`, `rounded-xl`). Portada: botón «Comparar» (`Scales`);
+  cabecera de comparación: «Agregar a la comparación» (`Plus`; «Agregar» bajo 640 px). Mientras busca
+  (debounce o petición) aparece, solo si tarda más de 150 ms, un spinner dentro del input (derecha) y
+  en el botón (`aria-busy`); con `prefers-reduced-motion` no gira. Una región `aria-live="polite"`
+  anuncia «N resultados» o el aviso de no encontrado. Si la descarga semanal de una
   sugerencia es desconocida (`null`) se muestra "—", no 0.
 - Insignias ámbar para el ganador de cada métrica y para el estado de mantenimiento.
 - Esqueletos y spinners mientras cargan los datos.
@@ -58,10 +64,18 @@
   empuja el layout. El fondo animado es `fixed inset-0` con `overflow-hidden`.
 - Explorar y comparar hacen scroll normal; si el contenido es corto el footer queda al fondo.
 
+## Transiciones de página
+
+`ClientRouter` con fade de 0,18 s (salida) y 0,26 s (entrada) en `<main>` (`transition:name="contenido"`),
+sin movimiento y desactivado con `prefers-reduced-motion` (`src/styles/transitions.css`). Navbar, pie
+y región de anuncio persisten. Tras navegar, el foco va a `<main id="contenido" tabindex="-1">` y el
+título se anuncia en `#anuncio-navegacion`. Análisis: [analisis/2026-12-30-transiciones-de-pagina.md](analisis/2026-12-30-transiciones-de-pagina.md).
+
 ## Tema e idioma
 
 - El tema se decide antes de pintar (script en línea en `Layout.astro`) según `localStorage` o la
-  preferencia del sistema, para evitar parpadeos. `ThemeToggle` lo cambia.
+  preferencia del sistema, para evitar parpadeos. `ThemeToggle` lo cambia. Con `ClientRouter`, `.dark` y
+  `lang` se reaplican sobre el documento entrante en `astro:before-swap` (`src/scripts/page-transitions.ts`).
 - El idioma se guarda en `localStorage` y se sincroniza con Nanostores. El servidor renderiza en
   inglés, lo que hoy provoca una advertencia de hidratación cuando el idioma es español.
 
