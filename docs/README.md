@@ -8,3 +8,10 @@
 - [arquitectura.trama](arquitectura.trama): fuente del diagrama `img/arquitectura.svg`
   (se genera con [Trama](https://github.com/bioodev/trama)).
 - `img/`: diagrama y capturas.
+
+## Planes
+
+- [2026-12-30-plan-sitio-estatico.md](plans/2026-12-30-plan-sitio-estatico.md): migración a sitio
+  estático sin backend (ejecutado).
+- [2026-12-30-plan-fuentes-adicionales.md](plans/2026-12-30-plan-fuentes-adicionales.md): fuentes y
+  herramientas candidatas (ecosyste.ms, GitHub Advisory, OSV-Scanner, Renovate…). Pendiente.
