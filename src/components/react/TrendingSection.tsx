@@ -1,4 +1,4 @@
-import { ArrowUpRight, Flame, Star } from 'lucide-react';
+import { ArrowUpRight, Flame, Star } from '@phosphor-icons/react';
 import { useTranslation } from '../../i18n/translations';
 import { compareUrl } from '../../lib/packages';
 import type { TrendingItem } from '../../lib/data/types';
@@ -20,7 +20,7 @@ export const TrendingSection = ({ items, limit, generatedAt }: TrendingSectionPr
     return (
         <section className="mb-12">
             <div className="flex items-center gap-2 mb-2">
-                <Flame className="w-6 h-6 text-accent" />
+                <Flame className="w-6 h-6 text-accent" weight="duotone" />
                 <h2 className="text-2xl font-bold text-ink">{t.trendingNow}</h2>
             </div>
             <p className="text-sm text-muted mb-6">

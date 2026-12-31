@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createChart, ColorType, LineSeries } from 'lightweight-charts';
 import { useQuery } from '@tanstack/react-query';
-import { Download, ChevronDown } from 'lucide-react';
+import { DownloadSimple, CaretDown } from '@phosphor-icons/react';
 import { useTranslation } from '../../i18n/translations';
 import { getTrends } from '../../lib/data';
 
@@ -252,9 +252,9 @@ export const TrendChart: React.FC<TrendChartProps> = ({ packages }) => {
                             onClick={() => setShowExportMenu(!showExportMenu)}
                             className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-ink bg-surface border border-line rounded-lg hover:bg-sunken transition-colors"
                         >
-                            <Download className="w-4 h-4" />
+                            <DownloadSimple className="w-4 h-4" />
                             {t.export}
-                            <ChevronDown className="w-3 h-3" />
+                            <CaretDown className="w-3 h-3" />
                         </button>
 
                         {showExportMenu && (

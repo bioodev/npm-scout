@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from '../../i18n/translations';
-import { TrendingUp, Star, Package } from 'lucide-react';
+import { Flame, TrendUp, Star, Package } from '@phosphor-icons/react';
 
 interface PackageItem {
     name: string;
@@ -36,9 +36,9 @@ export const PackageList = ({ packages, type, title }: PackageListProps) => {
             {title && (
                 <div className="flex items-center gap-2 mb-4">
                     {type === 'trending' ? (
-                        <TrendingUp className="w-5 h-5 text-primary" />
+                        <Flame className="w-5 h-5 text-accent" weight="duotone" />
                     ) : (
-                        <Star className="w-5 h-5 text-warn" />
+                        <Star className="w-5 h-5 text-accent" weight="duotone" />
                     )}
                     <h3 className="text-lg font-semibold text-ink">
                         {title}
@@ -65,7 +65,7 @@ export const PackageList = ({ packages, type, title }: PackageListProps) => {
                             </div>
                             {type === 'trending' && (
                                 <div className="flex items-center gap-1 mt-1">
-                                    <TrendingUp className="w-3 h-3 text-ok" />
+                                    <TrendUp className="w-3 h-3 text-ok" />
                                     <span className="text-xs text-ok font-medium">
                                         Trending
                                     </span>

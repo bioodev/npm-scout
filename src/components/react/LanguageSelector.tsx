@@ -1,6 +1,6 @@
 import { setLanguage } from '../../stores/languageStore';
 import { useLanguage } from '../../i18n/translations';
-import { Languages, ChevronDown } from 'lucide-react';
+import { Translate, CaretDown } from '@phosphor-icons/react';
 import { useState, useRef, useEffect } from 'react';
 
 export const LanguageSelector = () => {
@@ -33,9 +33,9 @@ export const LanguageSelector = () => {
         return (
             <div className="relative">
                 <button className="flex items-center gap-2 p-2 rounded-lg text-muted hover:text-ink hover:bg-sunken transition-colors">
-                    <Languages className="w-5 h-5" />
+                    <Translate className="w-5 h-5" />
                     <span className="text-sm font-medium uppercase opacity-0">en</span>
-                    <ChevronDown className="w-3 h-3" />
+                    <CaretDown className="w-3 h-3" />
                 </button>
             </div>
         );
@@ -48,9 +48,9 @@ export const LanguageSelector = () => {
                 className="flex items-center gap-2 p-2 rounded-lg text-muted hover:text-ink hover:bg-sunken transition-colors"
                 aria-label="Select Language"
             >
-                <Languages className="w-5 h-5" />
+                <Translate className="w-5 h-5" />
                 <span className="text-sm font-medium uppercase">{lang}</span>
-                <ChevronDown className="w-3 h-3" />
+                <CaretDown className="w-3 h-3" />
             </button>
 
             {isOpen && (

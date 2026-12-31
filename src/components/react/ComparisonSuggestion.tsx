@@ -1,5 +1,5 @@
 import { useLanguage, useTranslation } from '../../i18n/translations';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from '@phosphor-icons/react';
 
 interface ComparisonSuggestionProps {
     id: string;

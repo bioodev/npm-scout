@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
 import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-    Download, Star, Calendar, Activity, Cloud, Package, Tag, Globe, Github, ArrowUpRight, TrendingUp, BookOpen, X,
-    Trophy, Zap, Clock, ExternalLink, FileText, Upload, Scale, Bug, ShieldCheck, AlertCircle, RefreshCw
-} from 'lucide-react';
+    DownloadSimple, Star, Calendar, Pulse, Cloud, Package, Tag, Globe, GithubLogo, ArrowUpRight, TrendUp, BookOpen, X,
+    Trophy, Lightning, Clock, ArrowSquareOut, FileText, UploadSimple, Scales, Bug, ShieldCheck, WarningCircle, ArrowsClockwise
+} from '@phosphor-icons/react';
 import type { ComponentType, ReactNode } from 'react';
 
 import { withQuery } from './withQuery';
@@ -134,7 +134,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
 
     const missingBanner = missing.length > 0 && (
         <div className="mb-4 flex items-start gap-2 rounded-lg border border-accent bg-accent/15 p-3 text-sm text-ink">
-            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+            <WarningCircle className="w-4 h-4 mt-0.5 shrink-0" />
             <span>
                 {t.packageUnavailable} <strong>{missing.join(', ')}</strong>
             </span>
@@ -176,7 +176,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                     disabled={refreshing}
                     className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-primary border border-line rounded-lg hover:bg-primary/10 disabled:opacity-50 transition-colors"
                 >
-                    <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} />
+                    <ArrowsClockwise className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} />
                     {refreshing ? t.refreshing : t.refreshData}
                 </button>
             </div>
@@ -198,7 +198,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                                 className="text-subtle hover:text-[#CB3837] transition-colors"
                                                 title={t.viewOnNpm}
                                             >
-                                                <ExternalLink className="w-4 h-4" />
+                                                <ArrowSquareOut className="w-4 h-4" />
                                             </a>
                                         </div>
                                         <div className="flex items-center gap-1">
@@ -231,7 +231,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                             ))}
                         </Row>
 
-                        <Row icon={Scale} label={t.metrics.license}>
+                        <Row icon={Scales} label={t.metrics.license}>
                             {pkgs.map((p) => (
                                 <Cell key={p.name}>
                                     {p.license ? (
@@ -256,7 +256,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                             ))}
                         </Row>
 
-                        <Row icon={Download} label={t.metrics.downloads} tooltip={t.tooltips.downloads}>
+                        <Row icon={DownloadSimple} label={t.metrics.downloads} tooltip={t.tooltips.downloads}>
                             {pkgs.map((p, i) => (
                                 <Cell key={p.name}>
                                     {p.downloads ? (
@@ -306,7 +306,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                             ))}
                         </Row>
 
-                        <Row icon={Activity} label={t.metrics.maintenance} tooltip={t.tooltips.maintenance}>
+                        <Row icon={Pulse} label={t.metrics.maintenance} tooltip={t.tooltips.maintenance}>
                             {pkgs.map((p, i) => {
                                 const ts = time(p);
                                 if (ts === null) return <Cell key={p.name}>{NA}</Cell>;
@@ -342,7 +342,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                             ))}
                         </Row>
 
-                        <Row icon={Zap} label={t.metrics.minGzip} tooltip={t.tooltips.minGzip}>
+                        <Row icon={Lightning} label={t.metrics.minGzip} tooltip={t.tooltips.minGzip}>
                             {pkgs.map((p, i) => (
                                 <Cell key={p.name}>
                                     {p.bundle ? (
@@ -350,7 +350,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                                             <div className="flex items-center gap-2 flex-wrap">
                                                 <span className="font-medium text-ink">{formatBytes(p.bundle.gzip)}</span>
                                                 <span className="text-xs text-muted">{t.gzip}</span>
-                                                {i === gzipWinner && <WinnerBadge label={t.badges.smallest} color={WINNER} icon={Zap} />}
+                                                {i === gzipWinner && <WinnerBadge label={t.badges.smallest} color={WINNER} icon={Lightning} />}
                                             </div>
                                             <div className="text-xs text-muted">
                                                 {formatBytes(p.bundle.min)} {t.minified}
@@ -361,14 +361,14 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                             ))}
                         </Row>
 
-                        <Row icon={Upload} label={t.metrics.publishedSize} tooltip={t.tooltips.publishedSize}>
+                        <Row icon={UploadSimple} label={t.metrics.publishedSize} tooltip={t.tooltips.publishedSize}>
                             {pkgs.map((p, i) => (
                                 <Cell key={p.name}>
                                     {p.unpackedSize ? (
                                         <div className="flex flex-col gap-1">
                                             <div className="flex items-center gap-2 flex-wrap">
                                                 <span className="font-medium text-ink">{formatBytes(p.unpackedSize)}</span>
-                                                {i === sizeWinner && <WinnerBadge label={t.badges.smallest} color={WINNER} icon={Zap} />}
+                                                {i === sizeWinner && <WinnerBadge label={t.badges.smallest} color={WINNER} icon={Lightning} />}
                                             </div>
                                             {p.fileCount ? (
                                                 <div className="text-xs text-muted">
@@ -381,7 +381,7 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                             ))}
                         </Row>
 
-                        <Row icon={AlertCircle} label={t.metrics.openIssues}>
+                        <Row icon={WarningCircle} label={t.metrics.openIssues}>
                             {pkgs.map((p) => (
                                 <Cell key={p.name} className="font-medium text-ink">
                                     {p.openIssues !== null ? p.openIssues.toLocaleString() : NA}
@@ -442,13 +442,13 @@ const ComparisonTableBase = ({ packages }: { packages: string[] }) => {
                             ))}
                         </Row>
 
-                        <Row icon={ExternalLink} label={t.metrics.links}>
+                        <Row icon={ArrowSquareOut} label={t.metrics.links}>
                             {pkgs.map((p) => {
                                 const links: { href: string | null; label: string; icon: ComponentType<{ className?: string }> }[] = [
                                     { href: p.homepage, label: 'Website', icon: Globe },
-                                    { href: p.repositoryUrl, label: 'Repository', icon: Github },
+                                    { href: p.repositoryUrl, label: 'Repository', icon: GithubLogo },
                                     { href: p.npmUrl, label: 'npm', icon: Package },
-                                    { href: `https://npmtrends.com/${p.name}`, label: 'Trends', icon: TrendingUp },
+                                    { href: `https://npmtrends.com/${p.name}`, label: 'Trends', icon: TrendUp },
                                     { href: `https://www.jsdelivr.com/package/npm/${p.name}`, label: 'jsDelivr', icon: Cloud },
                                     { href: `https://osv.dev/list?q=${encodeURIComponent(p.name)}&ecosystem=npm`, label: 'OSV', icon: Bug }
                                 ];

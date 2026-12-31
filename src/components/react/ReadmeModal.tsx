@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import { useTranslation } from '../../i18n/translations';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
-import { X, BookOpen, Copy, Check, ExternalLink, Maximize2, Minimize2 } from 'lucide-react';
+import { X, BookOpen, Copy, Check, ArrowSquareOut, ArrowsOut, ArrowsIn } from '@phosphor-icons/react';
 
 interface ReadmeModalProps {
     isOpen: boolean;
