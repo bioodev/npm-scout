@@ -99,3 +99,9 @@
         background: color-mix(in srgb, var(--c-accent) 45%, transparent);
     }
 }
+
+/* Contenido estático bilingüe (páginas .astro): se muestra según <html lang>, fijado antes de pintar. */
+html[lang='es'] [data-lang='en'],
+html:not([lang='es']) [data-lang='es'] {
+    display: none !important;
+}

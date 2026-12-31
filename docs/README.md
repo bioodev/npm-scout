@@ -19,6 +19,8 @@
 - [2026-12-30-plan-fuentes-adicionales.md](plans/2026-12-30-plan-fuentes-adicionales.md): fuentes y
   herramientas candidatas (ecosyste.ms, GitHub Advisory, OSV-Scanner, Renovate…). Parcialmente
   ejecutado.
+- [2026-12-30-plan-salida-para-agentes.md](plans/2026-12-30-plan-salida-para-agentes.md): exportar
+  comparaciones en Markdown/JSON, `llms.txt` y skill para agentes. Pendiente.
 
 ## Análisis
 

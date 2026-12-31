@@ -198,6 +198,8 @@ tendencias, consola sin errores).
 - `npm audit` y OSV-Scanner reportan avisos en dependencias de Astro 5 que piden actualizaciones mayores
   (ver [`docs/analisis/2026-12-30-osv-scanner.md`](docs/analisis/2026-12-30-osv-scanner.md)). CI: `.github/workflows/osv-scanner.yml`;
   local: `npm run audit:osv` (requiere el binario `osv-scanner`).
+- Aún no hay salida pensada para agentes de IA. Plan pendiente: exportar la comparación en Markdown y
+  JSON, publicar `llms.txt` y una skill ([plan](docs/plans/2026-12-30-plan-salida-para-agentes.md)).
 
 ## Autoría
 

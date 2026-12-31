@@ -69,6 +69,13 @@ const canonical = new URL(Astro.url.pathname, site).href;
 		<title>{title}</title>
 		<ClientRouter />
 		<script is:inline>
+			// Idioma antes de pintar: fija <html lang> para que el contenido estático bilingüe
+			// (elementos con data-lang) muestre el idioma correcto sin parpadeo.
+			try {
+				const saved = localStorage.getItem('language');
+				const lang = saved === 'es' || saved === 'en' ? saved : (navigator.language || '').startsWith('es') ? 'es' : 'en';
+				document.documentElement.lang = lang;
+			} catch {}
 			// Immediate theme check to prevent FOUC
 			const theme = (() => {
 				if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {

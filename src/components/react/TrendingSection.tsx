@@ -51,7 +51,7 @@ export const TrendingSection = ({ items, limit, generatedAt }: TrendingSectionPr
                             <span>
                                 {nf.format(item.weeklyDownloads)} {t.trendingWeekly}
                             </span>
-                            {item.starsDelta !== null && (
+                            {item.starsDelta !== null && item.starsDelta !== 0 && (
                                 <span className="inline-flex items-center gap-1" title={t.trendingStarsDelta}>
                                     <Star className="w-3 h-3" />
                                     {item.starsDelta >= 0 ? '+' : ''}
