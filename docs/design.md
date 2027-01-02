@@ -34,6 +34,7 @@
 ## Estilo visual
 
 - Tailwind CSS 4 con `@tailwindcss/typography` para los README.
+- Logo para documentos: `img/logo-card.svg` (brújula y wordmark en trazos sobre papel).
 - Identidad "Explorador / brújula": logo de brújula cuya aguja es un caret `>` (`Logo.tsx`,
   `public/favicon.svg`) y wordmark `npm·scout` en JetBrains Mono; texto en Inter (ambas
   autohospedadas con `@fontsource-variable`). Eslogan: "Elige dependencias con datos, no con hype."
@@ -95,6 +96,16 @@ Ordenar por columna, filtros, columnas visibles y exportación. La vista móvil 
 desplazable, buscador compacto) pero no tiene un diseño propio por tarjetas.
 
 ## Capturas
+
+Tema oscuro, menú Compartir y móvil (390 px):
+
+![Menú Compartir abierto](img/compartir.png)
+
+![Comparación en un móvil](img/movil.png)
+
+Imagen Open Graph generada en el build para una comparación curada:
+
+![Imagen Open Graph de la comparación de frameworks backend](img/og-ejemplo.png)
 
 Categoría con la sección «En tendencia» (`/explore/state-management`):
 

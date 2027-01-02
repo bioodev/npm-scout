@@ -7,6 +7,22 @@ directamente fuentes públicas con CORS; no hay servidor, API propia ni base de 
 instantánea semanal precalcula datos de los paquetes curados y las tendencias. Sin pruebas
 automatizadas. Decisión y motivos: [plan](plans/2026-12-30-plan-sitio-estatico.md).
 
+## Estructura
+
+```
+src/
+├── pages/            # Rutas Astro: inicio, /compare/ (genérica + curadas prerenderizadas), /explore, /og/*.png
+├── components/react/ # Islas React (tabla, búsqueda, gráficos, tendencias, README, idioma)
+├── components/       # ThreeShader.astro: fondo animado del inicio
+├── lib/data/         # Capa de datos del navegador: fuentes, caché, tipos
+├── lib/              # snapshot.ts (carga segura), packages.ts (URLs), react-query.ts
+├── scripts/, shaders/# Efecto de tramado (Three.js + GLSL)
+├── data/             # Categorías y comparaciones curadas (JSON); snapshot.json (generado)
+└── i18n/, stores/    # Traducciones EN/ES y estado con Nanostores
+scripts/              # build-snapshot.mjs (instantánea), build-og.mjs, build-icons.sh, fonts/ (TTF OFL)
+docs/                 # Documentación, diagrama e imágenes
+```
+
 ## Componentes
 
 | Componente | Ubicación | Función |
@@ -92,3 +108,19 @@ lightweight-charts, Three.js, react-markdown, fuzzysort, satori + `@resvg/resvg-
 - `public/robots.txt` y `src/pages/sitemap.xml.ts` (portada, explore, categorías y comparaciones curadas; sin dependencia extra).
 - `src/pages/404.astro` (Netlify la usa automáticamente), con `noindex`.
 - `netlify.toml`: `/_astro/*` inmutable y cabeceras de seguridad básicas (`nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`).
+
+## Por qué es estático
+
+- **Costo cero.** Netlify sirve archivos; no hay servidor, funciones ni base de datos que mantener.
+- **Sin secretos.** No hay claves ni variables de entorno. Las fuentes se consultan desde el
+  navegador de cada visitante (sin token de GitHub).
+- **Caché local.** Cada paquete se guarda 24 h en `localStorage`; si una fuente falla, la celda
+  muestra N/A y el resto sigue.
+- **Instantánea semanal.** Un script precalcula los datos curados y las tendencias en el build y la
+  UI los usa como dato inicial. Un workflow reconstruye el sitio cada lunes.
+
+El plan de la migración está en [docs/plans/2026-12-30-plan-sitio-estatico.md](plans/2026-12-30-plan-sitio-estatico.md).
+Análisis de herramientas y cambios: [docs/analisis/](analisis/).
+
+Se quitaron npms.io (sin actualizar desde 2023), Bundlephobia, PackagePhobia, Snyk, npm-compare y
+Best of JS.

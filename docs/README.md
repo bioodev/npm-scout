@@ -5,6 +5,8 @@
 - [context.md](context.md): propósito, audiencia, alcance y glosario.
 - [architecture.md](architecture.md): estado actual, componentes, fuentes de datos, dependencias e
   infraestructura.
+- [features.md](features.md): detalle de cada función.
+- [limitations.md](limitations.md): límites conocidos y estado de las pruebas.
 - [design.md](design.md): interfaz, estilo visual, transiciones y capturas.
 - [hero-dithering.md](hero-dithering.md): fondo animado con tramado del inicio y su ciclo de vida
   con `ClientRouter`.
