@@ -21,6 +21,8 @@
   <a href="docs/README.md">Documentación</a>
 </p>
 
+<p><img src="docs/img/loop.gif" alt="Animación: de varias pestañas sueltas a una sola tabla que compara hono, fastify y express (recreación con datos del 31-12-2026)" width="560"></p>
+
 </div>
 
 ## Destacados
